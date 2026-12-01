@@ -1,10 +1,10 @@
 {
-  "citations": 157,
+  "citations": 158,
   "hIndex": 6,
   "i10Index": 5,
   "scholarId": "wMH9sSgAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en",
-  "updated": "2026-11-29",
+  "updated": "2026-12-01",
   "papers": [
     {
       "title": "Advancing BIM and game engine integration in the AEC industry: Innovations, challenges, and future directions",
@@ -37,6 +37,11 @@
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=385118629445390655"
     },
     {
+      "title": "Cross-platform framework for semantic BIM-to-XR data exchange in immersive construction informatics",
+      "citations": 3,
+      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12353156803235246799"
+    },
+    {
       "title": "Experimental study of comparison of settlement behavior of pile raft foundation with batter and vertical piles",
       "citations": 3,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=2430113067654477068"
@@ -50,11 +55,6 @@
       "title": "Shape Grammar-Driven BIM Model Database for a Modular Building Design Recommender System",
       "citations": 3,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10896345574957051228"
-    },
-    {
-      "title": "Cross-platform framework for semantic BIM-to-XR data exchange in immersive construction informatics",
-      "citations": 2,
-      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12353156803235246799"
     },
     {
       "title": "Finite Element Analysis of Brick Masonry",
