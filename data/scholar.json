@@ -1,10 +1,10 @@
 {
-  "citations": 160,
+  "citations": 158,
   "hIndex": 6,
   "i10Index": 5,
   "scholarId": "wMH9sSgAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "papers": [
     {
       "title": "Advancing BIM and game engine integration in the AEC industry: Innovations, challenges, and future directions",
@@ -13,12 +13,12 @@
     },
     {
       "title": "Data-driven integration framework for four-dimensional building information modeling simulation in modular construction: A case study approach",
-      "citations": 31,
+      "citations": 30,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10613640687524639937"
     },
     {
       "title": "Client-centered detached modular housing: Natural language processing-enabled design recommender system",
-      "citations": 29,
+      "citations": 28,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17542689973940571319"
     },
     {
