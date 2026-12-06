@@ -1,10 +1,10 @@
 {
-  "citations": 160,
+  "citations": 161,
   "hIndex": 6,
   "i10Index": 5,
   "scholarId": "wMH9sSgAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en",
-  "updated": "2026-12-05",
+  "updated": "2026-12-06",
   "papers": [
     {
       "title": "Advancing BIM and game engine integration in the AEC industry: Innovations, challenges, and future directions",
@@ -38,7 +38,7 @@
     },
     {
       "title": "Cross-platform framework for semantic BIM-to-XR data exchange in immersive construction informatics",
-      "citations": 3,
+      "citations": 4,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12353156803235246799"
     },
     {
