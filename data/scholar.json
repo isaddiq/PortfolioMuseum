@@ -1,15 +1,20 @@
 {
-  "citations": 166,
+  "citations": 173,
   "hIndex": 6,
   "i10Index": 5,
   "scholarId": "wMH9sSgAAAAJ",
   "profileUrl": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en",
-  "updated": "2026-12-19",
+  "updated": "2026-12-21",
   "papers": [
     {
       "title": "Advancing BIM and game engine integration in the AEC industry: Innovations, challenges, and future directions",
-      "citations": 51,
+      "citations": 52,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=6336344139067388383"
+    },
+    {
+      "title": "Data-driven integration framework for four-dimensional building information modeling simulation in modular construction: A case study approach",
+      "citations": 33,
+      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10613640687524639937"
     },
     {
       "title": "Client-centered detached modular housing: Natural language processing-enabled design recommender system",
@@ -17,18 +22,13 @@
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=17542689973940571319"
     },
     {
-      "title": "Data-driven integration framework for four-dimensional building information modeling simulation in modular construction: A case study approach",
-      "citations": 31,
-      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=10613640687524639937"
-    },
-    {
       "title": "An analysis and consolidation of DfMA based construction guidelines and its validation through a Korean case study",
-      "citations": 14,
+      "citations": 15,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=13216295691154209760"
     },
     {
       "title": "Semantic-enriched framework for asynchronous bidirectional BIM data exchange with immersive visualization platform",
-      "citations": 12,
+      "citations": 13,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=16989541369909133627"
     },
     {
@@ -38,7 +38,7 @@
     },
     {
       "title": "Cross-platform framework for semantic BIM-to-XR data exchange in immersive construction informatics",
-      "citations": 5,
+      "citations": 6,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=12353156803235246799"
     },
     {
@@ -60,6 +60,11 @@
       "title": "Finite Element Analysis of Brick Masonry",
       "citations": 2,
       "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=1689968747449099659"
+    },
+    {
+      "title": "BIM-Based Mixed Reality System for Real-Time Inspection of Factory-Built Modular Units",
+      "citations": 1,
+      "citedByUrl": "https://scholar.google.com/scholar?oi=bibs&hl=en&cites=11459855248536643431"
     },
     {
       "title": "BIM-based visualization of downstream activities in DfMA-oriented modern methods of construction",
