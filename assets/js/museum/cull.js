@@ -8,18 +8,19 @@
 //
 // Each room's contents live in their own group, every top-level piece in a
 // cell with a footprint (a circle on the plan). The room the visitor stands
-// in is drawn whole. Any other room is seen through one or two openings, and
-// a cell there is drawn only if it lies inside the wedge from the eye through
-// each of them.
+// in is drawn whole. Any other room is seen through one opening or more (the
+// garden, from the hall, through two), and a cell there is drawn only if it
+// lies inside the wedge from the eye through each of them. The shell of a
+// room is drawn when its opening can be seen.
 
 import * as THREE from 'three';
-import { ROOMS, ROOM_BY_ID, roomAt } from './world.js';
+import { ROOMS, ROOM_BY_ID, roomAt, parentOf } from './layout.js';
 
 const MARGIN = 0.6;          // metres added to every footprint (shadows, glows)
 const NEAR_PORTAL = 0.9;     // this close to an opening, it hides nothing
 const WIDE = 9;              // a footprint this large spans its room
 
-/** The opening that joins a room to the hall, as a segment on the plan. */
+/** The opening a room is left by, towards the hall, as a segment on the plan. */
 function portalOf(room) {
     const o = room.openings?.[0];
     if (!o || room.id === 'hall') return null;
@@ -37,12 +38,18 @@ function distToSegment(px, pz, s) {
     return Math.hypot(px - s.ax - dx * t, pz - s.az - dz * t);
 }
 
-export function createRoomCulling(museum) {
+/** Rooms from this one to the hall, itself first. */
+function wayOut(room) {
+    const out = [];
+    for (let r = room; r; r = parentOf(r)) out.push(r);
+    return out;
+}
+
+export function createRoomCulling(museum, shells) {
     const rooms = new Map();
     const box = new THREE.Box3();
     for (const room of ROOMS) {
-        const group = museum.rooms[room.id];
-        if (!group) continue;
+        const group = museum.rooms[room.id] || new THREE.Group();
         group.updateMatrixWorld(true);
         const cells = [];
         for (const child of [...group.children]) {
@@ -57,7 +64,7 @@ export function createRoomCulling(museum) {
             const cz = (box.min.z + box.max.z) / 2;
             cells.push({ cell, x: cx, z: cz, r: Math.hypot(box.max.x - box.min.x, box.max.z - box.min.z) / 2 + MARGIN });
         }
-        rooms.set(room.id, { room, group, cells, portal: portalOf(room), mode: '' });
+        rooms.set(room.id, { room, group, cells, portal: portalOf(room), shell: shells[room.id], way: wayOut(room) });
     }
 
     let current = ROOM_BY_ID.home;
@@ -91,9 +98,12 @@ export function createRoomCulling(museum) {
         entry.wedges = list.slice();
         if (!list.length) {
             entry.group.visible = true;
+            if (entry.shell) entry.shell.visible = true;
             for (const c of entry.cells) c.cell.visible = true;
             return;
         }
+        const s = entry.portal;
+        if (entry.shell) entry.shell.visible = !s || inside({ x: (s.ax + s.bx) / 2, z: (s.az + s.bz) / 2, r: Math.hypot(s.bx - s.ax, s.bz - s.az) / 2 }, x, z, list);
         // Pieces that span the room (its picture lights, one instanced mesh)
         // are drawn only if something else in the room is.
         let any = false;
@@ -117,17 +127,13 @@ export function createRoomCulling(museum) {
             eye.z = z;
             current = roomAt(x, z) || current;
             const here = rooms.get(current.id);
-            const hall = rooms.get('hall');
             for (const entry of rooms.values()) {
                 wedges.length = 0;
                 if (entry === here) { show(entry, x, z, wedges); continue; }
-                // The way out of this room, then the way into that one.
-                if (here?.portal) {
-                    const w = wedge(x, z, here.portal);
-                    if (w) wedges.push(w);
-                }
-                if (entry !== hall && entry.portal) {
-                    const w = wedge(x, z, entry.portal);
+                // Out of this room as far as the two ways meet, then in to that one.
+                const crossed = [...here.way.filter((r) => !entry.way.includes(r)), ...entry.way.filter((r) => !here.way.includes(r))];
+                for (const r of crossed) {
+                    const w = wedge(x, z, rooms.get(r.id).portal);
                     if (w) wedges.push(w);
                 }
                 show(entry, x, z, wedges);
@@ -151,11 +157,14 @@ export function createRoomCulling(museum) {
             for (let o = object; o; o = o.parent) if (!o.visible) return false;
             return true;
         },
+        /** Forget where the eye was, so the next update sets everything again. */
+        refresh() { stamp = ''; },
         /** Everything on (for a capture or a debug view). */
         showAll() {
             stamp = '';
             for (const entry of rooms.values()) {
                 entry.group.visible = true;
+                if (entry.shell) entry.shell.visible = true;
                 entry.wedges = [];
                 for (const c of entry.cells) c.cell.visible = true;
             }

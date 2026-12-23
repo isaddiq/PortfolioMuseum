@@ -1,482 +1,620 @@
 {
- "assets/images/certificates/best-paper-award-2022.png": {
-  "src": "assets/museum/images/certificates/best-paper-award-2022.webp",
-  "w": 1055,
-  "h": 1682
- },
- "assets/images/certificates/best-paper-award-2023.jpg": {
-  "src": "assets/museum/images/certificates/best-paper-award-2023.webp",
-  "w": 1792,
-  "h": 2584
- },
- "assets/images/certificates/coursera-bim-application-for-engineers-certificate.jpeg": {
-  "src": "assets/museum/images/certificates/coursera-bim-application-for-engineers-certificate.webp",
-  "w": 1772,
-  "h": 928
- },
- "assets/images/certificates/coursera-programming-for-everybody-python-certificate.jpg": {
-  "src": "assets/museum/images/certificates/coursera-programming-for-everybody-python-certificate.webp",
-  "w": 6600,
-  "h": 5100
- },
- "assets/images/certificates/coursera-python-access-web-data-certificate.jpg": {
-  "src": "assets/museum/images/certificates/coursera-python-access-web-data-certificate.webp",
-  "w": 6600,
-  "h": 5100
- },
- "assets/images/certificates/coursera-python-data-structures-certificate.jpg": {
-  "src": "assets/museum/images/certificates/coursera-python-data-structures-certificate.webp",
-  "w": 6600,
-  "h": 5100
- },
- "assets/images/certificates/elsevier-certificate-of-reviewing-2026-09-aei.jpg": {
-  "src": "assets/museum/images/certificates/elsevier-certificate-of-reviewing-2026-09-aei.webp",
-  "w": 2376,
-  "h": 1836
- },
- "assets/images/certificates/elsevier-certificate-of-reviewing-2026.jpg": {
-  "src": "assets/museum/images/certificates/elsevier-certificate-of-reviewing-2026.webp",
-  "w": 2310,
-  "h": 1785
- },
- "assets/images/certificates/iccepm-2024-participation-certificate.jpg": {
-  "src": "assets/museum/images/certificates/iccepm-2024-participation-certificate.webp",
-  "w": 796,
-  "h": 1124
- },
- "assets/images/certificates/iccepm-2025-participation-certificate.jpg": {
-  "src": "assets/museum/images/certificates/iccepm-2025-participation-certificate.webp",
-  "w": 13100,
-  "h": 7300
- },
- "assets/images/certificates/ijser-polyethylene-sand-blocks-publication-certificate.jpg": {
-  "src": "assets/museum/images/certificates/ijser-polyethylene-sand-blocks-publication-certificate.webp",
-  "w": 6600,
-  "h": 5100
- },
- "assets/images/certificates/khu-academic-excellence-award-2026.png": {
-  "src": "assets/museum/images/certificates/khu-academic-excellence-award-2026.webp",
-  "w": 629,
-  "h": 665
- },
- "assets/images/certificates/microsoft-office-specialist-word-2013-certificate.png": {
-  "src": "assets/museum/images/certificates/microsoft-office-specialist-word-2013-certificate.webp",
-  "w": 1392,
-  "h": 1031
- },
- "assets/images/certificates/springer-nature-reviewer-certificate-2026-04-16.jpg": {
-  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-04-16.webp",
-  "w": 2976,
-  "h": 4209
- },
- "assets/images/certificates/springer-nature-reviewer-certificate-2026-05-08.jpg": {
-  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-05-08.webp",
-  "w": 2976,
-  "h": 4209
- },
- "assets/images/certificates/springer-nature-reviewer-certificate-2026-09-08.jpg": {
-  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-09-08.webp",
-  "w": 2976,
-  "h": 4209
- },
- "assets/images/certificates/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.jpg": {
-  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.webp",
-  "w": 1488,
-  "h": 2104
- },
- "assets/images/certificates/springer-nature-reviewer-certificate-2026-10-06.jpg": {
-  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-10-06.webp",
-  "w": 2380,
-  "h": 3367
- },
- "assets/images/certificates/uet-peshawar-survey-camp-certificate.jpg": {
-  "src": "assets/museum/images/certificates/uet-peshawar-survey-camp-certificate.webp",
-  "w": 4958,
-  "h": 7017
- },
- "assets/images/certificates/unity-creative-core-certificate.jpg": {
-  "src": "assets/museum/images/certificates/unity-creative-core-certificate.webp",
-  "w": 1056,
-  "h": 816
- },
- "assets/images/certificates/unity-essentials-pathway-certificate.jpg": {
-  "src": "assets/museum/images/certificates/unity-essentials-pathway-certificate.webp",
-  "w": 1056,
-  "h": 816
- },
- "assets/images/certificates/unity-junior-programmer-certificate.jpg": {
-  "src": "assets/museum/images/certificates/unity-junior-programmer-certificate.webp",
-  "w": 1056,
-  "h": 816
- },
- "assets/images/certificates/unity-vr-development-certificate.jpg": {
-  "src": "assets/museum/images/certificates/unity-vr-development-certificate.webp",
-  "w": 1056,
-  "h": 816
- },
- "assets/images/covers/activities-cover.webp": {
-  "src": "assets/museum/images/covers/activities-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/certifications-awards-cover.webp": {
-  "src": "assets/museum/images/covers/certifications-awards-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/contact-cover.webp": {
-  "src": "assets/museum/images/covers/contact-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/education-cover.webp": {
-  "src": "assets/museum/images/covers/education-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/experience-cover.webp": {
-  "src": "assets/museum/images/covers/experience-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/home-cover.webp": {
-  "src": "assets/museum/images/covers/home-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/projects-cover.webp": {
-  "src": "assets/museum/images/covers/projects-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/publication-cover.webp": {
-  "src": "assets/museum/images/covers/publication-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/skills-cover.webp": {
-  "src": "assets/museum/images/covers/skills-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/covers/software-cover.webp": {
-  "src": "assets/museum/images/covers/software-cover.webp",
-  "w": 2048,
-  "h": 768
- },
- "assets/images/Keywords/ai.webp": {
-  "src": "assets/museum/images/Keywords/ai.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/bim.webp": {
-  "src": "assets/museum/images/Keywords/bim.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/dfma.webp": {
-  "src": "assets/museum/images/Keywords/dfma.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/informatics.webp": {
-  "src": "assets/museum/images/Keywords/informatics.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/interop.webp": {
-  "src": "assets/museum/images/Keywords/interop.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/robotics.webp": {
-  "src": "assets/museum/images/Keywords/robotics.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/twin.webp": {
-  "src": "assets/museum/images/Keywords/twin.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/Keywords/xr.webp": {
-  "src": "assets/museum/images/Keywords/xr.webp",
-  "w": 724,
-  "h": 543
- },
- "assets/images/news/graduation.jpg": {
-  "src": "assets/museum/images/news/graduation.webp",
-  "w": 3024,
-  "h": 4032
- },
- "assets/images/news/jcem-dfx-modular-highrise-thumb.jpg": {
-  "src": "assets/museum/images/news/jcem-dfx-modular-highrise-thumb.webp",
-  "w": 960,
-  "h": 532
- },
- "assets/images/news/jcem-dfx-modular-highrise.jpg": {
-  "src": "assets/museum/images/news/jcem-dfx-modular-highrise.webp",
-  "w": 2400,
-  "h": 746
- },
- "assets/images/profile/Profile_1.png": {
-  "src": "assets/museum/images/profile/Profile_1.webp",
-  "w": 1102,
-  "h": 1427
- },
- "assets/images/profile/Profile_2.jpg": {
-  "src": "assets/museum/images/profile/Profile_2.webp",
-  "w": 3024,
-  "h": 4032
- },
- "assets/images/profile/Profile_3.jpg": {
-  "src": "assets/museum/images/profile/Profile_3.webp",
-  "w": 1080,
-  "h": 1080
- },
- "assets/images/projects/ai-architectural-design-project.webp": {
-  "src": "assets/museum/images/projects/ai-architectural-design-project.webp",
-  "w": 1448,
-  "h": 1086
- },
- "assets/images/projects/bending-active-structure-project.png": {
-  "src": "assets/museum/images/projects/bending-active-structure-project.webp",
-  "w": 1566,
-  "h": 1005
- },
- "assets/images/projects/bim-ai-cost-estimation-project.webp": {
-  "src": "assets/museum/images/projects/bim-ai-cost-estimation-project.webp",
-  "w": 1448,
-  "h": 1086
- },
- "assets/images/projects/energy-form-project.png": {
-  "src": "assets/museum/images/projects/energy-form-project.webp",
-  "w": 1536,
-  "h": 1024
- },
- "assets/images/projects/open-bim-code-compliance-project.webp": {
-  "src": "assets/museum/images/projects/open-bim-code-compliance-project.webp",
-  "w": 1448,
-  "h": 1086
- },
- "assets/images/projects/robot-friendly-building-design-project.webp": {
-  "src": "assets/museum/images/projects/robot-friendly-building-design-project.webp",
-  "w": 1448,
-  "h": 1086
- },
- "assets/images/seminar/Seminar_CIOB.jpg": {
-  "src": "assets/museum/images/seminar/Seminar_CIOB.webp",
-  "w": 3367,
-  "h": 2382
- },
- "assets/images/software/bim-graph-visualization-preview.jpg": {
-  "src": "assets/museum/images/software/bim-graph-visualization-preview.webp",
-  "w": 1504,
-  "h": 870
- },
- "assets/images/software/bim2bot-lab-hero.webp": {
-  "src": "assets/museum/images/software/bim2bot-lab-hero.webp",
-  "w": 1911,
-  "h": 900
- },
- "assets/images/software/bimunixchange-aec-to-xr-pipeline.png": {
-  "src": "assets/museum/images/software/bimunixchange-aec-to-xr-pipeline.webp",
-  "w": 1672,
-  "h": 941
- },
- "assets/images/software/ifc-explorer-web-viewer-screenshot.jpg": {
-  "src": "assets/museum/images/software/ifc-explorer-web-viewer-screenshot.webp",
-  "w": 1912,
-  "h": 875
- },
- "assets/images/software/ifc2unity-editor-preview.jpg": {
-  "src": "assets/museum/images/software/ifc2unity-editor-preview.webp",
-  "w": 4776,
-  "h": 3752
- },
- "assets/images/software/ifcusd-converter-preview.png": {
-  "src": "assets/museum/images/software/ifcusd-converter-preview.webp",
-  "w": 1536,
-  "h": 1024
- },
- "assets/images/software/roboaccess-bim-preview.png": {
-  "src": "assets/museum/images/software/roboaccess-bim-preview.webp",
-  "w": 1672,
-  "h": 941
- },
- "assets/images/venues/automation-in-construction.jpg": {
-  "src": "assets/museum/images/venues/automation-in-construction.webp",
-  "w": 576,
-  "h": 768
- },
- "assets/images/venues/journal-of-computational-design-and-engineering.jpg": {
-  "src": "assets/museum/images/venues/journal-of-computational-design-and-engineering.webp",
-  "w": 571,
-  "h": 768
- },
  "assets/icons/skills/anthropic-claude-logo.png": {
   "src": "assets/museum/icons/skills/anthropic-claude-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "c24aa04ba79d"
  },
  "assets/icons/skills/autodesk-3ds-max-logo.png": {
   "src": "assets/museum/icons/skills/autodesk-3ds-max-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "878409739ee0"
  },
  "assets/icons/skills/autodesk-autocad-logo.png": {
   "src": "assets/museum/icons/skills/autodesk-autocad-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "05cb41cf2eef"
  },
  "assets/icons/skills/autodesk-navisworks-logo.png": {
   "src": "assets/museum/icons/skills/autodesk-navisworks-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "3164e0494c87"
  },
  "assets/icons/skills/autodesk-revit-logo.png": {
   "src": "assets/museum/icons/skills/autodesk-revit-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "466e162fca22"
  },
  "assets/icons/skills/bentley-synchro-logo.png": {
   "src": "assets/museum/icons/skills/bentley-synchro-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "db532ad8be0a"
  },
  "assets/icons/skills/blender-logo.png": {
   "src": "assets/museum/icons/skills/blender-logo.webp",
   "w": 48,
-  "h": 48
- },
- "assets/icons/skills/cursor-logo.png": {
-  "src": "assets/museum/icons/skills/cursor-logo.webp",
-  "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "098ceabc1c95"
  },
  "assets/icons/skills/flask-logo.png": {
   "src": "assets/museum/icons/skills/flask-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "5789c1308eaa"
  },
  "assets/icons/skills/github-copilot-logo.png": {
   "src": "assets/museum/icons/skills/github-copilot-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "30973e8effc0"
  },
  "assets/icons/skills/github-logo.png": {
   "src": "assets/museum/icons/skills/github-logo.webp",
   "w": 512,
-  "h": 512
- },
- "assets/icons/skills/google-antigravity-logo.png": {
-  "src": "assets/museum/icons/skills/google-antigravity-logo.webp",
-  "w": 48,
-  "h": 48
+  "h": 512,
+  "sha": "beb66a738f4f"
  },
  "assets/icons/skills/graphisoft-archicad-logo.png": {
   "src": "assets/museum/icons/skills/graphisoft-archicad-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "fd6acfe541d3"
  },
  "assets/icons/skills/hugging-face-transformers-logo.png": {
   "src": "assets/museum/icons/skills/hugging-face-transformers-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "34a24ac6833d"
  },
  "assets/icons/skills/matplotlib-logo.png": {
   "src": "assets/museum/icons/skills/matplotlib-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "0bb65df11134"
  },
  "assets/icons/skills/nltk-logo.png": {
   "src": "assets/museum/icons/skills/nltk-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "1a78df12474e"
  },
  "assets/icons/skills/numpy-logo.png": {
   "src": "assets/museum/icons/skills/numpy-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "20cbc0175a5f"
  },
  "assets/icons/skills/openai-codex-logo.png": {
   "src": "assets/museum/icons/skills/openai-codex-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "3de21ad8a617"
  },
  "assets/icons/skills/pandas-logo.png": {
   "src": "assets/museum/icons/skills/pandas-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "53e79b2d8210"
  },
  "assets/icons/skills/rhinoceros-3d-logo.png": {
   "src": "assets/museum/icons/skills/rhinoceros-3d-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "618b0cc9a781"
  },
  "assets/icons/skills/sketchup-logo.png": {
   "src": "assets/museum/icons/skills/sketchup-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "ba9395cbcdc4"
  },
  "assets/icons/skills/twinmotion-logo.png": {
   "src": "assets/museum/icons/skills/twinmotion-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "d61e547b08b2"
  },
  "assets/icons/skills/unity-logo.png": {
   "src": "assets/museum/icons/skills/unity-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "066fca9151d8"
  },
  "assets/icons/skills/unreal-engine-logo.png": {
   "src": "assets/museum/icons/skills/unreal-engine-logo.webp",
   "w": 48,
-  "h": 48
+  "h": 48,
+  "sha": "a392d49f90aa"
  },
- "assets/icons/social/google-scholar-logo.png": {
-  "src": "assets/museum/icons/social/google-scholar-logo.webp",
+ "assets/images/Keywords/ai.webp": {
+  "src": "assets/museum/images/Keywords/ai.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "24a143e5724a"
+ },
+ "assets/images/Keywords/bim.webp": {
+  "src": "assets/museum/images/Keywords/bim.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "f777ff209bc8"
+ },
+ "assets/images/Keywords/dfma.webp": {
+  "src": "assets/museum/images/Keywords/dfma.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "11b50fb887ac"
+ },
+ "assets/images/Keywords/informatics.webp": {
+  "src": "assets/museum/images/Keywords/informatics.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "ee6038739342"
+ },
+ "assets/images/Keywords/interop.webp": {
+  "src": "assets/museum/images/Keywords/interop.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "492e67f6c788"
+ },
+ "assets/images/Keywords/navigation.webp": {
+  "src": "assets/museum/images/Keywords/navigation.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "0d9d197f0cbc"
+ },
+ "assets/images/Keywords/robotics.webp": {
+  "src": "assets/museum/images/Keywords/robotics.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "fb1986290dcf"
+ },
+ "assets/images/Keywords/twin.webp": {
+  "src": "assets/museum/images/Keywords/twin.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "fea6b9abcdeb"
+ },
+ "assets/images/Keywords/xr.webp": {
+  "src": "assets/museum/images/Keywords/xr.webp",
+  "w": 724,
+  "h": 543,
+  "sha": "0a7d5993b37b"
+ },
+ "assets/images/certificates/best-paper-award-2022.png": {
+  "src": "assets/museum/images/certificates/best-paper-award-2022.webp",
+  "w": 1055,
+  "h": 1682,
+  "sha": "9e03974174cc"
+ },
+ "assets/images/certificates/best-paper-award-2023.jpg": {
+  "src": "assets/museum/images/certificates/best-paper-award-2023.webp",
+  "w": 1792,
+  "h": 2584,
+  "sha": "468a3d8f48f3"
+ },
+ "assets/images/certificates/coursera-bim-application-for-engineers-certificate.jpeg": {
+  "src": "assets/museum/images/certificates/coursera-bim-application-for-engineers-certificate.webp",
+  "w": 1772,
+  "h": 928,
+  "sha": "7632f6e60b90"
+ },
+ "assets/images/certificates/coursera-programming-for-everybody-python-certificate.jpg": {
+  "src": "assets/museum/images/certificates/coursera-programming-for-everybody-python-certificate.webp",
+  "w": 6600,
+  "h": 5100,
+  "sha": "6a735321287d"
+ },
+ "assets/images/certificates/coursera-python-access-web-data-certificate.jpg": {
+  "src": "assets/museum/images/certificates/coursera-python-access-web-data-certificate.webp",
+  "w": 6600,
+  "h": 5100,
+  "sha": "d7b3ab2f5eba"
+ },
+ "assets/images/certificates/coursera-python-data-structures-certificate.jpg": {
+  "src": "assets/museum/images/certificates/coursera-python-data-structures-certificate.webp",
+  "w": 6600,
+  "h": 5100,
+  "sha": "8960a8d71f8e"
+ },
+ "assets/images/certificates/elsevier-certificate-of-reviewing-2026-09-aei.jpg": {
+  "src": "assets/museum/images/certificates/elsevier-certificate-of-reviewing-2026-09-aei.webp",
+  "w": 2376,
+  "h": 1836,
+  "sha": "9f54422a3a36"
+ },
+ "assets/images/certificates/elsevier-certificate-of-reviewing-2026.jpg": {
+  "src": "assets/museum/images/certificates/elsevier-certificate-of-reviewing-2026.webp",
+  "w": 2310,
+  "h": 1785,
+  "sha": "24021dc99625"
+ },
+ "assets/images/certificates/iccepm-2024-participation-certificate.jpg": {
+  "src": "assets/museum/images/certificates/iccepm-2024-participation-certificate.webp",
+  "w": 796,
+  "h": 1124,
+  "sha": "07959d39c6ed"
+ },
+ "assets/images/certificates/iccepm-2025-participation-certificate.jpg": {
+  "src": "assets/museum/images/certificates/iccepm-2025-participation-certificate.webp",
+  "w": 13100,
+  "h": 7300,
+  "sha": "99f5684d0188"
+ },
+ "assets/images/certificates/ijser-polyethylene-sand-blocks-publication-certificate.jpg": {
+  "src": "assets/museum/images/certificates/ijser-polyethylene-sand-blocks-publication-certificate.webp",
+  "w": 6600,
+  "h": 5100,
+  "sha": "22f8628351b4"
+ },
+ "assets/images/certificates/khu-academic-excellence-award-2026.png": {
+  "src": "assets/museum/images/certificates/khu-academic-excellence-award-2026.webp",
+  "w": 629,
+  "h": 665,
+  "sha": "318e206d4bf6"
+ },
+ "assets/images/certificates/khu-best-academic-award-2026.jpg": {
+  "src": "assets/museum/images/certificates/khu-best-academic-award-2026.webp",
+  "w": 2480,
+  "h": 3482,
+  "sha": "0d93f443670a"
+ },
+ "assets/images/certificates/microsoft-office-specialist-word-2013-certificate.png": {
+  "src": "assets/museum/images/certificates/microsoft-office-specialist-word-2013-certificate.webp",
+  "w": 1392,
+  "h": 1031,
+  "sha": "575e17c1f188"
+ },
+ "assets/images/certificates/springer-nature-reviewer-certificate-2026-04-16.jpg": {
+  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-04-16.webp",
+  "w": 2976,
+  "h": 4209,
+  "sha": "b7fa20c15650"
+ },
+ "assets/images/certificates/springer-nature-reviewer-certificate-2026-05-08.jpg": {
+  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-05-08.webp",
+  "w": 2976,
+  "h": 4209,
+  "sha": "ddb5a125e5ab"
+ },
+ "assets/images/certificates/springer-nature-reviewer-certificate-2026-09-08.jpg": {
+  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-09-08.webp",
+  "w": 2976,
+  "h": 4209,
+  "sha": "86c735c1b7ae"
+ },
+ "assets/images/certificates/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.jpg": {
+  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.webp",
+  "w": 1488,
+  "h": 2104,
+  "sha": "49de6b577188"
+ },
+ "assets/images/certificates/springer-nature-reviewer-certificate-2026-10-06.jpg": {
+  "src": "assets/museum/images/certificates/springer-nature-reviewer-certificate-2026-10-06.webp",
+  "w": 2380,
+  "h": 3367,
+  "sha": "4280a2d0f405"
+ },
+ "assets/images/certificates/uet-peshawar-survey-camp-certificate.jpg": {
+  "src": "assets/museum/images/certificates/uet-peshawar-survey-camp-certificate.webp",
+  "w": 4958,
+  "h": 7017,
+  "sha": "4dd2fda60f65"
+ },
+ "assets/images/certificates/unity-creative-core-certificate.jpg": {
+  "src": "assets/museum/images/certificates/unity-creative-core-certificate.webp",
+  "w": 1056,
+  "h": 816,
+  "sha": "e42ea9bb3d96"
+ },
+ "assets/images/certificates/unity-essentials-pathway-certificate.jpg": {
+  "src": "assets/museum/images/certificates/unity-essentials-pathway-certificate.webp",
+  "w": 1056,
+  "h": 816,
+  "sha": "b0ce8604c067"
+ },
+ "assets/images/certificates/unity-junior-programmer-certificate.jpg": {
+  "src": "assets/museum/images/certificates/unity-junior-programmer-certificate.webp",
+  "w": 1056,
+  "h": 816,
+  "sha": "a873fded6596"
+ },
+ "assets/images/certificates/unity-vr-development-certificate.jpg": {
+  "src": "assets/museum/images/certificates/unity-vr-development-certificate.webp",
+  "w": 1056,
+  "h": 816,
+  "sha": "fd73f2467b05"
+ },
+ "assets/images/covers/activities-cover.webp": {
+  "src": "assets/museum/images/covers/activities-cover.webp",
   "w": 2048,
-  "h": 2048
+  "h": 768,
+  "sha": "4cbf065f88b3"
  },
- "assets/icons/social/linkedin-logo.png": {
-  "src": "assets/museum/icons/social/linkedin-logo.webp",
-  "w": 512,
-  "h": 512
- },
- "assets/icons/social/orcid-id-logo.png": {
-  "src": "assets/museum/icons/social/orcid-id-logo.webp",
-  "w": 512,
-  "h": 512
- },
- "assets/icons/social/researchgate-logo.png": {
-  "src": "assets/museum/icons/social/researchgate-logo.webp",
+ "assets/images/covers/certifications-awards-cover.webp": {
+  "src": "assets/museum/images/covers/certifications-awards-cover.webp",
   "w": 2048,
-  "h": 2048
+  "h": 768,
+  "sha": "0e839ff96a37"
+ },
+ "assets/images/covers/contact-cover.webp": {
+  "src": "assets/museum/images/covers/contact-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "b0c058c54124"
+ },
+ "assets/images/covers/education-cover.webp": {
+  "src": "assets/museum/images/covers/education-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "ee5f1321831e"
+ },
+ "assets/images/covers/experience-cover.webp": {
+  "src": "assets/museum/images/covers/experience-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "1069e2ee9329"
+ },
+ "assets/images/covers/home-cover.webp": {
+  "src": "assets/museum/images/covers/home-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "ac3dc2ae73b6"
+ },
+ "assets/images/covers/projects-cover.webp": {
+  "src": "assets/museum/images/covers/projects-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "1bca6da880bf"
+ },
+ "assets/images/covers/publication-cover.webp": {
+  "src": "assets/museum/images/covers/publication-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "d21ccdca8e96"
+ },
+ "assets/images/covers/skills-cover.webp": {
+  "src": "assets/museum/images/covers/skills-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "5ec7175f542b"
+ },
+ "assets/images/covers/software-cover.webp": {
+  "src": "assets/museum/images/covers/software-cover.webp",
+  "w": 2048,
+  "h": 768,
+  "sha": "5b2e60f2009e"
+ },
+ "assets/images/news/graduation.webp": {
+  "src": "assets/museum/images/news/graduation.webp",
+  "w": 1800,
+  "h": 2400,
+  "sha": "3dd1a6231c77"
+ },
+ "assets/images/news/itcon-journal-about.png": {
+  "src": "assets/museum/images/news/itcon-journal-about.webp",
+  "w": 1213,
+  "h": 723,
+  "sha": "ae9dff7b7133"
+ },
+ "assets/images/news/jcem-dfx-modular-highrise-thumb.jpg": {
+  "src": "assets/museum/images/news/jcem-dfx-modular-highrise-thumb.webp",
+  "w": 960,
+  "h": 532,
+  "sha": "8b912f956188"
+ },
+ "assets/images/news/jcem-dfx-modular-highrise.webp": {
+  "src": "assets/museum/images/news/jcem-dfx-modular-highrise.webp",
+  "w": 1800,
+  "h": 560,
+  "sha": "4eb35d75af5b"
+ },
+ "assets/images/news/rineng-journal-about.webp": {
+  "src": "assets/museum/images/news/rineng-journal-about.webp",
+  "w": 1592,
+  "h": 727,
+  "sha": "8f3229d022d0"
+ },
+ "assets/images/news/roboready-tutorial-thumb.webp": {
+  "src": "assets/museum/images/news/roboready-tutorial-thumb.webp",
+  "w": 900,
+  "h": 720,
+  "sha": "c643dbd2cbe7"
+ },
+ "assets/images/profile/Profile_1.webp": {
+  "src": "assets/museum/images/profile/Profile_1.webp",
+  "w": 800,
+  "h": 800,
+  "sha": "2dc7625f7e70"
+ },
+ "assets/images/profile/Profile_2.webp": {
+  "src": "assets/museum/images/profile/Profile_2.webp",
+  "w": 800,
+  "h": 1067,
+  "sha": "e69574710250"
+ },
+ "assets/images/profile/Profile_3.webp": {
+  "src": "assets/museum/images/profile/Profile_3.webp",
+  "w": 800,
+  "h": 800,
+  "sha": "c2b5985ae6f8"
+ },
+ "assets/images/projects/ai-architectural-design-project.gif": {
+  "src": "assets/museum/images/projects/ai-architectural-design-project.webp",
+  "w": 1448,
+  "h": 1086,
+  "sha": "a46fb96b2f06"
+ },
+ "assets/images/projects/bending-active-structure-project.gif": {
+  "src": "assets/museum/images/projects/bending-active-structure-project.webp",
+  "w": 1566,
+  "h": 1005,
+  "sha": "bf0d61b78550"
+ },
+ "assets/images/projects/bim-ai-cost-estimation-project.gif": {
+  "src": "assets/museum/images/projects/bim-ai-cost-estimation-project.webp",
+  "w": 1448,
+  "h": 1086,
+  "sha": "2ec33f0d35b9"
+ },
+ "assets/images/projects/energy-form-project.gif": {
+  "src": "assets/museum/images/projects/energy-form-project.webp",
+  "w": 1536,
+  "h": 1024,
+  "sha": "d18a724f2803"
+ },
+ "assets/images/projects/open-bim-code-compliance-project.gif": {
+  "src": "assets/museum/images/projects/open-bim-code-compliance-project.webp",
+  "w": 1448,
+  "h": 1086,
+  "sha": "df78678285e4"
+ },
+ "assets/images/projects/robot-friendly-building-design-project.gif": {
+  "src": "assets/museum/images/projects/robot-friendly-building-design-project.webp",
+  "w": 1448,
+  "h": 1086,
+  "sha": "5e82d529265d"
+ },
+ "assets/images/seminar/Seminar_CIOB.webp": {
+  "src": "assets/museum/images/seminar/Seminar_CIOB.webp",
+  "w": 1800,
+  "h": 1273,
+  "sha": "505884fddeea"
+ },
+ "assets/images/software/bim-graph-visualization-preview.webp": {
+  "src": "assets/museum/images/software/bim-graph-visualization-preview.webp",
+  "w": 1504,
+  "h": 870,
+  "sha": "6f93f6715d1d"
+ },
+ "assets/images/software/bim-knowledge-graph-studio-preview.webp": {
+  "src": "assets/museum/images/software/bim-knowledge-graph-studio-preview.webp",
+  "w": 1800,
+  "h": 857,
+  "sha": "56820062a2f2"
+ },
+ "assets/images/software/bim2ar-ar-verify-inspection.jpg": {
+  "src": "assets/museum/images/software/bim2ar-ar-verify-inspection.webp",
+  "w": 1200,
+  "h": 630,
+  "sha": "9e6fa3d94ece"
+ },
+ "assets/images/software/bim2bem-analytical-surfaces.webp": {
+  "src": "assets/museum/images/software/bim2bem-analytical-surfaces.webp",
+  "w": 1600,
+  "h": 1000,
+  "sha": "70152ff32906"
+ },
+ "assets/images/software/bim2bot-lab-hero.webp": {
+  "src": "assets/museum/images/software/bim2bot-lab-hero.webp",
+  "w": 1911,
+  "h": 900,
+  "sha": "aa8cd5bb9cf7"
+ },
+ "assets/images/software/bim2reuse-overview.webp": {
+  "src": "assets/museum/images/software/bim2reuse-overview.webp",
+  "w": 1600,
+  "h": 1000,
+  "sha": "27a5fa10d9ee"
+ },
+ "assets/images/software/bim2sim-simulation.webp": {
+  "src": "assets/museum/images/software/bim2sim-simulation.webp",
+  "w": 1600,
+  "h": 1000,
+  "sha": "085b565054c0"
+ },
+ "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp": {
+  "src": "assets/museum/images/software/bimunixchange-aec-to-xr-pipeline.webp",
+  "w": 1672,
+  "h": 941,
+  "sha": "3b007bfe2d79"
+ },
+ "assets/images/software/ifc-explorer-web-viewer-screenshot.webp": {
+  "src": "assets/museum/images/software/ifc-explorer-web-viewer-screenshot.webp",
+  "w": 1800,
+  "h": 824,
+  "sha": "6427ef4518d9"
+ },
+ "assets/images/software/ifc2unity-editor-preview.webp": {
+  "src": "assets/museum/images/software/ifc2unity-editor-preview.webp",
+  "w": 1800,
+  "h": 1414,
+  "sha": "603e48b3bde5"
+ },
+ "assets/images/software/ifcusd-round-trip-workflow.webp": {
+  "src": "assets/museum/images/software/ifcusd-round-trip-workflow.webp",
+  "w": 1448,
+  "h": 1086,
+  "sha": "15fe6a42ec1e"
+ },
+ "assets/images/software/khu-global-campus-digital-twin.webp": {
+  "src": "assets/museum/images/software/khu-global-campus-digital-twin.webp",
+  "w": 1800,
+  "h": 858,
+  "sha": "7b10dcae798f"
+ },
+ "assets/images/software/parametra-design-studio.webp": {
+  "src": "assets/museum/images/software/parametra-design-studio.webp",
+  "w": 1668,
+  "h": 881,
+  "sha": "1bb9295217ba"
+ },
+ "assets/images/software/posters/reunixchange.webp": {
+  "src": "assets/museum/images/software/posters/reunixchange.webp",
+  "w": 1280,
+  "h": 720,
+  "sha": "2dc1c984f550"
+ },
+ "assets/images/software/roboready-tutorial-thumbnail.webp": {
+  "src": "assets/museum/images/software/roboready-tutorial-thumbnail.webp",
+  "w": 1280,
+  "h": 720,
+  "sha": "d05bd2e26e9a"
+ },
+ "assets/images/venues/automation-in-construction.webp": {
+  "src": "assets/images/venues/automation-in-construction.webp",
+  "w": 576,
+  "h": 768,
+  "sha": "0faa0d2011b9"
+ },
+ "assets/images/venues/journal-of-computational-design-and-engineering.webp": {
+  "src": "assets/images/venues/journal-of-computational-design-and-engineering.webp",
+  "w": 571,
+  "h": 768,
+  "sha": "2d394f1f79c3"
  },
  "assets/logos/organizations/buildingsmart-korea-logo.png": {
   "src": "assets/museum/logos/organizations/buildingsmart-korea-logo.webp",
   "w": 119,
-  "h": 119
+  "h": 119,
+  "sha": "222178872368"
  },
  "assets/logos/organizations/ita-lab-logo.png": {
   "src": "assets/museum/logos/organizations/ita-lab-logo.webp",
   "w": 296,
-  "h": 123
+  "h": 123,
+  "sha": "e4f747ccc429"
  },
  "assets/logos/organizations/kyung-hee-university-logo.png": {
   "src": "assets/museum/logos/organizations/kyung-hee-university-logo.webp",
   "w": 1285,
-  "h": 1023
+  "h": 1023,
+  "sha": "1850186cf2f3"
  },
  "assets/logos/organizations/uet-peshawar-logo.png": {
   "src": "assets/museum/logos/organizations/uet-peshawar-logo.webp",
   "w": 640,
-  "h": 629
+  "h": 629,
+  "sha": "a80e9a503936"
  },
  "assets/logos/organizations/value-engineering-pakistan-logo.png": {
   "src": "assets/museum/logos/organizations/value-engineering-pakistan-logo.webp",
   "w": 512,
-  "h": 512
+  "h": 512,
+  "sha": "60a2e33d497d"
  }
 }

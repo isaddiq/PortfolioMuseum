@@ -1,96 +1,104 @@
 {
   "name": "Saddiq Ur Rehman",
-  "title": "Researcher, buildingSMART Korea",
+  "title": "PhD in Architecture · BIM, XR & Construction Robotics Researcher",
   "tagline": "Construction informatics · BIM · XR · AI · Digital twins · Construction automation",
   "portraits": [
     {
-      "src": "assets/images/profile/Profile_2.jpg",
+      "src": "assets/images/profile/Profile_1.webp",
       "alt": "Saddiq Ur Rehman"
     },
     {
-      "src": "assets/images/profile/Profile_3.jpg",
+      "src": "assets/images/profile/Profile_2.webp",
       "alt": "Saddiq Ur Rehman"
     },
     {
-      "src": "assets/images/profile/Profile_1.png",
+      "src": "assets/images/profile/Profile_3.webp",
       "alt": "Saddiq Ur Rehman"
     }
   ],
   "about": [
-    "I am a researcher at buildingSMART Korea, where I work on the Human and Robot collaboration for using elevators in hospital buildings. I received my PhD in Architecture from the Department of Architecture at Kyung Hee University, South Korea in August 2026, and was awarded the Graduate School’s Best Academic Award for the Department of Architecture. I hold a Bachelor’s degree in Civil Engineering from the University of Engineering and Technology, Peshawar, Pakistan.",
+    "Most recently, I was a researcher at buildingSMART Korea, where I worked on Human and Robot collaboration for using elevators in hospital buildings. I received my PhD in Architecture from the Department of Architecture at Kyung Hee University, South Korea in August 2026, and was awarded the Graduate School’s Best Academic Award for the Department of Architecture. I hold a Bachelor’s degree in Civil Engineering from the University of Engineering and Technology, Peshawar, Pakistan.",
     "My research lies at the intersection of construction informatics, Building Information Modeling (BIM), extended reality, AI, digital twins, and construction automation. I develop semantic and interoperable workflows that connect BIM with game engines, immersive interfaces, robotic systems, and real-time decision-support tools for modular and industrialised construction.",
     "My selected work includes BIM-to-Unity semantic data exchange, Ifc2Unity and IFCExplorer, ReUniXchange, BIM-linked mixed reality inspection and reporting, conversational LLM interfaces for BIM querying, 4D BIM simulation, and digital-twin workflows for immersive AEC applications."
   ],
   "researchInterests": [
     {
+      "icon": "fas fa-cube",
+      "accent": "#2563eb",
       "title": "Building Information Modeling (BIM)",
       "description": "Semantic model data and open standards such as IFC",
-      "icon": "fas fa-cube",
       "image": "assets/images/Keywords/bim.webp",
-      "topic": "BIM & Interoperability",
-      "accent": "#2563eb"
+      "topic": "BIM & Interoperability"
     },
     {
+      "icon": "fas fa-chart-column",
+      "accent": "#0891b2",
       "title": "Construction Informatics",
       "description": "Data-driven methods supporting decisions across the project lifecycle",
-      "icon": "fas fa-chart-column",
       "image": "assets/images/Keywords/informatics.webp",
-      "topic": "",
-      "accent": "#0891b2"
+      "topic": ""
     },
     {
+      "icon": "fas fa-vr-cardboard",
+      "accent": "#7c3aed",
       "title": "Extended Reality (XR)",
       "description": "Immersive VR and mixed reality for design review and site inspection",
-      "icon": "fas fa-vr-cardboard",
       "image": "assets/images/Keywords/xr.webp",
-      "topic": "XR & Game Engines",
-      "accent": "#7c3aed"
+      "topic": "XR & Game Engines"
     },
     {
+      "icon": "fas fa-robot",
+      "accent": "#059669",
       "title": "Construction Robotics",
       "description": "Building models linked to robotic fabrication and on-site operations",
-      "icon": "fas fa-robot",
       "image": "assets/images/Keywords/robotics.webp",
-      "room": "projects",
-      "accent": "#059669"
+      "room": "projects"
     },
     {
+      "icon": "fas fa-industry",
+      "accent": "#ea580c",
       "title": "Design for Manufacturing and Assembly (DfMA)",
       "description": "Modular, off-site production workflows for building delivery",
-      "icon": "fas fa-industry",
       "image": "assets/images/Keywords/dfma.webp",
-      "topic": "Modular & DfMA",
-      "accent": "#ea580c"
+      "topic": "Modular & DfMA"
     },
     {
+      "icon": "fas fa-brain",
+      "accent": "#0d9488",
       "title": "AI for Construction",
       "description": "Language and multimodal interfaces for querying building data",
-      "icon": "fas fa-brain",
       "image": "assets/images/Keywords/ai.webp",
-      "topic": "AI & NLP",
-      "accent": "#0d9488"
+      "topic": "AI & NLP"
     },
     {
+      "icon": "fas fa-clone",
+      "accent": "#d97706",
       "title": "Digital Twin",
       "description": "Schedule and sensor streams linked to live building models",
-      "icon": "fas fa-clone",
       "image": "assets/images/Keywords/twin.webp",
-      "topic": "4D Simulation & Digital Twins",
-      "accent": "#d97706"
+      "topic": "4D Simulation & Digital Twins"
     },
     {
+      "icon": "fas fa-exchange-alt",
+      "accent": "#db2777",
       "title": "BIM Data Interoperability",
       "description": "Semantic mappings that preserve meaning between platforms",
-      "icon": "fas fa-exchange-alt",
       "image": "assets/images/Keywords/interop.webp",
-      "topic": "BIM & Interoperability",
-      "accent": "#db2777"
+      "topic": "BIM & Interoperability"
+    },
+    {
+      "icon": "fas fa-compass",
+      "accent": "#b08d57",
+      "title": "Robotic Navigation & Simulation",
+      "description": "BIM-driven indoor navigation and path planning tested in Unity and ROS simulations",
+      "image": "assets/images/Keywords/navigation.webp",
+      "room": "projects"
     }
   ],
   "education": [
     {
       "id": "edu_khu",
-      "degree": "Integrated M.S-Ph.D in Architecture",
+      "degree": "Ph.D in Architecture",
       "institution": "Kyung Hee University, Global Campus, Korea",
       "website": "https://www.khu.ac.kr",
       "logo": "assets/logos/organizations/kyung-hee-university-logo.png",
@@ -107,7 +115,7 @@
       "institution": "University of Engineering and Technology, Peshawar",
       "website": "https://www.uetpeshawar.edu.pk",
       "logo": "assets/logos/organizations/uet-peshawar-logo.png",
-      "duration": "September 2015 - September 2019",
+      "duration": "September 2015 - August 2019",
       "gpa": "3.39/4.0",
       "advisor": "Professor Irshad Khan",
       "thesis": "Experimental Determination of Capacity of Pile Group and Pile Raft Foundation"
@@ -117,29 +125,62 @@
     {
       "publisher": "Springer Nature",
       "roles": [
-        { "venue": "npj Heritage Science", "role": "Reviewer" },
-        { "venue": "Artificial Intelligence Review", "role": "Reviewer" },
-        { "venue": "Scientific Reports", "role": "Reviewer" },
-        { "venue": "Journal of Umm Al-Qura University for Engineering and Architecture", "role": "Reviewer" }
+        {
+          "venue": "npj Heritage Science",
+          "role": "Reviewer"
+        },
+        {
+          "venue": "Artificial Intelligence Review",
+          "role": "Reviewer"
+        },
+        {
+          "venue": "Scientific Reports",
+          "role": "Reviewer"
+        },
+        {
+          "venue": "Journal of Umm Al-Qura University for Engineering and Architecture",
+          "role": "Reviewer"
+        }
       ]
     },
     {
       "publisher": "Elsevier",
       "roles": [
-        { "venue": "Expert Systems with Applications", "role": "Reviewer" },
-        { "venue": "Advanced Engineering Informatics", "role": "Reviewer" }
+        {
+          "venue": "Expert Systems with Applications",
+          "role": "Reviewer"
+        },
+        {
+          "venue": "Advanced Engineering Informatics",
+          "role": "Reviewer"
+        }
       ]
     },
     {
       "publisher": "Taylor & Francis",
       "roles": [
-        { "venue": "Journal of Asian Architecture and Building Engineering", "role": "Reviewer" }
+        {
+          "venue": "Journal of Asian Architecture and Building Engineering",
+          "role": "Reviewer"
+        }
+      ]
+    },
+    {
+      "publisher": "Open Access Journals",
+      "roles": [
+        {
+          "venue": "Journal of Information Technology in Construction (ITcon)",
+          "role": "Reviewer"
+        }
       ]
     },
     {
       "publisher": "Conferences",
       "roles": [
-        { "venue": "Creative Construction Conference, CCC 2025", "role": "Reviewer" }
+        {
+          "venue": "Creative Construction Conference, CCC 2025",
+          "role": "Reviewer"
+        }
       ]
     }
   ],
@@ -164,17 +205,200 @@
       "lng": 127.0808013,
       "building": "Engineering Building (공학관)",
       "osm": "https://www.openstreetmap.org/way/455725718",
-      "footprint": [[37.2469439,127.0810213],[37.2467455,127.0810301],[37.2467404,127.0808472],[37.2466954,127.0808491],[37.2466961,127.0808755],[37.2463523,127.0808904],[37.2463536,127.0809398],[37.2462811,127.0809429],[37.2462799,127.0808961],[37.2460007,127.080908],[37.2460003,127.0808896],[37.245895,127.080894],[37.2459008,127.081119],[37.2457317,127.081126],[37.2457094,127.080269],[37.2455675,127.0802748],[37.2455611,127.0800447],[37.2458451,127.0800319],[37.2458507,127.0802532],[37.2459103,127.0802507],[37.2459223,127.0807021],[37.2459624,127.0807004],[37.2459617,127.0806774],[37.2466653,127.0806453],[37.246666,127.0806689],[37.2467328,127.0806658],[37.2467211,127.0802591],[37.2467541,127.0802576],[37.2467518,127.0801769],[37.2467838,127.0801754],[37.246778,127.0799713],[37.2470031,127.0799614],[37.2470099,127.0802021],[37.2469211,127.080206],[37.2469439,127.0810213]],
+      "footprint": [
+        [
+          37.2469439,
+          127.0810213
+        ],
+        [
+          37.2467455,
+          127.0810301
+        ],
+        [
+          37.2467404,
+          127.0808472
+        ],
+        [
+          37.2466954,
+          127.0808491
+        ],
+        [
+          37.2466961,
+          127.0808755
+        ],
+        [
+          37.2463523,
+          127.0808904
+        ],
+        [
+          37.2463536,
+          127.0809398
+        ],
+        [
+          37.2462811,
+          127.0809429
+        ],
+        [
+          37.2462799,
+          127.0808961
+        ],
+        [
+          37.2460007,
+          127.080908
+        ],
+        [
+          37.2460003,
+          127.0808896
+        ],
+        [
+          37.245895,
+          127.080894
+        ],
+        [
+          37.2459008,
+          127.081119
+        ],
+        [
+          37.2457317,
+          127.081126
+        ],
+        [
+          37.2457094,
+          127.080269
+        ],
+        [
+          37.2455675,
+          127.0802748
+        ],
+        [
+          37.2455611,
+          127.0800447
+        ],
+        [
+          37.2458451,
+          127.0800319
+        ],
+        [
+          37.2458507,
+          127.0802532
+        ],
+        [
+          37.2459103,
+          127.0802507
+        ],
+        [
+          37.2459223,
+          127.0807021
+        ],
+        [
+          37.2459624,
+          127.0807004
+        ],
+        [
+          37.2459617,
+          127.0806774
+        ],
+        [
+          37.2466653,
+          127.0806453
+        ],
+        [
+          37.246666,
+          127.0806689
+        ],
+        [
+          37.2467328,
+          127.0806658
+        ],
+        [
+          37.2467211,
+          127.0802591
+        ],
+        [
+          37.2467541,
+          127.0802576
+        ],
+        [
+          37.2467518,
+          127.0801769
+        ],
+        [
+          37.2467838,
+          127.0801754
+        ],
+        [
+          37.246778,
+          127.0799713
+        ],
+        [
+          37.2470031,
+          127.0799614
+        ],
+        [
+          37.2470099,
+          127.0802021
+        ],
+        [
+          37.2469211,
+          127.080206
+        ],
+        [
+          37.2469439,
+          127.0810213
+        ]
+      ],
       "directions": "https://www.openstreetmap.org/directions?to=37.2463167%2C127.0808013"
-    }
+    },
+    "emails": [
+      {
+        "label": "Academic Email",
+        "address": "saddiqurrehman@khu.ac.kr",
+        "note": "Kyung Hee University"
+      },
+      {
+        "label": "Personal Email",
+        "address": "saddiq.r.97@gmail.com",
+        "note": "Gmail"
+      }
+    ]
   },
   "social": [
-    { "label": "LinkedIn", "icon": "fab fa-linkedin-in", "href": "https://www.linkedin.com/in/saddiq-ur-rehman-b79212138/", "color": "#0a66c2" },
-    { "label": "GitHub", "icon": "fab fa-github", "href": "https://github.com/isaddiq", "color": "#24292f" },
-    { "label": "Google Scholar", "icon": "fas fa-graduation-cap", "href": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en", "color": "#4285f4" },
-    { "label": "ORCID", "icon": "fab fa-orcid", "href": "https://orcid.org/0000-0002-8098-0939", "color": "#a6ce39" },
-    { "label": "ResearchGate", "icon": "fab fa-researchgate", "href": "https://www.researchgate.net/profile/Saddiq-Ur-Rehman?ev=hdr_xprf", "color": "#00ccbb" },
-    { "label": "Scopus", "text": "SC", "href": "https://www.scopus.com/authid/detail.uri?authorId=57203204041", "color": "#e9711c" }
+    {
+      "label": "LinkedIn",
+      "icon": "fab fa-linkedin-in",
+      "href": "https://www.linkedin.com/in/saddiq-ur-rehman-b79212138/",
+      "color": "#0a66c2"
+    },
+    {
+      "label": "GitHub",
+      "icon": "fab fa-github",
+      "href": "https://github.com/isaddiq",
+      "color": "#24292f"
+    },
+    {
+      "label": "Google Scholar",
+      "icon": "fas fa-graduation-cap",
+      "href": "https://scholar.google.com/citations?user=wMH9sSgAAAAJ&hl=en",
+      "color": "#4285f4"
+    },
+    {
+      "label": "ORCID",
+      "icon": "fab fa-orcid",
+      "href": "https://orcid.org/0000-0002-8098-0939",
+      "color": "#a6ce39"
+    },
+    {
+      "label": "ResearchGate",
+      "icon": "fab fa-researchgate",
+      "href": "https://www.researchgate.net/profile/Saddiq-Ur-Rehman?ev=hdr_xprf",
+      "color": "#00ccbb"
+    },
+    {
+      "label": "Scopus",
+      "text": "SC",
+      "href": "https://www.scopus.com/authid/detail.uri?authorId=57203204041",
+      "color": "#e9711c"
+    }
   ],
   "copyright": "© 2026 Saddiq Ur Rehman. All rights reserved."
 }

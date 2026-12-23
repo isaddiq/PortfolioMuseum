@@ -60,7 +60,11 @@ export function createPipeline(renderer, scene, camera) {
     });
     const composer = new EffectComposer(renderer, target);
     composer.addPass(new RenderPass(scene, camera));
-    const bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.34, 0.62, 1.0);
+    const bloom = new UnrealBloomPass(new THREE.Vector2(size.x, size.y), 0.34, 0.5, 1.0);
+    // The glow is a blur: worked out at half size it looks the same for a quarter of the cost.
+    const fullSize = bloom.setSize.bind(bloom);
+    bloom.setSize = (w, h) => fullSize(Math.round(w / 2), Math.round(h / 2));
+    bloom.setSize(size.x, size.y);
     composer.addPass(bloom);
     composer.addPass(new ShaderPass(FinishShader));
     return {

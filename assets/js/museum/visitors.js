@@ -73,6 +73,8 @@ export class Visitors {
             const member = cast[index];
             try {
                 const gltf = await loader.loadAsync(DIR + member.file);
+                // Shaders and textures go to the graphics card first, so nobody's arrival is a jolt.
+                await this.prepare?.(gltf.scene);
                 this.people.push(this.spawn(gltf.scene, member.sex, index));
             } catch (error) {
                 console.warn('Visitor could not load', member.file, error);
@@ -253,7 +255,8 @@ export class Visitors {
     /** Inside and outside points of a room's way into the Grand Hall. */
     portal(room) {
         if (room.id === 'home') return { inside: { x: -22.2, z: 0 }, outside: { x: -17.8, z: 0 } };
-        if (room.id === 'contact') return { inside: { x: 54.2, z: 0 }, outside: { x: 49.8, z: 0 } };
+        const end = ROOM_BY_ID.hall.rect[2];
+        if (room.id === 'contact') return { inside: { x: end + 2.2, z: 0 }, outside: { x: end - 2.2, z: 0 } };
         const s = room.side === 'N' ? -1 : 1;
         return { inside: { x: room.cx, z: s * 9.7 }, outside: { x: room.cx, z: s * 6.0 } };
     }

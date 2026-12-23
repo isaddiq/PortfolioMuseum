@@ -2,7 +2,7 @@
 // it stays readable, linkable and accessible.
 
 import { escapeHtml, formatAuthors, formatDate, stripTags } from './util.js';
-import { PUB_TYPES, SELF, isFirstAuthor, isCorresponding, pubVenue, textureInfo } from './data.js';
+import { PUB_TYPES, SELF, isFirstAuthor, isCorresponding, pubVenue, textureInfo, fullSize, siteUrl } from './data.js';
 import { ROOMS, ROOM_BY_ID } from './world.js';
 import { paintPoster, drawFloorPlan } from './art.js';
 import { INTEREST_DEMOS } from './research-defs.js';
@@ -218,12 +218,13 @@ export class Panels {
     }
 
     /** Small optimized copy for inline images; the original stays for zoom. */
-    img(src, alt, { fallback, cls = 'panel-image', zoom = true } = {}) {
+    img(src, alt, { fallback, moving, cls = 'panel-image', zoom = true } = {}) {
         if (!src) return '';
         const info = textureInfo(this.data, src);
-        const shown = info?.src || src;
-        const fb = fallback ? (textureInfo(this.data, fallback)?.src || fallback) : '';
-        const zoomAttr = zoom ? ` data-zoom="${e(src)}" data-alt="${e(alt)}"${fb ? ` data-fallback="${e(fb)}"` : ''}` : '';
+        // An animated picture plays here; the copy on the wall is a still from it.
+        const shown = moving ? siteUrl(moving) : info?.src || src;
+        const fb = moving ? info?.src : fallback ? (textureInfo(this.data, fallback)?.src || fallback) : '';
+        const zoomAttr = zoom ? ` data-zoom="${e(fullSize(this.data, src))}" data-alt="${e(alt)}"${fb ? ` data-fallback="${e(fb)}"` : ''}` : '';
         return `<button type="button" class="${cls}"${zoomAttr} aria-label="${e(alt ? 'Enlarge: ' + alt : 'Enlarge image')}">
             <img src="${e(shown)}" alt="${e(alt)}" loading="lazy" decoding="async"${fb ? ` data-fallback="${e(fb)}"` : ''}>
             ${zoom ? '<span class="zoom-hint"><i class="fas fa-expand" aria-hidden="true"></i></span>' : ''}
@@ -284,7 +285,7 @@ function pubBadges(pub, cited, compact) {
 
 function linkButton(href, label, icon = 'fas fa-external-link-alt', variant = '') {
     if (!href) return '';
-    return `<a class="btn ${variant}" href="${e(href)}" target="_blank" rel="noopener"><i class="${e(icon)}" aria-hidden="true"></i> ${e(label)}</a>`;
+    return `<a class="btn ${variant}" href="${e(siteUrl(href))}" target="_blank" rel="noopener"><i class="${e(icon)}" aria-hidden="true"></i> ${e(label)}</a>`;
 }
 
 function section(title, inner) {
@@ -474,7 +475,9 @@ const RENDERERS = {
         const cover = this.data.venueCover(pub);
         const poster = cover ? (textureInfo(this.data, cover)?.src || cover) : paintPoster(pub, cited).toDataURL('image/webp', 0.85);
         const links = [
+            this.data.pageFor('papers', pub.id) ? linkButton(this.data.pageFor('papers', pub.id), 'Read about this paper', 'fas fa-book-open') : '',
             pub.doi ? linkButton(pub.doi, /doi\.org/.test(pub.doi) ? 'View paper (DOI)' : 'View paper', 'fas fa-file-alt') : '',
+            pub.pdf ? linkButton(pub.pdf, 'Read the PDF', 'fas fa-file-pdf') : '',
             pub.link ? linkButton(pub.link, pub.linkLabel || 'Link') : ''
         ].join('');
         return {
@@ -489,6 +492,7 @@ const RENDERERS = {
                     </div>
                 </div>
                 ${metaGrid([
+                    ['Status', pub.status],
                     ['Year', pub.year],
                     ['Volume', pub.volume],
                     ['Pages', pub.pages],
@@ -585,7 +589,7 @@ const RENDERERS = {
         return {
             eyebrow: `Research project · ${p.status}`,
             html: `
-                ${this.img(p.image, p.title)}
+                ${this.img(p.image, p.title, { moving: p.image_avif || (/\.gif$/i.test(p.image || '') ? p.image : '') })}
                 ${metaGrid([
                     ['Duration', p.duration],
                     ['Role', p.role],
@@ -630,9 +634,10 @@ const RENDERERS = {
 
     tool(tool) {
         const dark = document.documentElement.dataset.theme === 'dark';
-        const logo = tool.logo?.light ? `<img class="tool-logo" src="${e(dark && tool.logo.dark ? tool.logo.dark : tool.logo.light)}" alt="${e(tool.logo.alt || tool.title)}">` : '';
+        const logo = tool.logo?.light ? `<img class="tool-logo" src="${e(siteUrl(dark && tool.logo.dark ? tool.logo.dark : tool.logo.light))}" alt="${e(tool.logo.alt || tool.title)}">` : '';
         const badges = (tool.badges || []).map((b) => badge(b.label, `badge-${b.variant || 'impact-factor'}`)).join('');
-        const actions = (tool.actions || []).map((a) => linkButton(a.href, a.label, a.icon || 'fas fa-link', a.variant ? `btn-${a.variant}` : '')).join('');
+        const page = this.data.pageFor('tools', tool.id);
+        const actions = (page ? linkButton(page, 'Open the tool’s page', 'fas fa-book-open') : '') + (tool.actions || []).map((a) => linkButton(a.href, a.label, a.icon || 'fas fa-link', a.variant ? `btn-${a.variant}` : '')).join('');
         return {
             eyebrow: 'Tools',
             html: `
@@ -641,6 +646,18 @@ const RENDERERS = {
                 ${badges ? `<p class="badge-row">${badges}</p>` : ''}
                 ${actions ? `<p class="btn-row">${actions}</p>` : ''}
                 ${(tool.sections || []).map((s) => toolSection.call(this, s)).join('')}`
+        };
+    },
+
+    /** An item of one of the museum's own galleries (data/galleries.json). */
+    extra(x) {
+        return {
+            eyebrow: x.eyebrow || 'On display',
+            html: `
+                ${x.image ? this.img(x.image, x.title) : ''}
+                ${x.line ? `<p class="lead">${e(x.line)}</p>` : ''}
+                ${(Array.isArray(x.description) ? x.description : [x.description]).filter(Boolean).map((p) => `<p>${e(p)}</p>`).join('')}
+                ${x.link ? `<p class="btn-row">${linkButton(x.link, x.linkLabel || 'Open', 'fas fa-link')}</p>` : ''}`
         };
     },
 
@@ -763,6 +780,11 @@ const RENDERERS = {
                     <small>${e(contact.emailNote)}</small></div>
                     <button type="button" class="icon-btn" data-copy="${e(contact.email)}" aria-label="Copy academic email address"><i class="fas fa-copy" aria-hidden="true"></i></button>
                 </div>
+                ${(contact.emails || []).slice(1).map((m) => `<div class="contact-card">
+                    <i class="fas fa-envelope" aria-hidden="true"></i>
+                    <div><strong>${e(m.label)}</strong><a href="mailto:${e(m.address)}">${e(m.address)}</a><small>${e(m.note)}</small></div>
+                    <button type="button" class="icon-btn" data-copy="${e(m.address)}" aria-label="Copy ${e(m.label)}"><i class="fas fa-copy" aria-hidden="true"></i></button>
+                </div>`).join('')}
                 ${section('Location', `
                     <div class="mini-map tall" id="contact-map" aria-label="Map of Kyung Hee University"></div>
                     <p class="eyebrow-text">${e(loc.eyebrow)}</p>

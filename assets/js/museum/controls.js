@@ -2,7 +2,7 @@
 // (left or right button, or a finger) to look around, click or tap to
 // select, scroll to step forward and back.
 
-import { EYE, roomAt } from './world.js';
+import { EYE, roomAt, groundAt } from './layout.js';
 import { clamp, easeInOut } from './util.js';
 
 const RADIUS = 0.35;
@@ -30,6 +30,7 @@ export class Controls {
         this.pitch = 0;
         this.vx = 0;
         this.vz = 0;
+        this.turnRate = 0;
         this.keys = new Set();
         this.stick = { x: 0, y: 0 };
         this.glide = null;
@@ -217,9 +218,14 @@ export class Controls {
     stepPath(dt) {
         const g = this.glide;
         const left = g.L - g.s;
-        // Accelerate to cruising pace, brake so as to stop exactly at the end.
-        const want = Math.min(g.vmax, Math.sqrt(2 * 2.8 * Math.max(0, left)));
-        g.v += clamp(want - g.v, -6 * dt, 3.2 * dt);
+        // Accelerate to cruising pace, brake so as to stop exactly at the end,
+        // and slow for a corner, so the view has time to come round.
+        const slow = g.lookAlong ? 1 - 0.45 * Math.min(1, Math.abs(g.off || 0) / 1.2) : 1;
+        const want = Math.min(g.vmax * slow, Math.sqrt(2 * 2.4 * Math.max(0, left)));
+        // The acceleration itself is eased in: no lurch on the first step.
+        const pull = clamp((want - g.v) * 2.6, -6, 3);
+        g.a = (g.a || 0) + (pull - (g.a || 0)) * (1 - Math.exp(-dt * 9));
+        g.v = Math.max(0, Math.min(g.v + g.a * dt, Math.sqrt(2 * 2.8 * Math.max(0, left))));
         g.s = Math.min(g.L, g.s + Math.max(g.v, left > 0.02 ? 0.15 : 0) * dt);
         const p = this.pathPoint(g, g.s);
         this.x = p.x;
@@ -237,9 +243,13 @@ export class Controls {
             }
         }
         const dyaw = wrapAngle(wantYaw - this.yaw);
-        const maxTurn = (this.calm ? 1.1 : 1.7) * dt;
-        this.yaw += clamp(dyaw * (1 - Math.exp(-dt * 5)), -maxTurn, maxTurn);
-        if (g.pitch !== null) this.pitch += (g.pitch - this.pitch) * (1 - Math.exp(-dt * 3.5));
+        g.off = dyaw;
+        g.turn = spring(g.turn || 0, dyaw, 0.34, this.calm ? 1.1 : 1.9, dt);
+        this.yaw += g.turn * dt;
+        if (g.pitch !== null) {
+            g.tilt = spring(g.tilt || 0, g.pitch - this.pitch, 0.42, 1.2, dt);
+            this.pitch += g.tilt * dt;
+        }
         this.bob *= Math.exp(-dt * 8);
         const settled = Math.abs(wrapAngle(wantYaw - this.yaw)) < 0.01 && (g.pitch === null || Math.abs(g.pitch - this.pitch) < 0.005);
         if (g.s >= g.L - 1e-4 && settled) {
@@ -295,7 +305,7 @@ export class Controls {
     get moving() {
         return !!this.glide || this.keys.size > 0 || Math.abs(this.stick.x) + Math.abs(this.stick.y) > 0.05 ||
             Math.abs(this.lookYaw) + Math.abs(this.lookPitch) > 1e-5 ||
-            Math.abs(this.vx) + Math.abs(this.vz) > 0.01 || Math.abs(this.wheelImpulse) > 0.01;
+            Math.abs(this.vx) + Math.abs(this.vz) > 0.01 || this.turnRate !== 0 || Math.abs(this.wheelImpulse) > 0.01;
     }
 
     /** Advance by dt seconds. Returns true when the view changed. */
@@ -334,7 +344,7 @@ export class Controls {
         let changed = false;
 
         if (Math.abs(this.lookYaw) + Math.abs(this.lookPitch) > 1e-5) {
-            const ease = 1 - Math.exp(-dt * 22);
+            const ease = 1 - Math.exp(-dt * 17);
             const dy = this.lookYaw * ease;
             const dp = this.lookPitch * ease;
             this.yaw += dy;
@@ -347,9 +357,13 @@ export class Controls {
             this.lookPitch = 0;
         }
 
-        if (turn) {
-            this.yaw += turn * TURN * dt;
+        // Turning with the keys gathers and loses speed instead of starting dead.
+        this.turnRate += (turn * TURN - this.turnRate) * (1 - Math.exp(-dt * 9));
+        if (Math.abs(this.turnRate) > 0.004) {
+            this.yaw += this.turnRate * dt;
             changed = true;
+        } else {
+            this.turnRate = 0;
         }
 
         const len = Math.hypot(forward, strafe);
@@ -369,7 +383,7 @@ export class Controls {
         } else {
             this.wheelImpulse = 0;
         }
-        const blend = 1 - Math.exp(-dt * 11);
+        const blend = 1 - Math.exp(-dt * (len > 0.01 ? 7.5 : 9.5));
         this.vx += (tx - this.vx) * blend;
         this.vz += (tz - this.vz) * blend;
         if (Math.abs(this.vx) + Math.abs(this.vz) > 0.005) {
@@ -448,9 +462,19 @@ export class Controls {
     }
 
     apply() {
-        this.camera.position.set(this.x, EYE + Math.sin(this.stride * 2.7) * 0.02 * this.bob, this.z);
+        this.camera.position.set(this.x, groundAt(this.x) + EYE + Math.sin(this.stride * 2.7) * 0.02 * this.bob, this.z);
         this.camera.rotation.set(this.pitch, this.yaw, 0);
     }
+}
+
+/**
+ * The next speed of something drawn towards a point `gap` away: a critically
+ * damped spring, so it neither overshoots nor starts with a jerk.
+ */
+function spring(speed, gap, time, limit, dt) {
+    const w = 2 / time;
+    const next = (speed + w * w * gap * dt) / (1 + 2 * w * dt + w * w * dt * dt);
+    return clamp(next, -limit, limit);
 }
 
 function wrapAngle(a) {

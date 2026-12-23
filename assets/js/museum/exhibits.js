@@ -5,8 +5,8 @@
 
 import * as THREE from 'three';
 import * as art from './art.js';
-import { ROOMS, ROOM_BY_ID, gallerySurfaces, galleryPoint, roomAt, SKIN, EYE } from './world.js';
-import { textureInfo, pubVenue } from './data.js';
+import { ROOMS, ROOM_BY_ID, gallerySurfaces, galleryPoint, hallBays, roomAt, SKIN, EYE } from './layout.js';
+import { textureInfo, fullSize, pubVenue } from './data.js';
 import { clamp, stripTags, formatDate, easeInOut, seededRandom } from './util.js';
 import { Research } from './research.js';
 
@@ -109,7 +109,9 @@ export class Museum {
         this.decalNormal = s.plaster?.normal ? s.plaster.normal.clone() : null;
         if (this.decalNormal) this.decalNormal.channel = 1;
         this.plinthMat = new THREE.MeshStandardMaterial({ color: '#f1ede6', roughness: 0.6, normalMap: s.plaster?.normal || null, normalScale: new THREE.Vector2(0.2, 0.2) });
-        this.darkStone = new THREE.MeshStandardMaterial({ color: '#25221f', roughness: 0.3, metalness: 0.15 });
+        this.darkStone = new THREE.MeshStandardMaterial({ color: '#2b2724', roughness: 0.24, metalness: 0.1, map: s.veined || null });
+        this.fillet = world.materials.giltMat.clone();
+        this.fillet.vertexColors = false;
     }
 
     build() {
@@ -127,6 +129,7 @@ export class Museum {
             this.group = root;
             this.buildRoom = null;
         };
+        into('forecourt', () => this.buildFrieze());
         into('home', () => this.buildLobby());
         into('hall', () => this.buildHall());
         into('education', () => this.buildEducation());
@@ -137,7 +140,9 @@ export class Museum {
         into('tools', () => this.buildTools());
         into('certifications', () => this.buildAwards());
         into('activities', () => this.buildActivities());
+        for (const room of ROOMS.filter((r) => r.extra)) into(room.id, () => this.buildExtra(room));
         into('contact', () => this.buildContact());
+        this.animators.push(...this.world.animators);
         // Research demonstrations: Gallery IV, Gallery VI and the lobby.
         this.research = new Research(this);
         this.research.build();
@@ -197,7 +202,7 @@ export class Museum {
         for (const a of this.animators) {
             if (a.always?.() || Math.hypot(a.x - x, a.z - z) < a.radius) {
                 // Everything nearby keeps time, but only what can be seen asks for a new frame.
-                if (a.update(t, dt) && (!this.sees || a.always?.() || this.sees(a.x, a.z, 3))) changed = true;
+                if (a.update(t, dt, x, z) && (!this.sees || a.always?.() || this.sees(a.x, a.z, 3))) changed = true;
             }
         }
         if (this.research?.updateSpot(x, z, dt)) changed = true;
@@ -323,6 +328,8 @@ export class Museum {
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = this.maxAniso;
         tex.needsUpdate = true;
+        // To the graphics card now, not in the frame that first shows it.
+        this.renderer.initTexture(tex);
         const old = slot.texture;
         slot.texture = tex;
         slot.material.map = tex;
@@ -369,10 +376,10 @@ export class Museum {
      */
     imagePainter(src, { aspect, mat = '#f4efe6', fallbacks = [], cover = false, pad = 0 } = {}) {
         const info = textureInfo(this.data, src);
-        const sources = [info?.src, info && info.src !== src ? src : null];
+        const sources = [info?.src, info ? fullSize(this.data, src) : null];
         for (const fb of fallbacks) {
             const fi = textureInfo(this.data, fb);
-            sources.push(fi?.src, fb);
+            if (fi) sources.push(fi.src, fullSize(this.data, fb));
         }
         return async (target) => {
             const img = await art.loadFirstImage(sources);
@@ -525,6 +532,13 @@ export class Museum {
             group.add(frameMesh);
             meshes.push(frameMesh);
             artZ = 0.004 + f.depth * 0.55;
+            if (frame !== 'bezel') {
+                // A gilded slip between the moulding and the picture.
+                const slip = new THREE.Mesh(frameGeometry(innerW - 0.03, innerH - 0.03, 0.02, 0.014), this.fillet);
+                slip.position.set(0, y, artZ - 0.002);
+                group.add(slip);
+                meshes.push(slip);
+            }
         }
         if (mat > 0) {
             const matMesh = new THREE.Mesh(new THREE.PlaneGeometry(innerW + 0.01, innerH + 0.01), this.matMat);
@@ -752,6 +766,14 @@ export class Museum {
     // Lobby (home)
     // -----------------------------------------------------------------------
 
+    /** The name, cut into the frieze over the front columns. */
+    buildFrieze() {
+        this.paintWall({ x: -57.92, z: 0, nx: -1, nz: 0, length: 16 }, 0, {
+            w: 12, h: 0.56, y: 8.3, persistent: true,
+            paint: () => art.paintLettering({ text: this.data.profile.name.toUpperCase(), width: 2400, height: 112, color: '#6b4a1c', size: 92 })
+        });
+    }
+
     buildLobby() {
         const { profile, highlights, scholar } = this.data;
         const room = ROOM_BY_ID.home;
@@ -762,7 +784,7 @@ export class Museum {
         const R = 1.75;
         const apothem = R * Math.cos(Math.PI / 3);
         const height = 4.4;
-        const prism = new THREE.Mesh(new THREE.CylinderGeometry(R, R, height, 3), this.darkStone);
+        const prism = new THREE.Mesh(new THREE.CylinderGeometry(R, R, height, 3), this.world.materials.tabletMat);
         prism.rotation.y = Math.PI / 2;
         prism.position.set(cx, height / 2, 0);
         this.group.add(prism);
@@ -770,6 +792,13 @@ export class Museum {
         plinth.rotation.y = Math.PI / 2;
         plinth.position.set(cx, 0.15, 0);
         this.group.add(plinth);
+        // A moulded cap with a gilded fillet: the portraits hang on a pedestal.
+        for (const [r1, r2, h, y, mat] of [[R + 0.1, R + 0.02, 0.1, height - 0.32, this.fillet], [R + 0.3, R + 0.08, 0.2, height - 0.02, this.world.materials.tabletMat], [R + 0.34, R + 0.34, 0.08, height + 0.12, this.world.materials.tabletMat]]) {
+            const cap = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, 3), mat);
+            cap.rotation.y = Math.PI / 2;
+            cap.position.set(cx, y, 0);
+            this.group.add(cap);
+        }
         this.world.colliders.push({ x: cx, z: 0, r: R + 0.45 });
         const portraits = profile.portraits || [];
         const faceAngles = [Math.PI, Math.PI + (2 * Math.PI) / 3, Math.PI - (2 * Math.PI) / 3];
@@ -800,13 +829,13 @@ export class Museum {
         // West wall: name above the entrance and the About Me texts.
         const west = { x: -52 + f, z: 0, nx: 1, nz: 0, length: 32 };
         this.paintWall(west, 0, {
-            w: 12, h: 2.2, y: 5.85, persistent: true,
+            w: 9.8, h: 1.8, y: 6.08, persistent: true,
             paint: (pal) => art.paintLettering({ text: profile.name.toUpperCase(), sub: profile.tagline, width: 2400, height: 440, color: pal.ink, subColor: pal.accent })
         });
         const about = profile.about || [];
         const aboutPanels = [
-            { offset: -9.5, paragraphs: about.slice(0, 1), title: 'About Me' },
-            { offset: 9.5, paragraphs: about.slice(1), title: 'Research' }
+            { offset: -9, paragraphs: about.slice(0, 1), title: 'About Me' },
+            { offset: 9, paragraphs: about.slice(1), title: 'Research' }
         ];
         aboutPanels.forEach((panel, i) => {
             this.paintWall(west, panel.offset, {
@@ -866,12 +895,8 @@ export class Museum {
         });
         this.hang(east, 11, {
             w: 5.2, h: 2.82, y: 2.6, frame: 'oak', persistent: true, viewDistance: 4.4,
-            paint: () => art.paintFloorPlan(ROOMS.filter((r) => r.id !== 'hall').concat(ROOM_BY_ID.hall), { highlight: 'home' }),
+            paint: () => art.paintFloorPlan(ROOMS.filter((r) => !r.outdoors), { highlight: 'home' }),
             exhibit: { id: 'directory', room: 'home', kind: 'directory', title: 'Museum directory', subtitle: 'Floor plan and gallery guide', payload: null, icon: 'fas fa-map' }
-        });
-        this.paintWall(east, 0, {
-            w: 5.6, h: 1.2, y: 6.0, persistent: true,
-            paint: (pal) => art.paintLettering({ text: 'GRAND HALL', sub: 'Galleries I – VIII · Contact', width: 1400, height: 300, color: pal.ink, subColor: pal.accent, size: 110 })
         });
     }
 
@@ -1103,48 +1128,24 @@ export class Museum {
     buildHall() {
         const { newsRest, scholar } = this.data;
         const f = SKIN + 0.01;
-        const galleries = ROOMS.filter((r) => r.door);
-        for (const room of galleries) {
+        const hall = ROOM_BY_ID.hall;
+        // Over every arch, a stone tablet with the gallery's name in gilded capitals.
+        for (const room of ROOMS.filter((r) => r.door)) {
             const north = room.side === 'N';
-            const surface = { x: room.cx, z: north ? -8 + f : 8 - f, nx: 0, nz: north ? 1 : -1, length: 6 };
-            this.hang(surface, 0, {
-                w: 6.2, h: 2.33, y: 5.25, frame: 'black', persistent: true, wash: false,
-                paint: async () => art.paintBanner(room, await art.loadFirstImage([textureInfo(this.data, room.cover)?.src, room.cover])),
-                exhibit: { id: `banner-${room.id}`, room: 'hall', kind: 'room', title: `Gallery ${room.numeral}: ${room.title}`, subtitle: room.tagline, payload: room, icon: room.icon, catalogue: false }
-            });
+            this.tablet({ x: room.cx, z: north ? -8 + f : 8 - f, nx: 0, nz: north ? 1 : -1 }, 5.72, 4.2, 0.95,
+                { eyebrow: `Gallery ${room.numeral}`, title: room.title },
+                { id: `banner-${room.id}`, room: 'hall', kind: 'room', title: `Gallery ${room.numeral}: ${room.title}`, subtitle: room.tagline, payload: room, icon: room.icon, catalogue: false });
         }
-        // West end: the way back to the lobby.
         const home = ROOM_BY_ID.home;
-        this.hang({ x: -20 + f, z: 0, nx: 1, nz: 0, length: 12 }, 0, {
-            w: 4.8, h: 1.8, y: 6.0, frame: 'black', persistent: true, wash: false,
-            paint: async () => art.paintBanner({ ...home, numeral: '·', title: 'Lobby', tagline: 'Portrait, interests, news' }, await art.loadFirstImage([textureInfo(this.data, home.cover)?.src, home.cover])),
-            exhibit: { id: 'banner-home', room: 'hall', kind: 'room', title: 'Lobby', subtitle: home.tagline, payload: home, catalogue: false }
-        });
-        // East end: a banner hung from the ceiling over the contact room.
-        const contact = ROOM_BY_ID.contact;
-        const back = new THREE.Mesh(new THREE.BoxGeometry(0.06, 2.6, 6.6), this.frameMats.black);
-        back.position.set(52.05, 5.4, 0);
-        this.group.add(back);
-        for (const z of [-3, 3]) {
-            const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.9, 6), this.frameMats.black);
-            rod.position.set(52.05, 6.55, z);
-            this.group.add(rod);
-        }
-        this.hang({ x: 52.0, z: 0, nx: -1, nz: 0, length: 6.6 }, 0, {
-            w: 6.4, h: 2.4, y: 5.4, frame: 'none', persistent: true, wash: false,
-            paint: async () => art.paintBanner({ ...contact, numeral: '·', title: 'Contact', tagline: 'Collaborations and research inquiries' }, await art.loadFirstImage([textureInfo(this.data, contact.cover)?.src, contact.cover])),
-            exhibit: { id: 'banner-contact', room: 'hall', kind: 'contact', title: 'Contact', subtitle: 'Get in touch', payload: this.data.profile.contact, catalogue: false }
-        });
+        this.tablet({ x: hall.rect[0] + f, z: 0, nx: 1, nz: 0 }, 8.5, 5.4, 1.05, { title: 'Rotunda' },
+            { id: 'banner-home', room: 'hall', kind: 'room', title: 'Rotunda', subtitle: home.tagline, payload: home, catalogue: false });
+        this.tablet({ x: hall.rect[2] - f, z: 0, nx: -1, nz: 0 }, 8.5, 5.4, 1.05, { title: 'Contact' },
+            { id: 'banner-contact', room: 'hall', kind: 'contact', title: 'Contact', subtitle: 'Get in touch', payload: this.data.profile.contact, catalogue: false });
 
-        // North wall: the news timeline, newest first, between the doors.
-        const doorXs = galleries.filter((r) => r.side === 'N').map((r) => r.cx).sort((a, b) => a - b);
-        const segments = [];
-        let start = -20;
-        for (const dx of [...doorXs, 54]) {
-            const end = Math.min(dx - 2, 52);
-            if (end - start > 3) segments.push({ x: (start + end) / 2, z: -8 + f, nx: 0, nz: 1, length: end - start - 1.6 });
-            start = dx + 2;
-        }
+        // The news, newest first, between the pilasters: up the north wall, then the south.
+        const north = hallBays('N');
+        const south = hallBays('S');
+        const cited = scholar?.papers?.length ? south.shift() : null;
         const items = newsRest.map((item) => ({
             width: 2.7,
             place: (surface, offset, scale) => {
@@ -1157,27 +1158,70 @@ export class Museum {
                 });
                 if (image) {
                     this.hang(surface, offset, {
-                        w: w * 0.86, h: w * 0.86 / 1.5, y: 4.15, frame: 'black', persistent: true,
+                        w: w * 0.86, h: w * 0.86 / 1.5, y: 4.02, frame: 'gold', persistent: true,
                         paint: this.imagePainter(image, { aspect: 1.5, mat: '#1d1b18', fallbacks: [item.images?.[0]?.fallback, 'assets/images/covers/home-cover.webp'], cover: !!item.thumbnail }),
                         exhibit: { id: `news-${item.id}-image`, room: 'hall', kind: 'news', title: item.title, subtitle: formatDate(item.date), payload: item, catalogue: false }
                     });
                 }
             }
         }));
-        this.distribute(items, segments, 1.0);
-        this.paintWall({ x: -16.6, z: -8 + f, nx: 0, nz: 1, length: 4 }, 0, {
-            w: 3.4, h: 0.9, y: 6.0, persistent: true,
+        // Either side in turn, a bay to each while there are bays enough.
+        const bays = [];
+        for (let i = 0; i < Math.max(north.length, south.length); i++) bays.push(...[north[i], south[i]].filter(Boolean));
+        if (items.length <= bays.length) items.forEach((item, i) => item.place(bays[i], 0, 1));
+        else this.distribute(items, bays, 1.0);
+        this.paintWall(north[0], 0, {
+            w: 3.4, h: 0.9, y: 5.85, persistent: true,
             paint: (pal) => art.paintLettering({ text: 'NEWS', sub: 'Milestones, newest first', width: 1000, height: 260, color: pal.ink, subColor: pal.accent, size: 120 })
         });
 
-        // South wall, centre: most-cited works from Google Scholar.
-        if (scholar?.papers?.length) {
-            this.paintWall({ x: 16, z: 8 - f, nx: 0, nz: -1, length: 14 }, 0, {
-                w: 6.2, h: 3.99, y: 2.66, persistent: true, wash: true,
+        // First bay of the south wall: most-cited works from Google Scholar.
+        if (cited) {
+            this.paintWall(cited, 0, {
+                w: 4.6, h: 2.96, y: 2.6, persistent: true, wash: true, viewDistance: 3.9,
                 paint: (pal) => art.paintCitations(scholar, pal),
                 exhibit: { id: 'citations', room: 'hall', kind: 'scholar', title: 'Most cited works', subtitle: 'Google Scholar citations per paper', payload: scholar, icon: 'fas fa-chart-bar' }
             });
         }
+    }
+
+    /** A framed stone tablet set in the wall, with lettering cut into it. */
+    tablet(surface, y, w, h, text, exhibit) {
+        const pose = this.surfacePose(surface, 0);
+        const group = new THREE.Group();
+        group.position.set(pose.x, 0, pose.z);
+        group.rotation.y = pose.rotY;
+        this.group.add(group);
+        const slab = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.05), this.world.materials.tabletMat);
+        slab.position.set(0, y, 0.02);
+        const frame = new THREE.Mesh(frameGeometry(w - 0.02, h - 0.02, 0.07, 0.08), this.fillet);
+        frame.position.set(0, y, 0.002);
+        group.add(slab, frame);
+        const px = Math.round(w * 330);
+        const letters = this.addDecal(group, w * 0.96, h * 0.9, y, () => art.paintTablet({ ...text, width: px, height: Math.round((px * h * 0.9) / (w * 0.96)) }), { persistent: true });
+        letters.position.z = 0.047;
+        this.register(exhibit, [slab, frame, letters], { x: pose.x, y, z: pose.z }, new THREE.Vector3(surface.nx, 0, surface.nz), w, 6);
+        return group;
+    }
+
+    /** A gallery of the museum's own, listed in data/galleries.json. */
+    buildExtra(room) {
+        const gallery = this.data.galleryList.find((g) => g.id === room.id);
+        const list = gallery.items || [];
+        const s = gallerySurfaces(room);
+        this.roomIntro(room, gallery.intro || `${list.length} works on display.`);
+        this.distribute(list.map((item, i) => {
+            const size = item.image ? this.fitBox(this.aspectOf(item.image, 4 / 3), 2.7, 2.0) : { w: 2.4, h: 1.8 };
+            return {
+                width: Math.max(size.w + 0.36, 1.9),
+                place: (surface, offset, scale) => this.hang(surface, offset, {
+                    w: size.w * scale, h: size.h * scale, y: 2.0, frame: item.frame in FRAMES ? item.frame : 'gold', mat: 0.05,
+                    paint: item.image ? this.imagePainter(item.image) : () => art.paintLabel({ eyebrow: item.eyebrow || room.title, title: item.title, lines: [item.line || ''], accent: room.accent }),
+                    label: { eyebrow: item.eyebrow || room.title, title: item.title, line: item.line || '', accent: room.accent },
+                    exhibit: { id: `${room.id}-${item.id || i}`, room: room.id, kind: 'extra', title: item.title, subtitle: item.line || '', payload: item, icon: item.icon || room.icon }
+                })
+            };
+        }), [s.left, s.back, s.right, s.frontLeft], 1.0);
     }
 
     // -----------------------------------------------------------------------
@@ -1272,6 +1316,11 @@ export class Museum {
         this.world.themed.paints.push(wall.material);
         wall.material.userData.base = new THREE.Color(room.paint);
         this.group.add(wall);
+        for (const [y, t, d] of [[3.64, 0.1, 0.42], [0.09, 0.18, 0.36]]) {
+            const cap = new THREE.Mesh(new THREE.BoxGeometry(half * 2 + d - 0.3, t, d), this.fillet);
+            cap.position.set(mid.x, y, mid.z);
+            this.group.add(cap);
+        }
         this.world.colliders.push({ x1: Math.min(a.x, b.x) - 0.15, z1: Math.min(a.z, b.z) - 0.15, x2: Math.max(a.x, b.x) + 0.15, z2: Math.max(a.z, b.z) + 0.15 });
         const into = room.side === 'N' ? -1 : 1;   // world z direction pointing deeper into the room
         const partitionBack = { x: mid.x, z: mid.z + into * 0.16, nx: 0, nz: into, length: half * 2 - 0.4 };
@@ -1348,7 +1397,7 @@ export class Museum {
         this.distribute(items, [s.left, s.back, s.right, s.frontLeft], 0.9);
 
         // Walking in, the columns grow from the plinths to their levels.
-        const centre = galleryPoint(room, 0, 9);
+        const centre = galleryPoint(room, 0, room.depth / 2);
         const rise = this.skillRise;
         const setHeight = (c, k) => {
             c.col.scale.y = Math.max(0.001, k);
@@ -1356,7 +1405,7 @@ export class Museum {
             c.tile.position.y = Math.max(0.24 + c.hgt * k + c.tileFromTop, c.tileMin);
         };
         this.animators.push({
-            x: centre.x, z: centre.z, radius: 22,
+            x: centre.x, z: centre.z, radius: room.depth + 6,
             update: (t) => {
                 if (rise.pending) {
                     rise.pending = false;
@@ -2200,10 +2249,13 @@ export class Museum {
         const contact = profile.contact || {};
         const f = SKIN + 0.01;
         const room = ROOM_BY_ID.contact;
+        const [x1, , x2] = room.rect;
+        const cx = (x1 + x2) / 2;
+        const dx = x2 - 7;
 
         // Reception desk.
         const desk = new THREE.Group();
-        desk.position.set(60.5, 0, 0);
+        desk.position.set(dx, 0, 0);
         this.group.add(desk);
         const body = new THREE.Mesh(new THREE.BoxGeometry(1.0, 1.1, 4.4), this.darkStone);
         body.position.y = 0.55;
@@ -2219,13 +2271,13 @@ export class Museum {
         this.addSlot(mat, () => art.paintTextPanel({
             width: 1600, height: 360, background: '#1b1a18', ink: '#f4efe6', muted: '#b8b0a3', accent: '#e8c27a', border: false,
             eyebrow: 'Information desk', title: contact.email || 'Contact', footer: profile.copyright, align: 'center', titleSize: 96, bodySize: 36, padding: 0.1
-        }), { x: 60, z: 0 }, { persistent: true, placeholder: '#1b1a18' });
-        this.world.colliders.push({ x1: 59.9, z1: -2.35, x2: 61.1, z2: 2.35 });
+        }), { x: dx - 0.5, z: 0 }, { persistent: true, placeholder: '#1b1a18' });
+        this.world.colliders.push({ x1: dx - 0.6, z1: -2.35, x2: dx + 0.6, z2: 2.35 });
         this.register({ id: 'contact', room: 'contact', kind: 'contact', title: 'Contact information', subtitle: contact.email, payload: contact, icon: 'fas fa-envelope' },
-            [body, top, front], { x: 60, y: 1.0, z: 0 }, new THREE.Vector3(-1, 0, 0), 2.2);
+            [body, top, front], { x: dx - 0.5, y: 1.0, z: 0 }, new THREE.Vector3(-1, 0, 0), 2.2);
 
         // East wall: the invitation to get in touch.
-        const east = { x: 68 - f, z: 0, nx: -1, nz: 0, length: 20 };
+        const east = { x: x2 - f, z: 0, nx: -1, nz: 0, length: 20 };
         this.paintWall(east, 0, {
             w: 8, h: 4.2, y: 3.0, persistent: true, wash: true, accent: room.accent,
             paint: (pal) => art.paintTextPanel({
@@ -2237,7 +2289,7 @@ export class Museum {
         });
 
         // North wall: where to find me.
-        const north = { x: 60, z: -10 + f, nx: 0, nz: 1, length: 16 };
+        const north = { x: cx, z: -10 + f, nx: 0, nz: 1, length: 16 };
         if (contact.location) {
             this.hang(north, 0, {
                 w: 4.6, h: 3.45, y: 2.55, frame: 'black', persistent: true,
@@ -2247,7 +2299,7 @@ export class Museum {
         }
 
         // South wall: profiles elsewhere.
-        const south = { x: 60, z: 10 - f, nx: 0, nz: -1, length: 16 };
+        const south = { x: cx, z: 10 - f, nx: 0, nz: -1, length: 16 };
         const tiles = profile.social || [];
         const step = Math.min(1.75, 14 / tiles.length);
         this.paintWall(south, 0, {

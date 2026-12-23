@@ -13,34 +13,60 @@ export const PUB_TYPES = [
     { id: 'reports', keys: ['technical_reports', 'reports'], label: 'Technical Reports', short: 'Technical Report' }
 ];
 
+/** The page-based portfolio. Its data files are the museum's source of truth. */
+export const SITE = 'https://isaddiq.github.io/';
+const LIVE_TIMEOUT = 3500;
+
+/**
+ * What each file must contain. `live` files are read from the site itself, so
+ * a paper or a tool added there hangs here on the next visit; the copy in
+ * data/ (kept by scripts/sync-portfolio.py) is used when the site cannot be
+ * reached or answers with something else.
+ */
 const FILES = {
-    profile: 'data/profile.json',
-    news: 'data/news.json',
-    experience: 'data/experience.json',
-    publications: 'data/publications.json',
-    projects: 'data/projects.json',
-    skills: 'data/skills.json',
-    certificates: 'data/certificates.json',
-    seminars: 'data/seminars.json',
-    collaborations: 'data/collaborations.json',
-    software: 'data/software.json',
-    textures: 'data/museum-textures.json',
-    venues: 'data/venues.json',
-    worldDots: 'data/world-dots.json'
+    profile: {},
+    news: { live: (d) => Array.isArray(d) && d.length },
+    experience: { live: (d) => Array.isArray(d.academic_experience) },
+    publications: { live: (d) => Array.isArray(d.journals) && d.journals.length },
+    projects: { live: (d) => Array.isArray(d.research_projects) },
+    skills: { live: (d) => !Array.isArray(d) && Object.keys(d).length },
+    certificates: { live: (d) => Array.isArray(d.certifications) },
+    seminars: { live: (d) => Array.isArray(d.seminars) },
+    collaborations: { live: (d) => Array.isArray(d.byAuthor) },
+    software: { live: (d) => Array.isArray(d.tools) && d.tools.length },
+    pages: { live: (d) => !!d.papers },
+    galleries: {},
+    textures: { file: 'museum-textures' },
+    venues: {},
+    worldDots: { file: 'world-dots' }
 };
 
 function titleKey(title) {
     return String(title || '').normalize('NFKD').toLowerCase().replace(/[^a-z0-9]/g, '');
 }
 
+/** One of the site's data files as it is right now, or null. */
+async function fetchLive(name, valid) {
+    try {
+        const value = await fetchJSON(`${SITE}data/${name}.json`, { cache: 'no-cache', signal: AbortSignal.timeout(LIVE_TIMEOUT) });
+        return value && valid(value) ? value : null;
+    } catch {
+        return null;
+    }
+}
+
 export async function loadAllData(onProgress) {
+    // ?snapshot shows the copy in this repository, for checking it.
+    const live = !new URLSearchParams(location.search).has('snapshot');
     const entries = Object.entries(FILES);
     let done = 0;
-    const results = await Promise.all(entries.map(async ([key, url]) => {
+    const results = await Promise.all(entries.map(async ([key, def]) => {
+        const name = def.file || key;
         try {
-            return [key, await fetchJSON(url)];
+            const fresh = live && def.live ? await fetchLive(name, def.live) : null;
+            return [key, fresh || await fetchJSON(`data/${name}.json`, { cache: 'no-cache' })];
         } catch (error) {
-            console.warn('Could not load', url, error);
+            console.warn('Could not load', name, error);
             return [key, null];
         } finally {
             done += 1;
@@ -49,20 +75,49 @@ export async function loadAllData(onProgress) {
     }));
     const data = Object.fromEntries(results);
 
-    // Scholar metrics are rewritten by a GitHub Action; never serve a stale copy.
-    try {
-        data.scholar = await fetchJSON('data/scholar.json?v=' + Date.now(), { cache: 'no-store' });
-    } catch {
-        data.scholar = null;
-    }
+    // Both repositories refresh the Scholar metrics: show the newer ones.
+    const [ours, theirs] = await Promise.all([
+        fetchJSON('data/scholar.json', { cache: 'no-cache' }).catch(() => null),
+        live ? fetchLive('scholar', (d) => Number.isInteger(d.citations)) : null
+    ]);
+    data.scholar = theirs && (!ours || String(theirs.updated) > String(ours.updated)) ? theirs : ours;
+    data.textures ||= {};
+    await measureNewPictures(data);
     onProgress?.(1);
     return derive(data);
+}
+
+/**
+ * A picture added to the site since the last sync has no wall-sized copy yet,
+ * and its frame needs its proportions: read them from the picture itself.
+ */
+async function measureNewPictures(data) {
+    const paths = new Set();
+    const visit = (value, key) => {
+        if (typeof value === 'string') {
+            if (/^(image|previewImage|src|thumbnail|logo|icon)$/.test(key) && /^assets\/.+\.(png|jpe?g|webp|gif|avif)$/i.test(value) && !data.textures[value]) paths.add(value);
+        } else if (value && typeof value === 'object') {
+            for (const [k, v] of Object.entries(value)) if (k !== 'sections') visit(v, k);
+        }
+    };
+    for (const key of ['news', 'experience', 'projects', 'skills', 'certificates', 'seminars', 'software', 'galleries']) visit(data[key], key);
+    await Promise.all([...paths].slice(0, 40).map((path) => new Promise((resolve) => {
+        const img = new Image();
+        const timer = setTimeout(resolve, LIVE_TIMEOUT);
+        img.onload = () => {
+            data.textures[path] = { src: SITE + path, w: img.naturalWidth, h: img.naturalHeight };
+            clearTimeout(timer);
+            resolve();
+        };
+        img.onerror = () => { clearTimeout(timer); resolve(); };
+        img.crossOrigin = 'anonymous';
+        img.src = SITE + path;
+    })));
 }
 
 function derive(data) {
     data.profile ||= { name: SELF, about: [], researchInterests: [], education: [], reviewing: [], social: [] };
     data.news ||= [];
-    data.textures ||= {};
 
     const pubs = data.publications || {};
     data.pubList = [];
@@ -111,15 +166,30 @@ function derive(data) {
     data.awards = data.certificates?.awards || [];
     data.certs = data.certificates?.certifications || [];
     data.seminarList = data.seminars?.seminars || [];
+    data.galleryList = (data.galleries?.galleries || []).filter((g) => g?.id && g.title);
+    // The site's own page about a paper or a tool, where it has one.
+    data.pageFor = (kind, id) => (data.pages?.[kind]?.[id] ? SITE + data.pages[kind][id] : null);
     return data;
 }
 
-/** The gallery-sized copy of a local image, with its original dimensions. */
+/**
+ * The wall-sized copy of a picture, with its original dimensions. The museum
+ * keeps one copy of each; the full-size originals are on the portfolio site.
+ */
 export function textureInfo(data, src) {
     if (!src) return null;
     const entry = data.textures[src];
     if (entry) return { src: entry.src, original: src, w: entry.w, h: entry.h };
-    return { src, original: src, w: 0, h: 0 };
+    return { src: siteUrl(src), original: src, w: 0, h: 0 };
+}
+
+/** A picture at full size: on the site, or here for the museum's own. */
+export function fullSize(data, src) {
+    return data.textures[src]?.src === src ? src : siteUrl(src);
+}
+
+export function siteUrl(path) {
+    return /^([a-z][a-z0-9+.-]*:|\/\/)/i.test(path) ? path : SITE + path;
 }
 
 export function isFirstAuthor(pub) {

@@ -1,9 +1,57 @@
 {
   "journals": [
     {
+      "id": "journal_2026_04",
+      "title": "Evaluating conversational LLMs for BIM querying in immersive environments",
+      "topics": [
+        "AI & NLP",
+        "BIM & Interoperability",
+        "XR & Game Engines"
+      ],
+      "authors": [
+        "Saddiq Ur Rehman",
+        "Kyung-Eun Hwang",
+        "Inhan Kim"
+      ],
+      "year": 2026,
+      "journal": "Journal of Information Technology in Construction (ITcon)",
+      "impactFactor": 3.4,
+      "quartile": "Q2",
+      "category": "ESCI",
+      "status": "Accepted"
+    },
+    {
+      "id": "journal_2026_05",
+      "title": "Element-level traceability from LLM-assisted mixed reality inspection to BIM records in modular construction",
+      "topics": [
+        "AI & NLP",
+        "BIM & Interoperability",
+        "XR & Game Engines",
+        "Modular & DfMA"
+      ],
+      "authors": [
+        "Saddiq Ur Rehman",
+        "Kyung-Eun Hwang",
+        "Inhan Kim"
+      ],
+      "year": 2026,
+      "journal": "Results in Engineering",
+      "volume": "33",
+      "pages": "114767",
+      "impactFactor": 9.4,
+      "quartile": "Q1",
+      "category": "ESCI",
+      "doi": "https://doi.org/10.1016/j.rineng.2026.114767",
+      "openAccess": true,
+      "license": "CC BY-NC-ND 4.0",
+      "abstract": "Modular construction inspection requires systems that link physical observations, BIM elements, and traceable evidence during factory quality assurance. This paper presents a BIM-linked mixed reality (MR) system with a conversational large language model (LLM) that supports inspection documentation and decision support. The persistent BIM element identifier serves as the common anchor across scene selection, metadata retrieval, scene-conditioned dialogue, evidence capture, and paired HTML/JSON report export. The system was implemented in Unity for a standalone MR headset, prepared with three BIM datasets (two modular office buildings from Revit and ArchiCAD and one MEP-dense IFC dwelling unit), demonstrated on a production module in a modular factory, and evaluated on the Best Graphene office-building dataset in a single-condition, task-based feasibility and usability study with 15 participants. With the disambiguation interface available, the first confirmed selection matched the predefined target element ID in 84.0% of events and the final confirmed selection in 94.7%; these rates measure digital identifier matching, not physical registration. Required JSON fields were non-empty in 90.7% of cases, marginally meeting the 90% feasibility threshold at the sample mean, although field-value correctness and image quality were not assessed. Element identifiers were preserved in all exported records of the tested pipeline, report generation took 37.1 s, and binding coverage ranged from 94.61% to 100% across the three datasets. Participants rated usefulness at 4.08 and usability at 3.63 on author-developed 1 to 5 scales and gave low workload ratings. In a fixed-scene benchmark, the deployed model’s cited element identifiers closely matched the reference set (grounding overlap 0.967), but only 79.6% of responses were schema-valid. The paper also proposes Traceability Chain Integrity (TCI), an exploratory, not yet validated framework that decomposes element-level provenance into seven verifiable links. The study establishes the feasibility of one prototype."
+    },
+    {
       "id": "journal_2026_03",
       "title": "Implementation of an integrated DfX approach for modular high-rise residential construction",
-      "topics": ["Modular & DfMA"],
+      "topics": [
+        "Modular & DfMA"
+      ],
       "authors": [
         "Hwal-Je Jang",
         "Saddiq Ur Rehman",
@@ -20,12 +68,18 @@
       "doi": "https://doi.org/10.3846/jcem.2026.28640",
       "badges": [
         "Corresponding author"
-      ]
+      ],
+      "openAccess": true,
+      "license": "CC BY 4.0",
+      "abstract": "Fragmented decision-making and DfMA-dominant practice continue to limit the reliability of modular high-rise delivery, particularly when safety, usability, and sustainability are treated as late-stage compliance tasks. This study develops and demonstrates an integrated Design for X (DfX) lifecycle control framework for modular high-rise residential construction. The framework coordinates DfMA, DfS, DfU, and DfSu through rule sets, verification gates, thresholds, decision rights, corrective actions, and feedback loops across design, manufacturing, transport, installation, commissioning, and operation. It was developed from DfX and modular construction literature, project technical requirements, regulatory constraints, and empirical evidence from a 13-story modular residential project in South Korea. The case comprised 106 steel volumetric modules over an RC podium and core, delivered through factory production, transport monitoring, crane-based installation, tolerance surveys, acoustic testing, fire-resistance verification, and envelope performance checks. Results show a seven-month schedule reduction potential compared with RC wall-type construction, 39.8% lower manpower input than planned, Grade 1 light-impact sound performance, 4.99 ACH50 airtightness, and detection of cumulative verticality deviation reaching 60 mm. The study contributes an auditable DfX implementation model that links lifecycle constraints, module identifiers, project evidence, corrective actions, and future rule refinement."
     },
     {
       "id": "journal_2026_02",
       "title": "Cross-platform framework for semantic BIM-to-XR data exchange in immersive construction informatics",
-      "topics": ["BIM & Interoperability", "XR & Game Engines"],
+      "topics": [
+        "BIM & Interoperability",
+        "XR & Game Engines"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Kyung-Eun Hwang",
@@ -38,12 +92,19 @@
       "impactFactor": 12.6,
       "quartile": "Q1",
       "category": "SCIE",
-      "doi": "https://doi.org/10.1016/j.autcon.2026.106994"
+      "doi": "https://doi.org/10.1016/j.autcon.2026.106994",
+      "openAccess": true,
+      "license": "CC BY 4.0",
+      "abstract": "The integration of Building Information Modeling (BIM) with Extended Reality (XR) enables real-time visualization, simulation, and verification, yet practical adoption is constrained by interoperability overhead and unreliable semantic transfer from BIM authoring tools to real-time engines. This paper presents BIMUniXchange, an open-source framework for asynchronous BIM-to-XR exchange that couples lightweight geometry with externalized semantic tables and reconstructs interaction-ready object semantics and multi-level hierarchy in Unity. The framework includes ReUniXchange, ArchUniXchange, and a Unity C# package for metadata re-attachment, validation, and XR deployment. BIMUniXchange is evaluated on six real-world BIM models using objective metrics including processing time, peak memory behavior, semantic completeness at element and parameter levels, and XR runtime frame rate, with comparisons against IFC-based and built-in exporter workflows and positioning against representative industry middleware and prior research pipelines. Two XR applications demonstrate practical utility and confirm that the proposed exchange supports scalable, semantics-driven immersive construction informatics."
     },
     {
-      "id": "journal_2025_01",
+      "id": "journal_2025_03",
       "title": "Transformer-based framework for mapping client requirements to BIM",
-      "topics": ["AI & NLP", "BIM & Interoperability", "Client-Centered Design"],
+      "topics": [
+        "AI & NLP",
+        "BIM & Interoperability",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Syed Haseeb Shah",
         "Saddiq Ur Rehman",
@@ -57,12 +118,18 @@
       "impactFactor": 12.6,
       "quartile": "Q1",
       "category": "SCIE",
-      "doi": "https://doi.org/10.1016/j.autcon.2025.106601"
+      "doi": "https://doi.org/10.1016/j.autcon.2025.106601",
+      "openAccess": true,
+      "license": "CC BY-NC-ND 4.0",
+      "abstract": "Translating heterogeneous, client-authored textual requirements into constructible, information-rich models constitutes a primary impediment to digital transformation in early design phases. Legacy workflows demand high frequency client architect iteration, manual decoding of narrative requirements, and bespoke parametric modeling, introducing latency and inconsistency. This paper introduces an end-to-end automation pipeline that couples advanced Natural Language Processing (NLP) with Building Information Modeling (BIM) to dynamically interpret design intent from user inputs and instantiate corresponding BIM assemblies. A semantic translation layer maps parsed entities to a curated BIM model repository and propagates constraints into the authoring environment. On a multi project evaluation set the framework achieved 92 % mapping accuracy between client inputs and instantiated BIM elements. Embedding this capability enhances requirement traceability, clarifies intent for stakeholders, and enables scalable data driven design analytics. This contribution operationalizes AI assisted construction automation by unifying NLP and BIM within a single extensible workflow."
     },
     {
       "id": "journal_2025_01",
       "title": "Semantic-enriched framework for asynchronous bidirectional BIM data exchange with immersive visualization platform",
-      "topics": ["BIM & Interoperability", "XR & Game Engines"],
+      "topics": [
+        "BIM & Interoperability",
+        "XR & Game Engines"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Kyung-Eun Hwang",
@@ -70,17 +137,23 @@
       ],
       "year": 2025,
       "journal": "Automation in Construction",
-      "volume": "176",
+      "volume": "178",
       "pages": "106409",
       "impactFactor": 12.6,
       "quartile": "Q1",
       "category": "SCIE",
-      "doi": "https://doi.org/10.1016/j.autcon.2025.106409"
+      "doi": "https://doi.org/10.1016/j.autcon.2025.106409",
+      "openAccess": true,
+      "license": "CC BY 4.0",
+      "abstract": "The construction industry increasingly leverages immersive visualization platforms to improve project comprehension. However, achieving seamless bidirectional data exchange with Building Information Modeling (BIM) tools remains a significant challenge. Traditional approaches support only one-way transfers with limited semantic metadata, resulting in significant manual effort and hindering iterative design. This paper introduces ReUniXchange, a framework that automates bidirectional, asynchronous data exchange between BIM tools and immersive visualization platforms, advancing automation in construction workflows. It automatically integrates 3D geometry and construction-specific metadata into immersive environments, captures user modifications, and reinserts updates into BIM models while preserving data structure and hierarchy. Evaluations through two distinct case studies demonstrate enhanced semantic data fidelity, improved process efficiency, reduced file sizes, and error elimination. ReUniXchange advances construction automation by enabling bidirectional, automated BIM data exchange with immersive platform, promoting seamless integration of design, analysis, and simulation processes for more efficient and data-driven project delivery."
     },
     {
       "id": "journal_2025_02",
       "title": "Advancing BIM and game engine integration in the AEC industry: innovations, challenges, and future directions",
-      "topics": ["BIM & Interoperability", "XR & Game Engines"],
+      "topics": [
+        "BIM & Interoperability",
+        "XR & Game Engines"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim",
@@ -88,17 +161,25 @@
       ],
       "year": 2025,
       "journal": "Journal of Computational Design and Engineering",
-      "volume": "12(3)",
+      "volume": "12(4)",
       "pages": "26-54",
       "impactFactor": 6.8,
       "quartile": "Q1",
       "category": "SCIE",
-      "doi": "https://doi.org/10.1093/jcde/qwaf030"
+      "doi": "https://doi.org/10.1093/jcde/qwaf030",
+      "openAccess": true,
+      "license": "CC BY-NC 4.0",
+      "pdf": "https://academic.oup.com/jcde/advance-article-pdf/doi/10.1093/jcde/qwaf030/62388015/qwaf030.pdf",
+      "abstract": "The integration of building information modelling (BIM) with real-time game engines (GEs) promises to transform the Architecture, Engineering, and Construction (AEC) industry by enhancing design processes, streamlining construction workflows, and fostering more effective stakeholder collaboration. To understand the status of BIM and GE integration, this study employs a mixed-method approach by combining meta-analysis and meta-synthesis to assess the current state of BIM and GE integration. Drawing on data from academic databases such as Scopus and Web of Science, it classifies applications into key domains (e.g. design visualization, modular construction workflows, and real-time simulation) and examines the technologies, workflows, and evolving trends. The findings demonstrate that integration notably improves productivity, decision-making, and collaboration, yet widespread adoption remains hindered by persistent challenges, including interoperability barriers, high implementation costs, scalability constraints, and limited exploration of emerging technologies, such as generative AI, robotics, and reinforcement learning. Overcoming these issues is crucial to realizing the full potential of BIM–GE integration. Building on these insights, this paper proposes a future research agenda, encouraging the development of standardized integration protocols, more intuitive user interfaces, and advanced interoperability solutions. It also advocates for incorporating extended reality, automation, and other advanced technologies to support real-time, scalable, and collaborative environments. While this work provides a robust foundational resource for both researchers and industry practitioners, it acknowledges certain limitations, such as a reliance on academic literature and a greater emphasis on methodological aspects over practical implementations."
     },
     {
       "id": "journal_2024_01",
       "title": "Client-centered detached modular housing: Natural language processing-enabled design recommender system",
-      "topics": ["AI & NLP", "Modular & DfMA", "Client-Centered Design"],
+      "topics": [
+        "AI & NLP",
+        "Modular & DfMA",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Inhan Kim",
         "Jihye Shin",
@@ -115,12 +196,20 @@
       "doi": "https://doi.org/10.1093/jcde/qwae041",
       "badges": [
         "Corresponding author"
-      ]
+      ],
+      "openAccess": true,
+      "license": "CC BY 4.0",
+      "pdf": "https://academic.oup.com/jcde/advance-article-pdf/doi/10.1093/jcde/qwae041/57356808/qwae041.pdf",
+      "abstract": "Designing modular housing is a complex task that necessitates a thorough understanding of the diverse needs of clients in terms of both design aesthetics and floor plan layout. Furthermore, adhering to design for manufacture and assembly (DfMA) principles adds to the complexity, as these are essential modular home requirements. Traditional construction methods frequently fail to meet the specific needs of both clients and DfMA, potentially resulting in suboptimal design solutions. Incorporating client requirements during the design phase necessitates the use of an effective system and framework to reduce changes in subsequent project stages. Existing literature lacks a suitable approach, particularly in the context of modular housing. To address this gap, this paper introduces an artificial intelligence–building information modeling recommender system (RS) for detached modular housing design. The system processes client requirements entered as text utilizing the Word2vec algorithm with the GloVe dataset, refined through transfer learning using surveyed client data of housing needs. The system recommends three distinct modular building design alternatives sourced from a building information modeling models database using cosine and Euclidean similarity functions. A sensitivity analysis ensures that client needs are considered fairly, increasing the robustness of the RS. By incorporating natural language processing, this system transforms the construction industry by making initial designs more client-centric compared with traditional methods. Furthermore, it promotes improved collaboration among clients, design, and construction teams, reducing modifications to design in later stages of construction."
     },
     {
       "id": "journal_2023_01",
       "title": "Data-driven integration framework for four-dimensional building information modeling simulation in modular construction: a case study approach",
-      "topics": ["4D Simulation & Digital Twins", "BIM & Interoperability", "Modular & DfMA"],
+      "topics": [
+        "4D Simulation & Digital Twins",
+        "BIM & Interoperability",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim",
@@ -136,12 +225,18 @@
       "doi": "https://doi.org/10.1093/jcde/qwad100",
       "badges": [
         "Editor's Choice"
-      ]
+      ],
+      "openAccess": true,
+      "license": "CC BY 4.0",
+      "pdf": "https://academic.oup.com/jcde/advance-article-pdf/doi/10.1093/jcde/qwad100/53381454/qwad100.pdf",
+      "abstract": "Modular construction is becoming more popular because of its efficiency, cost-saving, and environmental benefits, but its successful implementation necessitates detailed planning, scheduling, and coordination. Building information modeling (BIM) and four-dimensional (4D) simulation techniques have emerged as invaluable tools for visualizing and analyzing the construction process in order to meet these requirements. However, integrating distinctive data sources and developing comprehensive 4D BIM simulations tailored to modular construction projects present significant challenges. Case studies are used in this paper to define precise data needs and to design a robust data integration framework for improving 4D BIM simulations in modular construction. The validation of the framework in a real-world project demonstrates its efficacy in integrating data, promoting cooperation, detecting risks, and supporting informed decision-making, ultimately enhancing modular building results through more realistic simulations. By solving data integration difficulties, this research provides useful insights for industry practitioners and researchers, enabling informed decision-making and optimization of modular building projects."
     },
     {
       "id": "journal_2020_01",
       "title": "Mechanical properties of polyethylene-sand blocks produced from recycled plastic bags",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Murad Ali",
         "Naveed Iqbal",
@@ -153,7 +248,6 @@
       "journal": "International Journal of Scientific and Engineering Research",
       "volume": "11",
       "pages": "1278-1283",
-      "impactFactor": 1.1,
       "doi": "https://www.researchgate.net/publication/339297221_Mechanical_Properties_of_Polyethylene-Sand_Blocks_Produced_from_Recycled_Plastic_Bags"
     }
   ],
@@ -161,7 +255,11 @@
     {
       "id": "conf_2025_02",
       "title": "BIM-Based Mixed Reality System for Real-Time Inspection of Factory-Built Modular Units",
-      "topics": ["BIM & Interoperability", "XR & Game Engines", "Modular & DfMA"],
+      "topics": [
+        "BIM & Interoperability",
+        "XR & Game Engines",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Jiyoung Kim",
@@ -179,7 +277,12 @@
     {
       "id": "conf_2025_01",
       "title": "Integration Of 4D BIM And VR For Interactive Modular Building Manufacturing Simulations In A Factory-Controlled Environment",
-      "topics": ["4D Simulation & Digital Twins", "XR & Game Engines", "BIM & Interoperability", "Modular & DfMA"],
+      "topics": [
+        "4D Simulation & Digital Twins",
+        "XR & Game Engines",
+        "BIM & Interoperability",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Kyung-Eun Hwang",
@@ -191,12 +294,19 @@
       "date": "June. 14-June.17, 2025",
       "doi": "https://doi.org/10.22260/CCC2025/0054",
       "type": "Oral Presentation",
-      "pages": "446-454"
+      "pages": "446-454",
+      "openAccess": true,
+      "pdf": "https://www.iaarc.org/publications/fulltext/53_84_CCC2025_Paper.pdf",
+      "abstract": "The manufacturing of modular buildings in factory-controlled environments is complex process, involving intricate task sequencing, resource allocation, and rigorous quality control. Traditional visualization and scheduling methods frequently fail to communicate these complexities effectively, resulting in inefficiencies, scheduling errors, and cost overruns. This research addresses these challenges by integrating Building Information Modelling (BIM) and Virtual Reality (VR) into a unified, interactive 4D simulation environment to enhance user comprehension, enable real-time interaction, and optimize modular construction workflows. A comprehensive 4D BIM-VR system is developed that synchronizes detailed 3D BIM models with time-based scheduling data, creating an immersive environment for interactive visualization and dynamic task management. The system was evaluated through user testing in a modular building manufacturing setting, with participants completing a survey to provide feedback on their VR experience. Survey results showed high satisfaction with visual realism, metadata accessibility, and workflow clarity. Users noted that the immersive environment improved their understanding of complex sequences, enabled earlier detection of scheduling conflicts, and enhanced overall planning efficiency, demonstrating the system's potential to optimize modular construction processes. The primary contribution of this research is the advancement of modular construction methodologies through immersive digital technologies, establishing a robust foundation for future innovation in digital construction practices."
     },
     {
       "id": "conf_2024_02",
       "title": "Shape Grammar-Driven BIM Model Database for a Modular Building Design Recommender System",
-      "topics": ["BIM & Interoperability", "Modular & DfMA", "Client-Centered Design"],
+      "topics": [
+        "BIM & Interoperability",
+        "Modular & DfMA",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim"
@@ -212,7 +322,9 @@
     {
       "id": "conf_2022_01",
       "title": "An Analysis and Consolidation of DfMA Based Construction Guidelines and Its Validation Through a Korean Case Study",
-      "topics": ["Modular & DfMA"],
+      "topics": [
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Soyeong Ryu",
@@ -229,7 +341,9 @@
     {
       "id": "conf_2021_01",
       "title": "Analysis of development of open BIM-based automated rule checking system in KBIM project",
-      "topics": ["BIM & Interoperability"],
+      "topics": [
+        "BIM & Interoperability"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Sejin Lee",
@@ -247,7 +361,9 @@
     {
       "id": "conf_2019_01",
       "title": "EXPERIMENTAL DETERMINATION OF ROTATIONAL STIFFNESS OF PARTIAL FIXITY JOINTS IN POST TENSIONED PRE-CAST STRUCTURE",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Murad Ali",
         "Naveed Iqbal",
@@ -266,7 +382,10 @@
     {
       "id": "conf_2019_02",
       "title": "4D BIM modeling of Insulated Concrete Sandwich Panel Building",
-      "topics": ["4D Simulation & Digital Twins", "BIM & Interoperability"],
+      "topics": [
+        "4D Simulation & Digital Twins",
+        "BIM & Interoperability"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Zeeshan Altaf",
@@ -284,7 +403,9 @@
     {
       "id": "conf_2019_03",
       "title": "Experimental Determination of Capacity of Pile Group and Pile Raft Foundation",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Irfan Jamil",
         "Muhammad Mahmood Ul Hassan",
@@ -304,7 +425,9 @@
     {
       "id": "conf_2019_04",
       "title": "Experimental Study of Comparison of Settlement Behavior of Pile Raft Foundation with Batter and Vertical Piles",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Irfan Jamil",
         "Zeeshan Altaf",
@@ -320,12 +443,15 @@
       "date": "August 01, 2019",
       "doi": "https://csce.cust.edu.pk/archive/1st%20Conference%20on%20Sustainability%20in%20Civil%20Engineering,%20August%2001,%202019%20(Proceeding%20Book).pdf",
       "type": "Conference Presentation",
-      "pages": "412-419"
+      "pages": "412-419",
+      "citationKey": "jamil2019settlement"
     },
     {
       "id": "conf_2019_05",
       "title": "BIM Implementation of Reinforced Concrete Sandwich Panels",
-      "topics": ["BIM & Interoperability"],
+      "topics": [
+        "BIM & Interoperability"
+      ],
       "authors": [
         "Shahid Ali Khan",
         "Saddiq Ur Rehman",
@@ -344,7 +470,9 @@
     {
       "id": "conf_2019_06",
       "title": "Finite Element Analysis of Brick Masonry",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Faisal Rehman",
         "Shahid Ali Khan",
@@ -363,7 +491,9 @@
     {
       "id": "conf_2019_07",
       "title": "Geotechnical Sub soil Profiling Using Geographic Information System",
-      "topics": ["Structures & Geotechnics"],
+      "topics": [
+        "Structures & Geotechnics"
+      ],
       "authors": [
         "Hizbullah Khan",
         "Muhammad Shoaib Khan",
@@ -386,7 +516,11 @@
     {
       "id": "korean_2024_01",
       "title": "A tentative framework for discrete event simulation of modular building production using game engines",
-      "topics": ["4D Simulation & Digital Twins", "XR & Game Engines", "Modular & DfMA"],
+      "topics": [
+        "4D Simulation & Digital Twins",
+        "XR & Game Engines",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim"
@@ -401,7 +535,10 @@
     {
       "id": "korean_2023_01",
       "title": "Digital Twins in Manufacturing Sector and Their Promising Applications in the Modular Construction Industry",
-      "topics": ["4D Simulation & Digital Twins", "Modular & DfMA"],
+      "topics": [
+        "4D Simulation & Digital Twins",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim"
@@ -416,7 +553,10 @@
     {
       "id": "korean_2023_02",
       "title": "Office building design recommendations systems tailored to client needs",
-      "topics": ["AI & NLP", "Client-Centered Design"],
+      "topics": [
+        "AI & NLP",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Syed Haseeb Shah",
         "Saddiq Ur Rehman",
@@ -432,7 +572,10 @@
     {
       "id": "korean_2023_03",
       "title": "LDA-based topic modelling of client’s needs for residential building design",
-      "topics": ["AI & NLP", "Client-Centered Design"],
+      "topics": [
+        "AI & NLP",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim"
@@ -447,7 +590,9 @@
     {
       "id": "korean_2022_01",
       "title": "Proposition Of Tentative Framework For The Development Of DfMA-Oriented Construction Policies",
-      "topics": ["Modular & DfMA"],
+      "topics": [
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim",
@@ -463,7 +608,10 @@
     {
       "id": "korean_2022_02",
       "title": "BIM-based visualization of downstream activities in DfMA-oriented modern methods of construction",
-      "topics": ["BIM & Interoperability", "Modular & DfMA"],
+      "topics": [
+        "BIM & Interoperability",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim",
@@ -480,7 +628,9 @@
     {
       "id": "korean_2022_03",
       "title": "Proposal of 3D printing production manual for DfMA-based building prototypes",
-      "topics": ["Modular & DfMA"],
+      "topics": [
+        "Modular & DfMA"
+      ],
       "authors": [
         "Jina Park",
         "Saddiq Ur Rehman",
@@ -497,7 +647,9 @@
     {
       "id": "korean_2022_04",
       "title": "General Overview of DfMA implementation in Korean Construction Industry",
-      "topics": ["Modular & DfMA"],
+      "topics": [
+        "Modular & DfMA"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Soyeong Ryu",
@@ -514,7 +666,10 @@
     {
       "id": "korean_2021_01",
       "title": "Machine Learning Based Checking of attributes of exterior exposure in external walls",
-      "topics": ["AI & NLP", "BIM & Interoperability"],
+      "topics": [
+        "AI & NLP",
+        "BIM & Interoperability"
+      ],
       "authors": [
         "Saddiq Ur Rehman",
         "Inhan Kim",
@@ -532,7 +687,11 @@
     {
       "id": "report_2025_01",
       "title": "DfMA-Oriented BIM Workflow Using ArchiCAD and XR Technologies for Modular Construction",
-      "topics": ["BIM & Interoperability", "XR & Game Engines", "Modular & DfMA"],
+      "topics": [
+        "BIM & Interoperability",
+        "XR & Game Engines",
+        "Modular & DfMA"
+      ],
       "authors": [
         "Inhan Kim",
         "Jiyeong Kim",
@@ -551,7 +710,11 @@
     {
       "id": "report_2024_01",
       "title": "Synergy of AI and BIM in addressing client needs for building design",
-      "topics": ["AI & NLP", "BIM & Interoperability", "Client-Centered Design"],
+      "topics": [
+        "AI & NLP",
+        "BIM & Interoperability",
+        "Client-Centered Design"
+      ],
       "authors": [
         "Kyung Eun Hwang",
         "Saddiq Ur Rehman"
@@ -569,7 +732,11 @@
     {
       "id": "report_2023_01",
       "title": "Client-Enabled Office Modular Design: Embracing Data-Driven Recommendations",
-      "topics": ["Client-Centered Design", "Modular & DfMA", "AI & NLP"],
+      "topics": [
+        "Client-Centered Design",
+        "Modular & DfMA",
+        "AI & NLP"
+      ],
       "authors": [
         "Inhan Kim",
         "Saddiq Ur Rehman"

@@ -378,7 +378,8 @@ export class Research {
         const tools = ROOM_BY_ID.tools;
         const north = (room) => (room.side === 'N' ? 0 : Math.PI);
         const at = (room, key, u, v) => {
-            const p = galleryPoint(room, u, v);
+            // Spread along the room, however deep its collection has made it.
+            const p = galleryPoint(room, u, v * (room.depth / 18));
             this.add(key, { room: room.id, x: p.x, z: p.z, rotY: north(room) });
         };
         // Gallery IV: the methods (BIM, informatics, robotics, DfMA, AI).

@@ -6,7 +6,7 @@ import { LineSegments2 } from 'three/addons/lines/LineSegments2.js';
 import { LineSegmentsGeometry } from 'three/addons/lines/LineSegmentsGeometry.js';
 import { LineMaterial } from 'three/addons/lines/LineMaterial.js';
 import { loadAllData } from './data.js';
-import { ROOMS, ROOM_BY_ID, roomAt, buildWorld, applyWorldTheme, loadSurfaces, bakeFloorOcclusion } from './world.js';
+import { ROOMS, ROOM_BY_ID, planMuseum, roomAt, groundAt, buildWorld, applyWorldTheme, loadSurfaces, bakeFloorOcclusion } from './world.js';
 import { Museum } from './exhibits.js';
 import { Visitors } from './visitors.js';
 import { Controls } from './controls.js';
@@ -24,6 +24,11 @@ const HOME_TITLE = 'Saddiq Ur Rehman, PhD in Architecture, Kyung Hee University'
 const HASH_ALIASES = { software: 'tools', awards: 'certifications' };
 // Number keys jump between rooms, in the order of the top bar.
 const ROOM_KEYS = ['home', 'education', 'experience', 'publications', 'projects', 'skills', 'tools', 'certifications', 'activities', 'contact'];
+// Where a visit begins: in the garden, facing the front steps.
+const ARRIVAL = { x: -86, z: 3.2, yaw: -1.5, pitch: 0.12 };
+const ARRIVAL_PATH = [ARRIVAL, { x: -79.5, z: 4.1 }, { x: -73, z: 3.7 }, { x: -66, z: 0.8 }, { x: -62, z: 0 }];
+// How far the resolution may fall to keep the walk smooth.
+const RES_STEPS = [1, 0.86, 0.74, 0.62];
 
 /**
  * High: bloom, soft shadows, mirrored floors, sharper textures, a full house.
@@ -32,7 +37,7 @@ const ROOM_KEYS = ['home', 'education', 'experience', 'publications', 'projects'
  */
 const QUALITY = {
     high: { pixelRatio: 1.5, bloom: true, shadows: true, reflections: true, paintScale: 1.75, imagePxPerM: 760, visitors: 10, shadowMap: 2048 },
-    low: { pixelRatio: 1.0, bloom: false, shadows: false, reflections: false, paintScale: 1.15, imagePxPerM: 440, visitors: 4, shadowMap: 1024 }
+    low: { pixelRatio: 1.35, bloom: false, shadows: false, reflections: false, paintScale: 1.15, imagePxPerM: 440, visitors: 4, shadowMap: 1024 }
 };
 const CALM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
 
@@ -44,6 +49,8 @@ const state = {
     needsRender: true,
     entered: false,
     lastSlotUpdate: 0,
+    shadows: true,
+    frames: 0,
     quality: 'high'
 };
 
@@ -67,6 +74,9 @@ async function main() {
     const fontsReady = loadFonts();
     const data = await loadAllData((p) => setProgress(0.04 + p * 0.22, 'Collecting the works…'));
     await fontsReady;
+    // The floor plan follows the collection: rooms are as deep as it needs.
+    planMuseum(data);
+    addGalleryButtons();
 
     // Renderer, scene and camera.
     const canvas = $('scene');
@@ -76,12 +86,16 @@ async function main() {
     renderer.toneMapping = THREE.NoToneMapping;
     renderer.shadowMap.enabled = q.shadows;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    // Shadows are drawn again only when the light or something under it moves.
+    renderer.shadowMap.autoUpdate = false;
+    // Asking the driver whether each shader compiled makes the page wait for it.
+    renderer.debug.checkShaderErrors = location.search.includes('debug');
     // The XR demonstrations reveal models with clipping planes.
     renderer.localClippingEnabled = true;
     const scene = new THREE.Scene();
     const pmrem = new THREE.PMREMGenerator(renderer);
     scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
-    const camera = new THREE.PerspectiveCamera(62, 1, 0.05, 160);
+    const camera = new THREE.PerspectiveCamera(62, 1, 0.06, 240);
     // Layer 1 holds fine detail the mirrored floor has no use for (lettering, picture lights).
     camera.layers.enable(1);
     const requestRender = () => { state.needsRender = true; };
@@ -96,7 +110,7 @@ async function main() {
     museum.build();
     bakeFloorOcclusion(world);
     // Rooms that cannot be seen from where the visitor stands are not drawn.
-    const culling = createRoomCulling(museum);
+    const culling = createRoomCulling(museum, world.rooms);
     // Where the visitor (and the museum's residents) can walk.
     const nav = new NavGrid(world.colliders);
     settleViews(museum, nav);
@@ -110,7 +124,7 @@ async function main() {
     for (const floor of world.floors) {
         const stone = floor.userData.room.floor === 'stone';
         floor.material.userData.env = floor.material.envMapIntensity;
-        reflection.patch(floor.material, stone ? { strength: 0.42, blur: 2.0, specular: 0.3 } : { strength: 0.24, blur: 2.8, specular: 0.35 });
+        reflection.patch(floor.material, stone ? { strength: 0.46, blur: 1.4, specular: 0.3 } : { strength: 0.24, blur: 2.8, specular: 0.35 });
     }
 
     const frustum = new THREE.Frustum();
@@ -282,7 +296,7 @@ async function main() {
         // The ring marks where a click would really take you.
         const spot = hit?.floor ? nav.nearestWalkable(hit.point.x, hit.point.z, 1.5) : null;
         const showRing = !!spot;
-        if (showRing) floorRing.position.set(spot.x, 0.012, spot.z);
+        if (showRing) floorRing.position.set(spot.x, groundAt(spot.x) + 0.016, spot.z);
         if (showRing || floorRing.visible) requestRender();
         floorRing.visible = showRing;
     }
@@ -409,7 +423,9 @@ async function main() {
             state.lastSlotUpdate = now;
             museum.updateSlots(controls.x, controls.z);
         }
-        world.followShadow(controls.x, controls.z);
+        const before = world.outside;
+        if (world.followShadow(controls.x, controls.z)) state.shadows = true;
+        if (world.outside !== before && mood.value > 0) applyWorldTheme(world, scene, mood.value);
         const room = roomAt(controls.x, controls.z);
         if (room && room.id !== state.room) {
             state.room = room.id;
@@ -427,7 +443,7 @@ async function main() {
         $('current-room').textContent = room.numeral ? `${room.numeral} · ${room.title}` : room.title;
         document.body.classList.toggle('in-activities', room.id === 'activities');
         museum.onRoomEnter(room.id);
-        if (room.id !== 'hall' && state.entered) {
+        if (room.id !== 'hall' && room.id !== 'forecourt' && state.entered) {
             history.replaceState(null, '', `#${room.id}`);
             document.title = room.id === 'home' ? HOME_TITLE : `${room.title} | Saddiq Ur Rehman`;
         }
@@ -477,6 +493,8 @@ async function main() {
         if (btn.dataset.qualitySet !== state.quality) setQuality(btn.dataset.qualitySet, true);
     }));
     // Day and night: the light changes over a second and a half, not at once.
+    const sky = world.forecourt.sky;
+    const skySize = () => (state.quality === 'high' ? 1024 : 640);
     const mood = { value: document.documentElement.dataset.theme === 'dark' ? 1 : 0, target: null };
     document.querySelectorAll('[data-theme-set]').forEach((btn) => btn.addEventListener('click', () => {
         const next = btn.dataset.themeSet;
@@ -503,7 +521,7 @@ async function main() {
         btn.dataset.tip = on ? 'Music off (U)' : 'Music on (U)';
         btn.querySelector('i').className = on ? 'fas fa-volume-high' : 'fas fa-volume-xmark';
     }
-    /** Level the view; if somehow outside the building, go back to the lobby. */
+    /** Level the view; if somehow outside the building, go back to the rotunda. */
     function resetView() {
         if (!roomAt(controls.x, controls.z)) { goToRoom('home'); return; }
         controls.resetView();
@@ -554,7 +572,9 @@ async function main() {
         const cfg = QUALITY[mode];
         PAINT.scale = cfg.paintScale;
         museum.pxPerM = cfg.imagePxPerM;
-        renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cfg.pixelRatio));
+        pace.level = 0;
+        pace.ceiling = 0;
+        renderer.setPixelRatio(pixelRatio());
         reflection.enabled = cfg.reflections;
         for (const floor of world.floors) {
             floor.material.envMapIntensity = floor.material.userData.env * (cfg.reflections ? 0.3 : 1);
@@ -567,6 +587,7 @@ async function main() {
         // Without the finishing pass, the renderer rolls off highlights itself.
         renderer.toneMapping = cfg.bloom ? THREE.NoToneMapping : THREE.NeutralToneMapping;
         renderer.shadowMap.enabled = cfg.shadows;
+        state.shadows = true;
         world.lights.key.castShadow = cfg.shadows;
         if (museum.research.spot) museum.research.spot.light.castShadow = cfg.shadows;
         const key = world.lights.key;
@@ -586,6 +607,38 @@ async function main() {
         resize();
     }
 
+    // The resolution follows the machine: when frames run late it drops a
+    // step, and it is tried again later, but never past a step that failed.
+    const pace = { level: 0, ceiling: 0, sum: 0, n: 0, late: 0, good: 0, hold: 0, fixed: false };
+    function pixelRatio() {
+        return Math.min(window.devicePixelRatio || 1, QUALITY[state.quality].pixelRatio) * RES_STEPS[pace.level];
+    }
+    function setPace(level) {
+        pace.level = level;
+        pace.hold = 1.5;
+        pace.good = 0;
+        renderer.setPixelRatio(pixelRatio());
+        resize();
+    }
+    function watchPace(dt, drawn) {
+        pace.hold = Math.max(0, pace.hold - dt);
+        if (!drawn || pace.fixed || pace.hold > 0 || dt > 0.25) { pace.sum = pace.n = pace.late = 0; return; }
+        pace.sum += dt;
+        pace.n += 1;
+        if (dt > 1 / 42) pace.late += 1;
+        if (pace.sum < 1) return;
+        // Judged by how many frames were late: one long hitch is no reason to blur the view.
+        const mean = pace.late > pace.n * 0.6 ? 1 : pace.sum / pace.n;
+        pace.sum = pace.n = pace.late = 0;
+        if (mean === 1 && pace.level < RES_STEPS.length - 1) {
+            pace.ceiling = pace.level + 1;
+            setPace(pace.level + 1);
+        } else if (mean < 1 / 56) {
+            pace.good += 1;
+            if (pace.good > 12 && pace.level > pace.ceiling) setPace(pace.level - 1);
+        } else pace.good = 0;
+    }
+
     // Sizing.
     function resize() {
         const w = window.innerWidth;
@@ -601,13 +654,15 @@ async function main() {
         reflection.setSize(buffer.x, buffer.y);
         highlight.setSize(w, h);
         museum.setViewport(h * renderer.getPixelRatio(), camera.fov);
+        world.forecourt.jets.material.uniforms.uScale.value = museum.pointScale;
+        world.forecourt.sky.setViewport(h * renderer.getPixelRatio());
         requestRender();
     }
     window.addEventListener('resize', resize);
     let visitors = null;
     setQuality(state.quality, false);
 
-    // First pose: the room named in the address, else the lobby.
+    // First pose: the room named in the address, else the front door.
     const startRoom = ROOM_BY_ID[roomFromHash()] || ROOM_BY_ID.home;
     controls.setPose(startRoom.spawn);
     applyWorldTheme(world, scene, mood.value);
@@ -661,16 +716,37 @@ async function main() {
     }
     approachEl.addEventListener('click', () => { if (approach.current) goToExhibit(approach.current, { open: true }); });
 
+    // Never more than two frames waiting on the graphics card. Without this a
+    // slow one falls further and further behind, then everything stops at once
+    // while it catches up.
+    const gl = renderer.getContext();
+    const waiting = [];
+    function cardIsBehind() {
+        while (waiting.length && gl.getSyncParameter(waiting[0], gl.SYNC_STATUS) === gl.SIGNALED) gl.deleteSync(waiting.shift());
+        return waiting.length >= 2;
+    }
+    function markFrame() {
+        const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+        if (fence) waiting.push(fence);
+        gl.flush();
+    }
+    let lastDrawn = 0;
+    let wasDrawing = false;
+
     // Render loop: draws only when something changed or something nearby
     // moves, and does nothing at all while the tab is hidden.
     let last = performance.now();
+    let smooth = 1 / 60;
     function frame(now) {
         requestAnimationFrame(frame);
         if (document.hidden || !state.ready) { last = now; return; }
-        const dt = Math.min(0.1, (now - last) / 1000);
+        const real = (now - last) / 1000;
+        const dt = Math.min(0.1, real);
         last = now;
+        // The camera moves on evened-out time, so one late frame is not a jump.
+        smooth += (Math.min(dt, 0.05) - smooth) * 0.4;
         const t = now / 1000;
-        if (controls.update(dt) || stepShowcase(dt)) {
+        if (controls.update(smooth) || stepShowcase(smooth)) {
             onPlayerMoved(false);
             state.needsRender = true;
         }
@@ -678,9 +754,18 @@ async function main() {
         if (culling.update(camera.position.x, camera.position.z)) state.needsRender = true;
         viewProj.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse);
         frustum.setFromProjectionMatrix(viewProj);
-        if (museum.animate(t, dt, controls.x, controls.z)) state.needsRender = true;
-        if (visitors?.update(t, dt, controls.x, controls.z, frustum)) state.needsRender = true;
-        if (residents.update(t, dt, controls.x, controls.z, frustum)) state.needsRender = true;
+        let stirring = museum.animate(t, dt, controls.x, controls.z);
+        if (visitors?.update(t, dt, controls.x, controls.z, frustum)) stirring = true;
+        if (residents.update(t, dt, controls.x, controls.z, frustum)) stirring = true;
+        if (stirring) state.needsRender = true;
+        // The night sky is worked out ahead of time, a little per frame, once
+        // the visit has settled (or at once, if night falls first).
+        if (mood.value > 0 || mood.target === 1 || now - state.enteredAt > 12000) {
+            if (sky.bake(renderer, 1, skySize()) || !state.skyShown) {
+                state.skyShown = sky.ready;
+                if (mood.value > 0) state.needsRender = true;
+            }
+        }
         if (highlight.update(t, dt)) state.needsRender = true;
         if (mood.target !== null) {
             mood.value += Math.sign(mood.target - mood.value) * Math.min(Math.abs(mood.target - mood.value), dt / 1.5);
@@ -690,17 +775,26 @@ async function main() {
         }
         if (stepWashes(dt)) state.needsRender = true;
         updateApproach(now);
+        state.settle?.(real);
         audio.update(dt, { x: controls.x, z: controls.z, yaw: controls.yaw, room: state.room, research: museum.research });
-        if (state.needsRender) {
+        if (!state.needsRender) wasDrawing = false;
+        else if (!cardIsBehind()) {
+            watchPace((now - lastDrawn) / 1000, wasDrawing);
+            lastDrawn = now;
+            wasDrawing = true;
             state.needsRender = false;
-            if (reflection.enabled) {
-                // The mirrored pass refreshes the shadow map; the main pass reuses it.
-                reflection.render();
-                renderer.shadowMap.autoUpdate = false;
-            }
+            state.frames += 1;
+            if (state.shadows || (stirring && state.frames % 3 === 0)) renderer.shadowMap.needsUpdate = true;
+            state.shadows = false;
+            // From the garden, with the doors shut, there is no floor to mirror.
+            if (reflection.enabled && (state.room !== 'forecourt' || world.forecourt.doors.open > 0)) {
+                // Every other frame will do: a mirror image is held to the floor, not to the screen.
+                if (state.frames % 2 || !state.mirrored) reflection.render();
+                state.mirrored = true;
+            } else state.mirrored = false;
             if (pipeline) pipeline.render();
             else renderer.render(scene, camera);
-            renderer.shadowMap.autoUpdate = true;
+            markFrame();
         }
     }
     requestAnimationFrame(frame);
@@ -726,14 +820,69 @@ async function main() {
     // while the last works are hung. Left to the first frame, they compile one
     // after another on the main thread and the page stalls for seconds.
     // They are compiled for the buffer the scene is really drawn into.
-    const compileAll = () => {
-        culling.showAll();
+    const compile = (object) => {
         renderer.setRenderTarget(pipeline ? pipeline.composer.readBuffer : null);
-        const done = renderer.compileAsync(scene, camera).catch(() => null);
+        const done = renderer.compileAsync(object, camera, scene).catch(() => null);
         renderer.setRenderTarget(null);
         return done;
     };
-    await Promise.race([compileAll(), wait(9000)]);
+    culling.showAll();
+    await Promise.race([compile(scene), wait(9000)]);
+    // Compiled is not yet built: drivers finish a shader when it is first drawn
+    // with. So a room is drawn once, very small, before anyone sees it: the
+    // way in while the doors are shut, the other rooms in quiet moments.
+    const unseen = new Set(ROOMS.map((r) => r.id));
+    function drawAhead(ids) {
+        culling.showAll();
+        const hidden = [];
+        for (const room of ROOMS) {
+            for (const g of [museum.rooms[room.id], world.rooms[room.id]]) {
+                if (g && !ids.includes(room.id) && g.visible) { g.visible = false; hidden.push(g); }
+            }
+        }
+        const culled = [];
+        scene.traverseVisible((o) => { if (o.frustumCulled) { o.frustumCulled = false; culled.push(o); } });
+        const small = pipeline ? new THREE.WebGLRenderTarget(32, 32, { type: THREE.HalfFloatType, samples: 4 }) : null;
+        if (small) {
+            renderer.setRenderTarget(small);
+            renderer.render(scene, camera);
+            renderer.setRenderTarget(null);
+            small.dispose();
+        } else {
+            renderer.setScissorTest(true);
+            renderer.setScissor(0, 0, 2, 2);
+            renderer.render(scene, camera);
+            renderer.setScissorTest(false);
+        }
+        for (const o of culled) o.frustumCulled = true;
+        for (const g of hidden) g.visible = true;
+        for (const id of ids) unseen.delete(id);
+        culling.refresh();
+        state.needsRender = true;
+        markFrame();
+    }
+    setProgress(0.6, 'Polishing the floors…');
+    await wait(30);
+    drawAhead([...new Set([startRoom.id, 'home', 'hall', 'forecourt'])]);
+    for (let i = 0; i < 250 && waiting.length; i++) {
+        cardIsBehind();
+        await wait(16);
+    }
+    let still = 0;
+    function drawNextRoom(dt) {
+        still = !state.entered || controls.moving ? 0 : still + dt;
+        if (!unseen.size || still < 0.8 || cardIsBehind()) return;
+        still = 0.3;
+        const here = [...unseen].sort((p, q) => far(p) - far(q))[0];
+        drawAhead([here]);
+    }
+    const far = (id) => Math.hypot((ROOM_BY_ID[id].rect[0] + ROOM_BY_ID[id].rect[2]) / 2 - controls.x, (ROOM_BY_ID[id].rect[1] + ROOM_BY_ID[id].rect[3]) / 2 - controls.z);
+    state.settle = drawNextRoom;
+    if (mood.value > 0) {
+        setProgress(0.6, 'Lighting the stars…');
+        const until = performance.now() + 6000;
+        while (sky.bake(renderer, 4, skySize()) && performance.now() < until) await wait(12);
+    }
     state.ready = true;
 
     // Wait for the textures around the starting point (not every texture in
@@ -743,7 +892,8 @@ async function main() {
         const tick = () => {
             // The room one arrives in, not the whole building: the rest is
             // hung while walking in.
-            const p = museum.nearbyProgress(controls.x, controls.z, 20);
+            museum.updateSlots(startRoom.spawn.x, startRoom.spawn.z);
+            const p = museum.nearbyProgress(startRoom.spawn.x, startRoom.spawn.z, 20);
             setProgress(0.6 + p * 0.4, 'Hanging the artworks…');
             if (p >= 0.92 || performance.now() - started > 4000) resolve();
             else setTimeout(tick, 60);
@@ -751,20 +901,37 @@ async function main() {
         tick();
     });
     setProgress(1, 'Welcome');
-    // Arriving through the front doors: a slow walk in as the loader lifts.
+    // A visit starts in the garden: up the front steps, through the doors as
+    // they open and into the rotunda. Any key, click or drag takes over.
     const arrival = startRoom.id === 'home' && !CALM;
-    if (arrival) controls.setPose({ ...startRoom.spawn, x: startRoom.spawn.x + 3.4 * Math.sin(startRoom.spawn.yaw), pitch: 0.16 });
+    if (arrival) {
+        controls.setPose(ARRIVAL);
+        onPlayerMoved(true);
+    }
     enter();
-    if (arrival) controls.glideTo({ ...startRoom.spawn, pitch: 0 }, 3.6);
+    if (arrival) {
+        const { x, z, yaw } = startRoom.spawn;
+        controls.followPath([...ARRIVAL_PATH, { x, z }], { yaw, pitch: 0.04, speed: 5.8, lookAlong: true }).then(() => onPlayerMoved(true));
+    }
     // Visitors load after the first frames are on screen, and join one by one.
     const people = new Visitors({ scene, museum, world, nav, count: QUALITY[state.quality].visitors });
     people.sees = culling.sees;
+    people.prepare = async (person) => {
+        await compile(person);
+        const maps = new Set();
+        person.traverse((o) => [].concat(o.material || []).forEach((m) => { for (const v of Object.values(m)) if (v?.isTexture) maps.add(v); }));
+        for (const map of maps) {
+            renderer.initTexture(map);
+            await wait(24);
+        }
+    };
     visitors = people;
     setTimeout(() => people.load().catch((error) => console.warn('Visitors could not load', error)), 800);
 
     function enter() {
         if (state.entered) return;
         state.entered = true;
+        state.enteredAt = performance.now();
         document.body.classList.add('has-entered');
         $('loader').setAttribute('aria-hidden', 'true');
         onRoomChange(roomAt(controls.x, controls.z));
@@ -779,7 +946,7 @@ async function main() {
     }
 
     // Debug/automation handle.
-    window.__museum = { controls, museum, world, nav, residents, culling, get audio() { return audio; }, goToRoom, goToExhibit, walkTo, panels, scene, camera, renderer, requestRender, setQuality, get visitors() { return visitors; } };
+    window.__museum = { controls, museum, world, nav, residents, culling, pace, reflection, get pipeline() { return pipeline; }, get audio() { return audio; }, goToRoom, goToExhibit, walkTo, panels, scene, camera, renderer, requestRender, setQuality, get visitors() { return visitors; } };
 }
 
 // ---------------------------------------------------------------------------
@@ -902,11 +1069,29 @@ function createHighlight(scene) {
     };
 }
 
+/** A button in the top bar for each gallery added in data/galleries.json. */
+function addGalleryButtons() {
+    const nav = $('room-nav');
+    const before = nav.querySelector('[data-room="contact"]');
+    for (const room of ROOMS.filter((r) => r.extra)) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'nav-btn';
+        btn.dataset.room = room.id;
+        btn.dataset.tip = room.title;
+        btn.innerHTML = `<i class="${escapeHtml(room.icon)}" aria-hidden="true"></i><span>${escapeHtml(room.title)}</span>`;
+        nav.insertBefore(btn, before);
+    }
+}
+
 function createMinimap(canvas, controls, onRoom) {
     const ctx = canvas.getContext('2d');
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const W = 260;
-    const H = 124;
+    // As tall as the plan needs: the building grows with the collection.
+    const span = (a, b) => Math.max(...ROOMS.map((r) => r.rect[b])) - Math.min(...ROOMS.map((r) => r.rect[a]));
+    const H = Math.round(Math.min(190, Math.max(110, (W * span(1, 3)) / span(0, 2))));
+    canvas.style.aspectRatio = `${W} / ${H}`;
     canvas.width = W * dpr;
     canvas.height = H * dpr;
     let base = null;
@@ -992,12 +1177,12 @@ function createMinimap(canvas, controls, onRoom) {
 
 function buildCatalogue(museum, onPick) {
     const list = $('catalogue-list');
-    const order = ['home', 'hall', 'education', 'experience', 'publications', 'projects', 'skills', 'tools', 'certifications', 'activities', 'contact'];
+    const order = ['home', 'hall', ...ROOMS.filter((r) => r.numeral).map((r) => r.id), 'contact'];
     const groups = order.map((id) => ({ room: ROOM_BY_ID[id], items: museum.exhibits.filter((x) => x.room === id && x.catalogue !== false) }))
         .filter((g) => g.items.length);
     list.innerHTML = groups.map((g) => `
         <section class="cat-room" data-cat-room="${g.room.id}" style="--room-accent:${escapeHtml(g.room.accent || '#8a8f98')}">
-            <h2><span>${g.room.numeral ? `Gallery ${g.room.numeral}` : g.room.id === 'hall' ? 'Grand Hall' : g.room.title}</span>${escapeHtml(g.room.title)} <small>${escapeHtml(g.room.tagline || '')}</small></h2>
+            <h2><span>${g.room.numeral ? `Gallery ${g.room.numeral}` : g.room.id === 'hall' ? 'All galleries' : g.room.id === 'home' ? 'Entrance' : 'Reception'}</span>${escapeHtml(g.room.title)} <small>${escapeHtml(g.room.tagline || '')}</small></h2>
             <ul>${g.items.map((x) => `
                 <li data-search="${escapeHtml(searchText(x))}">
                     <button type="button" data-exhibit="${escapeHtml(x.id)}">
@@ -1100,7 +1285,7 @@ function closeMenu() {
 let toastTimer = null;
 function showToast(room) {
     const toast = $('room-toast');
-    toast.querySelector('.toast-eyebrow').textContent = room.numeral ? `Gallery ${room.numeral}` : room.id === 'hall' ? 'Galleries I – VIII' : 'Welcome';
+    toast.querySelector('.toast-eyebrow').textContent = room.numeral ? `Gallery ${room.numeral}` : room.id === 'hall' ? `Galleries I – ${ROOMS.filter((r) => r.numeral).at(-1).numeral}` : room.id === 'contact' ? 'Reception' : 'Welcome';
     toast.querySelector('.toast-title').textContent = room.title;
     toast.querySelector('.toast-sub').textContent = room.tagline || '';
     toast.style.setProperty('--room-accent', room.accent || '#9aa0a8');

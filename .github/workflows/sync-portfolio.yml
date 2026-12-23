@@ -1,0 +1,59 @@
+name: Sync with the portfolio site
+
+# Copies new papers, tools, projects, news, certificates and pictures from
+# isaddiq/isaddiq.github.io into the museum (scripts/sync-portfolio.py).
+#
+# The museum reads the site's JSON live, so new items show up without waiting
+# for this job. The job adds the wall-sized pictures, the texts that live in
+# the site's index.html, and the snapshot used when the site cannot be reached.
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch:
+  # Optional: lets the site's repository start a sync the moment it is pushed.
+  repository_dispatch:
+    types: [portfolio-updated]
+  push:
+    branches: [main]
+    paths:
+      - scripts/sync-portfolio.py
+      - data/galleries.json
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-portfolio
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Copy the site's content
+        run: |
+          pip install --quiet pillow
+          python scripts/sync-portfolio.py
+
+      - name: Commit what changed
+        env:
+          SKIP_DATESTAMP: '1'
+        run: |
+          git add -A data assets/museum
+          if git diff --cached --quiet; then
+            echo "The museum is up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "chore: sync content from the portfolio site"
+          # The Scholar job may have pushed in the meantime.
+          git pull --rebase
+          git push

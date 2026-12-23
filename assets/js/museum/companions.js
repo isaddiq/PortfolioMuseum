@@ -11,7 +11,7 @@
 
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { roomAt } from './world.js';
+import { roomAt, ROOM_BY_ID } from './layout.js';
 import { clamp } from './util.js';
 
 const TAU = Math.PI * 2;
@@ -606,9 +606,10 @@ export class Companions {
         this.group.name = 'residents';
         scene.add(this.group);
         this.robotMats = robotMaterials();
+        const end = ROOM_BY_ID.contact.rect[0];
         this.robots = [
             new CleaningRobot(this, { name: 'Cleaning robot A', dock: { x: -51.74, z: -4.2, yaw: Math.PI / 2 }, region: [-50, -14, 14, 14], battery: 0.85 }),
-            new CleaningRobot(this, { name: 'Cleaning robot B', dock: { x: 55.5, z: -9.74, yaw: 0 }, region: [14, -7, 66, 9], battery: 0.6, docked: true })
+            new CleaningRobot(this, { name: 'Cleaning robot B', dock: { x: end + 3, z: -9.74, yaw: 0 }, region: [end - 38, -7, end + 14, 9], battery: 0.6, docked: true })
         ];
         // Clicking one opens a small card about it.
         this.robots.forEach((r, i) => museum.register({ id: `resident-robot-${i}`, room: roomAt(r.dockPose.x, r.dockPose.z)?.id || 'hall', kind: 'resident', title: r.name, subtitle: 'Autonomous floor care', payload: { robot: r, describe: () => this.describe({ robot: r }) }, icon: 'fas fa-robot', catalogue: false, noHighlight: true }, [r.body.root, r.dockObj.dock]));

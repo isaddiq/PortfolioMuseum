@@ -1,5 +1,66 @@
 [
   {
+    "id": 15,
+    "date": "2026/12",
+    "icon": "fas fa-laptop-code",
+    "type": "Software Release",
+    "title": "RoboReady published on the Autodesk Marketplace",
+    "summary": "A Revit plugin that checks whether BIM models meet robot accessibility and navigation requirements.",
+    "details": "RoboReady, my Autodesk Revit plugin for checking BIM model compliance with robot accessibility and navigation requirements, is now published on the Autodesk Marketplace. It lets architects, engineers, BIM professionals and robotics researchers evaluate how service, delivery and inspection robots will move through a building inside Revit, before construction begins: robot-specific compliance checks, automated occupancy maps, multi-floor connectivity analysis, path planning with A*, RRT-Connect and D* Lite, 3D navigation simulation, detection of inaccessible spaces, and robot-ready navigation data export. It supports Revit and IFC models and Autodesk Revit 2024–2027. A full tutorial is available on YouTube.",
+    "importance": "high",
+    "softwareId": "roboready",
+    "link": "https://marketplace.autodesk.com/apps/12886dc6-12e6-459e-9974-729b30e6034a?priceId=f6003b1a-e218-4e8c-bd59-90f4e7b8300f",
+    "linkLabel": "View on Autodesk Marketplace",
+    "thumbnail": "assets/images/news/roboready-tutorial-thumb.webp",
+    "thumbnailAlt": "RoboReady: Is your building robot-ready? Full Revit tutorial",
+    "images": [
+      {
+        "src": "assets/images/software/roboready-tutorial-thumbnail.webp",
+        "alt": "RoboReady: Is your building robot-ready? Full Revit tutorial, with an occupancy heatmap, a Revit 3D view and a multi-floor connectivity graph",
+        "caption": "RoboReady, now on the Autodesk Marketplace (Revit 2024–2027)",
+        "fallback": "assets/images/covers/software-cover.webp"
+      }
+    ]
+  },
+  {
+    "id": 14,
+    "date": "2026/12",
+    "icon": "fas fa-file-alt",
+    "type": "Publication",
+    "title": "Evaluating conversational LLMs for BIM querying in immersive environments",
+    "summary": "Accepted in the Journal of Information Technology in Construction (ITcon).",
+    "details": "Our paper 'Evaluating conversational LLMs for BIM querying in immersive environments', co-authored with Kyung-Eun Hwang and Inhan Kim, has been accepted for publication in the Journal of Information Technology in Construction (ITcon) and is now moving to copyediting and publication. The work evaluates conversational large language models for querying BIM data inside immersive XR environments, continuing the BIM-to-XR and conversational LLM research of my doctoral thesis.",
+    "importance": "high",
+    "images": [
+      {
+        "src": "assets/images/news/itcon-journal-about.png",
+        "alt": "Journal of Information Technology in Construction (ITcon) About page, showing ISSN 1874-4753, Diamond Open Access, and Web of Science Emerging Sources Citation Index with IF (2025): 3.4, Q2",
+        "caption": "Accepted in the Journal of Information Technology in Construction (ITcon), IF (2025): 3.4, Q2",
+        "fallback": "assets/images/covers/publication-cover.webp"
+      }
+    ]
+  },
+  {
+    "id": 13,
+    "date": "2026/12",
+    "icon": "fas fa-file-alt",
+    "type": "Publication",
+    "title": "Element-level traceability from LLM-assisted mixed reality inspection to BIM records in modular construction",
+    "summary": "Published in Results in Engineering, 33, 114767 (IF: 9.4, open access).",
+    "details": "Our paper 'Element-level traceability from LLM-assisted mixed reality inspection to BIM records in modular construction', co-authored with Kyung-Eun Hwang and Inhan Kim and accepted on December 13, 2026, is now published online in Results in Engineering, 33, 114767, as an open-access article under CC BY 4.0. The work links LLM-assisted mixed reality inspection back to BIM records at the level of individual elements, so that inspection findings in modular construction stay traceable to the building model.",
+    "importance": "high",
+    "link": "https://doi.org/10.1016/j.rineng.2026.114767",
+    "linkLabel": "View Paper (DOI)",
+    "images": [
+      {
+        "src": "assets/images/news/rineng-journal-about.webp",
+        "alt": "Results in Engineering journal page on ScienceDirect, showing Open access, CiteScore 8.8 and Impact Factor 9.4",
+        "caption": "Published in Results in Engineering (Elsevier, open access), 33, 114767, IF: 9.4, CiteScore: 8.8",
+        "fallback": "assets/images/covers/publication-cover.webp"
+      }
+    ]
+  },
+  {
     "id": 12,
     "date": "2026/10",
     "icon": "fas fa-file-alt",
@@ -14,7 +75,7 @@
     "thumbnailAlt": "Rendered view of the 13-story modular high-rise residential building with 106 modular housing units",
     "images": [
       {
-        "src": "assets/images/news/jcem-dfx-modular-highrise.jpg",
+        "src": "assets/images/news/jcem-dfx-modular-highrise.webp",
         "alt": "Rendered view of the 13-story modular high-rise residential building with 106 modular housing units, and a site map of its location in South Korea",
         "caption": "Case project: rendered view and site of the modular high-rise residential building (Journal of Civil Engineering and Management, 32(7), 939-972)",
         "fallback": "assets/images/covers/publication-cover.webp"
@@ -34,7 +95,7 @@
     "linkLabel": "View Official Announcement",
     "images": [
       {
-        "src": "assets/images/news/graduation.jpg",
+        "src": "assets/images/news/graduation.webp",
         "alt": "Saddiq Ur Rehman in doctoral regalia receiving the Best Academic Award (최우수학술상) on stage at the Kyung Hee University degree conferral ceremony",
         "caption": "Kyung Hee University, 2025학년도 후기 학위수여식: Best Academic Award (우수학술상 수여)",
         "fallback": "assets/images/covers/education-cover.webp"
@@ -62,6 +123,26 @@
     ]
   },
   {
+    "id": 4,
+    "date": "2026/06",
+    "icon": "fas fa-laptop-code",
+    "type": "Software Release",
+    "title": "ReUniXchange v1.2.0",
+    "summary": "Updated BIM data exchange plugin now available on the Autodesk App Store.",
+    "details": "ReUniXchange v1.2.0, a BIM data exchange plugin enabling seamless integration between Revit and Unity, is now available on the Autodesk App Store.",
+    "importance": "high",
+    "link": "https://apps.autodesk.com/RVT/en/Detail/Index?id=6622158299438821562&appLang=en&os=Win64",
+    "linkLabel": "View on Autodesk App Store",
+    "images": [
+      {
+        "src": "assets/images/software/posters/reunixchange.webp",
+        "alt": "ReUniXchange demonstration video: exchanging a BIM model between Revit and Unity",
+        "caption": "ReUniXchange v1.2.0 - Revit to Unity",
+        "fallback": "assets/images/covers/software-cover.webp"
+      }
+    ]
+  },
+  {
     "id": 1,
     "date": "2026/04",
     "icon": "fas fa-file-alt",
@@ -74,7 +155,7 @@
     "linkLabel": "View Paper (DOI)",
     "images": [
       {
-        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
         "alt": "BIMUniXchange AEC-to-XR pipeline",
         "caption": "Automation in Construction (IF: 12.6)",
         "fallback": "assets/images/covers/publication-cover.webp"
@@ -89,15 +170,7 @@
     "title": "Successfully defended my doctoral thesis on April 1, 2026",
     "summary": "PhD thesis defense completed at Kyung Hee University.",
     "details": "Successfully defended my doctoral thesis, 'A Semantically Enriched BIM to XR Data Exchange Framework with Conversational LLM for Immersive Construction Informatics,' at the Department of Architecture, Kyung Hee University, under the supervision of Professor Inhan Kim.",
-    "importance": "high",
-    "images": [
-      {
-        "src": "https://media.licdn.com/dms/image/v2/D5622AQEQp-E_LDv1mg/feedshare-shrink_1280/B56Z1L9vtYKQAM-/0/1775095970878?e=1781740800&v=beta&t=hQ-oeGarOO16hAy2vkb8_E5GhMGoEjTJgl1ugg_FBHk",
-        "alt": "Doctoral thesis defense milestone",
-        "caption": "Kyung Hee University, Department of Architecture",
-        "fallback": "assets/images/covers/education-cover.webp"
-      }
-    ]
+    "importance": "high"
   },
   {
     "id": 3,
@@ -110,29 +183,9 @@
     "importance": "high",
     "images": [
       {
-        "src": "assets/images/software/bim-graph-visualization-preview.jpg",
+        "src": "assets/images/software/bim-graph-visualization-preview.webp",
         "alt": "BIM network graph and semantic data visualization",
         "caption": "Automation in Construction (IF: 12.6)"
-      }
-    ]
-  },
-  {
-    "id": 4,
-    "date": "2026/06",
-    "icon": "fas fa-laptop-code",
-    "type": "Software Release",
-    "title": "ReUniXchange v1.2.0",
-    "summary": "Updated BIM data exchange plugin now available on the Autodesk App Store.",
-    "details": "ReUniXchange v1.2.0, a BIM data exchange plugin enabling seamless integration between Revit and Unity, is now available on the Autodesk App Store.",
-    "importance": "high",
-    "link": "https://apps.autodesk.com/RVT/en/Detail/Index?id=6622158299438821562&appLang=en&os=Win64",
-    "linkLabel": "View on Autodesk App Store",
-    "images": [
-      {
-        "src": "https://media.licdn.com/dms/image/v2/D5622AQGdnM-31fvc8g/feedshare-image-high-res/B56Zl1G5nPI4As-/0/1758606368374?e=1781740800&v=beta&t=Dd19Ev9yQgINV_Q3Q7RiQ69YnVaC_syCskm2l7HhwcY",
-        "alt": "ReUniXchange Revit to Unity plugin on Autodesk App Store",
-        "caption": "ReUniXchange v1.2.0 - Revit to Unity",
-        "fallback": "assets/images/covers/software-cover.webp"
       }
     ]
   },
@@ -147,7 +200,7 @@
     "importance": "high",
     "images": [
       {
-        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
         "alt": "BIMUniXchange immersive XR visualization for modular construction",
         "caption": "ICCEPM 2025",
         "fallback": "assets/images/covers/publication-cover.webp"
@@ -167,8 +220,8 @@
     "linkLabel": "View Paper (DOI)",
     "images": [
       {
-        "src": "https://media.licdn.com/dms/image/v2/D5622AQGdnM-31fvc8g/feedshare-image-high-res/B56Zl1G5nPI4As-/0/1758606368374?e=1781740800&v=beta&t=Dd19Ev9yQgINV_Q3Q7RiQ69YnVaC_syCskm2l7HhwcY",
-        "alt": "ReUniXchange bidirectional BIM data exchange plugin",
+        "src": "assets/images/software/posters/reunixchange.webp",
+        "alt": "ReUniXchange demonstration video: exchanging a BIM model between Revit and Unity",
         "caption": "Automation in Construction (IF: 12.6)",
         "fallback": "assets/images/covers/publication-cover.webp"
       }
@@ -185,7 +238,7 @@
     "importance": "high",
     "images": [
       {
-        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
         "alt": "BIMUniXchange 4D BIM and VR construction simulation",
         "caption": "Creative Construction Conference 2025",
         "fallback": "assets/images/covers/publication-cover.webp"
@@ -205,7 +258,7 @@
     "linkLabel": "View Paper (DOI)",
     "images": [
       {
-        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+        "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
         "alt": "BIMUniXchange BIM and game engine integration",
         "caption": "Journal of Computational Design and Engineering",
         "fallback": "assets/images/covers/publication-cover.webp"

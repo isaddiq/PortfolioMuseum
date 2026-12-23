@@ -959,10 +959,8 @@ export function paintFloorPlan(rooms, { width = 1400, height = 760, dark = false
 
 /** Draw the museum plan into a 2D context (also used by the live minimap). */
 export function drawFloorPlan(ctx, rooms, width, height, { dark, highlight, labels = true, title = false, pad = 0.06, mono = false }) {
-    const minX = -52;
-    const maxX = 68;
-    const minZ = -26;
-    const maxZ = 26;
+    const bounds = (i, pick) => pick(...rooms.map((r) => r.rect[i]));
+    const [minX, minZ, maxX, maxZ] = [bounds(0, Math.min), bounds(1, Math.min), bounds(2, Math.max), bounds(3, Math.max)];
     const top = title ? height * 0.16 : 0;
     const p = Math.min(width, height) * pad;
     const scale = Math.min((width - p * 2) / (maxX - minX), (height - top - p * 2) / (maxZ - minZ));
@@ -980,7 +978,7 @@ export function drawFloorPlan(ctx, rooms, width, height, { dark, highlight, labe
         ctx.font = `600 ${Math.round(height * 0.025)}px ${SANS}`;
         ctx.fillStyle = GOLD;
         ctx.textAlign = 'right';
-        ctx.fillText('YOU ARE IN THE LOBBY', width - p, height * 0.11);
+        ctx.fillText('YOU ARE IN THE ROTUNDA', width - p, height * 0.11);
     }
     for (const room of rooms) {
         const [x1, z1, x2, z2] = room.rect;
@@ -1322,6 +1320,49 @@ export function paintWash() {
     ctx.fillStyle = grad;
     ctx.fillRect(-S, -S, S * 2, S * 2);
     ctx.restore();
+    // Nothing may reach the edge of the canvas, or it shows on the wall as a line.
+    ctx.globalCompositeOperation = 'destination-in';
+    for (const [x, y] of [[S, 0], [0, S]]) {
+        const fade = ctx.createLinearGradient(0, 0, x, y);
+        for (let i = 0; i <= 20; i++) {
+            const t = Math.min(1, Math.min(i, 20 - i) / 4);
+            fade.addColorStop(i / 20, `rgba(0,0,0,${t * t * (3 - 2 * t)})`);
+        }
+        ctx.fillStyle = fade;
+        ctx.fillRect(0, 0, S, S);
+    }
+    return canvas;
+}
+
+/** Dressed stone: two courses of blocks with fine sunk joints (2.4 x 1.2 m). */
+export function paintAshlar() {
+    const W = 1024;
+    const H = 512;
+    const canvas = makeCanvas(W, H, 1);
+    const ctx = canvas.getContext('2d');
+    for (let row = 0; row < 2; row++) {
+        for (let i = -1; i < 2; i++) {
+            const x = i * 512 + row * 256;
+            const y = row * 256;
+            const tone = 238 + ((row * 7 + ((i + 2) % 2) * 11) % 14);
+            ctx.fillStyle = `rgb(${tone},${tone - 3},${tone - 9})`;
+            ctx.fillRect(x, y, 512, 256);
+            ctx.fillStyle = 'rgba(255,255,255,0.55)';
+            ctx.fillRect(x + 5, y + 5, 502, 2.5);
+            ctx.fillStyle = 'rgba(92,74,48,0.5)';
+            ctx.fillRect(x, y, 512, 5);
+            ctx.fillRect(x, y, 4, 256);
+        }
+    }
+    // The grain of limestone.
+    const px = ctx.getImageData(0, 0, W, H);
+    let seed = 7;
+    for (let i = 0; i < px.data.length; i += 4) {
+        seed = (seed * 16807) % 2147483647;
+        const d = ((seed / 2147483647) - 0.5) * 12;
+        for (let c = 0; c < 3; c++) px.data[i + c] += d;
+    }
+    ctx.putImageData(px, 0, 0);
     return canvas;
 }
 
@@ -1579,3 +1620,225 @@ export function paintConsole(mode) {
 }
 
 export { stripTags };
+
+// ---------------------------------------------------------------------------
+// Surfaces of the building
+// ---------------------------------------------------------------------------
+
+/** Smooth noise that repeats every `period` cells, in 0..1. */
+function tiledNoise(seed, period) {
+    const rand = seededRandom(seed);
+    const grid = Float32Array.from({ length: period * period }, rand);
+    return (x, y) => {
+        const x0 = Math.floor(x);
+        const y0 = Math.floor(y);
+        const fx = x - x0;
+        const fy = y - y0;
+        const u = fx * fx * (3 - 2 * fx);
+        const v = fy * fy * (3 - 2 * fy);
+        const at = (i, j) => grid[(((j % period) + period) % period) * period + (((i % period) + period) % period)];
+        const a = at(x0, y0) + (at(x0 + 1, y0) - at(x0, y0)) * u;
+        const b = at(x0, y0 + 1) + (at(x0 + 1, y0 + 1) - at(x0, y0 + 1)) * u;
+        return a + (b - a) * v;
+    };
+}
+
+/** Polished white marble with soft clouds and fine veins; tinted by its slab. Tiles. */
+export function paintMarble() {
+    const S = 512;
+    const canvas = makeCanvas(S, S, 1);
+    const ctx = canvas.getContext('2d');
+    const img = ctx.createImageData(S, S);
+    const octaves = [4, 8, 16, 32].map((p, i) => ({ n: tiledNoise(40 + i, p), p, w: 1 / 2 ** i }));
+    const warp = tiledNoise(77, 4);
+    const warp2 = tiledNoise(78, 8);
+    const fbm = (u, v) => octaves.reduce((s, o) => s + o.n(u * o.p, v * o.p) * o.w, 0) / 1.875;
+    for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+            const u = x / S;
+            const v = y / S;
+            const du = (warp(u * 4, v * 4) - 0.5) * 0.35 + (warp2(u * 8, v * 8) - 0.5) * 0.12;
+            const f = fbm(u + du, v + du * 0.7);
+            const cloud = 0.93 + (f - 0.5) * 0.16;
+            const vein = Math.abs(f - 0.5);
+            const fine = Math.abs(fbm(v - du * 0.8 + 0.37, u + 0.21) - 0.48);
+            const dark = 0.24 * Math.exp(-vein * 70) + 0.1 * Math.exp(-fine * 110);
+            const c = Math.max(0, Math.min(1, cloud - dark)) * 255;
+            const i = (y * S + x) * 4;
+            img.data[i] = c;
+            img.data[i + 1] = c * 0.99;
+            img.data[i + 2] = c * 0.97;
+            img.data[i + 3] = 255;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas;
+}
+
+/** Woven damask for the picture galleries: pale, so the wall's paint tints it. Tiles. */
+export function paintDamask() {
+    const S = 512;
+    const canvas = makeCanvas(S, S, 1);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#dadada';
+    ctx.fillRect(0, 0, S, S);
+    const motif = (cx, cy) => {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.fillStyle = '#f6f6f6';
+        ctx.strokeStyle = '#f6f6f6';
+        for (const s of [-1, 1]) {
+            ctx.save();
+            ctx.scale(s, 1);
+            // The pomegranate at the centre, with leaves above and scrolls below.
+            const petal = (x, y, a, w, h) => {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(a);
+                ctx.beginPath();
+                ctx.moveTo(0, 0);
+                ctx.bezierCurveTo(w, -h * 0.3, w * 0.8, -h * 0.8, 0, -h);
+                ctx.bezierCurveTo(-w * 0.35, -h * 0.7, -w * 0.3, -h * 0.25, 0, 0);
+                ctx.fill();
+                ctx.restore();
+            };
+            petal(0, 40, 0, 34, 110);
+            petal(6, 46, 0.6, 26, 96);
+            petal(10, 54, 1.15, 24, 88);
+            petal(10, 66, 1.75, 20, 74);
+            petal(4, 74, 2.5, 16, 60);
+            petal(0, -78, 0.35, 14, 44);
+            ctx.lineWidth = 7;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(0, 122);
+            ctx.bezierCurveTo(60, 110, 104, 60, 92, 6);
+            ctx.bezierCurveTo(86, -36, 40, -34, 50, -2);
+            ctx.stroke();
+            ctx.restore();
+        }
+        ctx.fillStyle = '#d2d2d2';
+        ctx.beginPath();
+        ctx.ellipse(0, 6, 9, 24, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+    };
+    for (const [x, y] of [[S / 4, S / 4], [(S * 3) / 4, (S * 3) / 4], [S / 4, S * 1.25], [(S * 3) / 4, -S / 4]]) motif(x, y);
+    // An ogee lattice between the motifs.
+    ctx.strokeStyle = '#ececec';
+    ctx.lineWidth = 4;
+    for (const s of [-1, 1]) {
+        for (const x of [0, S / 2, S]) {
+            ctx.beginPath();
+            for (let y = 0; y <= S; y += 8) ctx.lineTo(x + s * (S / 4) * (0.5 - 0.5 * Math.cos((y / S) * Math.PI * 2 + (x === S / 2 ? Math.PI : 0))), y);
+            ctx.stroke();
+        }
+    }
+    // Threads.
+    const img = ctx.getImageData(0, 0, S, S);
+    const rand = seededRandom(5);
+    for (let y = 0; y < S; y++) {
+        for (let x = 0; x < S; x++) {
+            const k = (y * S + x) * 4;
+            const t = (x % 4 < 2 ? 3 : -3) + (y % 4 < 2 ? 2 : -2) + (rand() - 0.5) * 8;
+            for (let q = 0; q < 3; q++) img.data[k + q] += t;
+        }
+    }
+    ctx.putImageData(img, 0, 0);
+    return canvas;
+}
+
+/** Clipped box hedge, lawn or gravel, by its colours. Tiles. */
+export function paintGround(base, light, dark, grain = 2, seed = 3) {
+    const S = 256;
+    const canvas = makeCanvas(S, S, 1);
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = base;
+    ctx.fillRect(0, 0, S, S);
+    const rand = seededRandom(seed);
+    for (let i = 0; i < 9000 / grain; i++) {
+        ctx.fillStyle = rand() < 0.5 ? light : dark;
+        ctx.globalAlpha = 0.25 + rand() * 0.45;
+        const r = grain * (0.4 + rand() * 0.8);
+        const x = rand() * S;
+        const y = rand() * S;
+        for (const dx of [0, S, -S]) for (const dy of [0, S, -S]) {
+            if (x + dx < -9 || x + dx > S + 9 || y + dy < -9 || y + dy > S + 9) continue;
+            ctx.beginPath();
+            ctx.ellipse(x + dx, y + dy, r, r * (0.6 + rand() * 0.6), rand() * 3, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    ctx.globalAlpha = 1;
+    return canvas;
+}
+
+/** The garden through a window: sky, far trees and a lawn, softly out of focus. */
+export function paintGardenView() {
+    const W = 512;
+    const H = 1024;
+    const canvas = makeCanvas(W, H, 1);
+    const ctx = canvas.getContext('2d');
+    const sky = ctx.createLinearGradient(0, 0, 0, H * 0.7);
+    sky.addColorStop(0, '#9fc4e8');
+    sky.addColorStop(1, '#f3f1e4');
+    ctx.fillStyle = sky;
+    ctx.fillRect(0, 0, W, H);
+    const rand = seededRandom(21);
+    ctx.filter = 'blur(9px)';
+    for (const [y, r, colour] of [[H * 0.66, 90, '#a9bfa0'], [H * 0.74, 80, '#7d9c70'], [H * 0.8, 60, '#5b7d50']]) {
+        ctx.fillStyle = colour;
+        for (let i = 0; i < 16; i++) {
+            ctx.beginPath();
+            ctx.ellipse(rand() * W, y + rand() * 30, r * (0.5 + rand() * 0.6), r * (0.8 + rand()), 0, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    }
+    ctx.fillStyle = '#93ad69';
+    ctx.fillRect(-20, H * 0.83, W + 40, H * 0.2);
+    ctx.fillStyle = '#e3d8bb';
+    ctx.beginPath();
+    ctx.moveTo(W * 0.44, H * 0.83);
+    ctx.lineTo(W * 0.56, H * 0.83);
+    ctx.lineTo(W * 0.95, H);
+    ctx.lineTo(W * 0.05, H);
+    ctx.fill();
+    ctx.filter = 'none';
+    return canvas;
+}
+
+/** Gilded capitals cut into a stone tablet, over a gallery door. */
+export function paintTablet({ eyebrow, title, width = 1400, height = 300 }) {
+    const canvas = makeCanvas(width, height);
+    const ctx = canvas.getContext('2d');
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'alphabetic';
+    const cut = (text, y, font, spacing) => {
+        ctx.font = font;
+        setSpacing(ctx, spacing);
+        // Letter spacing trails the last letter; shift by half of it to centre the word.
+        const x = width / 2 + spacing / 2;
+        ctx.fillStyle = 'rgba(255,255,255,0.75)';
+        ctx.fillText(text, x + 1.5, y + 2.5);
+        ctx.fillStyle = '#4a3310';
+        ctx.fillText(text, x - 1.5, y - 2);
+        const gilt = ctx.createLinearGradient(0, y - height * 0.4, 0, y);
+        gilt.addColorStop(0, '#8a6320');
+        gilt.addColorStop(0.5, '#b98a35');
+        gilt.addColorStop(1, '#7d5717');
+        ctx.fillStyle = gilt;
+        ctx.fillText(text, x, y);
+        setSpacing(ctx, 0);
+    };
+    const caps = title.toUpperCase();
+    let size = height * (eyebrow ? 0.46 : 0.58);
+    do {
+        ctx.font = `600 ${size}px ${SERIF}`;
+        setSpacing(ctx, size * 0.12);
+        size -= 2;
+    } while (ctx.measureText(caps).width > width * 0.92 && size > 24);
+    setSpacing(ctx, 0);
+    if (eyebrow) cut(eyebrow.toUpperCase(), height * 0.3, `600 ${height * 0.14}px ${SERIF}`, height * 0.045);
+    cut(caps, height * (eyebrow ? 0.8 : 0.7), `600 ${size}px ${SERIF}`, size * 0.12);
+    return canvas;
+}

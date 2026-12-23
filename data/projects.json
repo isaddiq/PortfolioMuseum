@@ -5,10 +5,11 @@
       "title": "Development of Core Technologies for Robot-Friendly Building Design, Construction, Operation & Management",
       "duration": "Apr. 2025 – Oct. 2026",
       "role": "Researcher (BIM–robot integration work-package)",
-      "status": "Ongoing",
+      "status": "Completed",
       "funding_source": "Smart+ Building, MOLIT",
       "icon": "fas fa-robot",
-      "image": "assets/images/projects/robot-friendly-building-design-project.webp",
+      "image": "assets/images/projects/robot-friendly-building-design-project.gif",
+      "image_avif": "assets/images/projects/robot-friendly-building-design-project.avif",
       "description": "The project marks the first phase of the national Smart+ Building R&D plan, targeting service-robot operation inside healthcare and terminal environments. BIM pipelines feed Unity and ROS simulations, enabling early collision-avoidance and path-planning tests before on-site deployment.",
       "objectives": [
         "Publish robot-friendly spatial & component design standards",
@@ -33,7 +34,8 @@
       "status": "Completed",
       "funding_source": "Korean Research Foundation (IRIS Mid-Career Research)",
       "icon": "fas fa-calculator",
-      "image": "assets/images/projects/bim-ai-cost-estimation-project.webp",
+      "image": "assets/images/projects/bim-ai-cost-estimation-project.gif",
+      "image_avif": "assets/images/projects/bim-ai-cost-estimation-project.avif",
       "description": "This project focuses on developing an AI-powered cost estimation system that integrates with BIM workflows to provide accurate and customer-friendly cost estimates for modular and industrialized construction projects. The system aims to achieve ±3% estimation accuracy and reduce construction cost errors by up to 20%.",
       "objectives": [
         "BIM 5D quantity automatic extraction",
@@ -59,7 +61,8 @@
       "status": "Completed",
       "funding_source": "National Land Infrastructure & Transport Technology Programme",
       "icon": "fas fa-brain",
-      "image": "assets/images/projects/ai-architectural-design-project.webp",
+      "image": "assets/images/projects/ai-architectural-design-project.gif",
+      "image_avif": "assets/images/projects/ai-architectural-design-project.avif",
       "description": "The consortium is integrating AI with BIM to shorten the concept-design cycle. Maintaining the MongoDB-backed design corpus and fine-tuning transformer models that map client intents to spatial constraints, pushing text-to-BIM workflows toward commercial readiness. Project completed across 5 phases (2021-2025).",
       "objectives": [
         "Convert free-text client briefs to BIM-ready design options using BERT-based NLP and generative models",
@@ -84,7 +87,8 @@
       "status": "Completed",
       "funding_source": "MOLIT open-BIM programme",
       "icon": "fas fa-check-circle",
-      "image": "assets/images/projects/open-bim-code-compliance-project.webp",
+      "image": "assets/images/projects/open-bim-code-compliance-project.gif",
+      "image_avif": "assets/images/projects/open-bim-code-compliance-project.avif",
       "description": "This completed project established Korea's first open-BIM rule-checking workflow. Contributions centered on mapping IFC entities to rule parameters and building regression test suites that now serve as benchmarks for the newer Smart+ Building regulatory modules.",
       "objectives": [
         "Translate Korean Building Code clauses into executable IFC logic rules",
@@ -108,7 +112,8 @@
       "status": "Completed",
       "funding_source": "Academic Research Project",
       "icon": "fas fa-sun",
-      "image": "assets/images/projects/energy-form-project.png",
+      "image": "assets/images/projects/energy-form-project.gif",
+      "image_avif": "assets/images/projects/energy-form-project.avif",
       "description": "This project developed an environmental data-driven form-finding workflow for urban housing design. The work addressed the conflict between daylight access, excessive direct solar exposure, residential comfort, and energy performance. Using parametric modelling, daylight simulation, and direct sun-hour analysis, multiple massing and facade options were tested before finalizing the architectural form. The optimized massing was then used to guide facade articulation, spatial planning, and residential layout decisions.",
       "problem": [
         "Urban housing often suffers from poor daylight quality and excessive solar exposure, reducing indoor comfort and increasing cooling energy demand.",
@@ -180,7 +185,8 @@
       "status": "Completed",
       "funding_source": "Academic Research Project",
       "icon": "fas fa-project-diagram",
-      "image": "assets/images/projects/bending-active-structure-project.png",
+      "image": "assets/images/projects/bending-active-structure-project.gif",
+      "image_avif": "assets/images/projects/bending-active-structure-project.avif",
       "description": "This project explored bending-active structural systems as a computational design and fabrication workflow. The project investigated how flexible components can generate spatial, structural, and architectural effects through controlled bending behavior. A generative process was developed from concept design to parametric modelling, structural logic, fabrication drawings, physical prototyping, and installation. The work reframed parametric design as a decision-making system where geometric constraints, fabrication limits, and ecological considerations guide the final architectural output.",
       "problem": [
         "Designing bending-active structures is complex because geometric behavior, structural constraints, fabrication limits, and material performance must be managed together.",

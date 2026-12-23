@@ -1,0 +1,34 @@
+{
+  "papers": {
+    "journal_2026_05": "papers/element-level-traceability-from-llm-assisted-mixed-reality-inspection/",
+    "journal_2026_03": "papers/implementation-of-an-integrated-dfx-approach-for-modular-high-rise/",
+    "journal_2026_02": "papers/cross-platform-framework-for-semantic-bim-to-xr-data-exchange-in/",
+    "journal_2025_03": "papers/transformer-based-framework-for-mapping-client-requirements-to-bim/",
+    "journal_2025_01": "papers/semantic-enriched-framework-for-asynchronous-bidirectional-bim-data/",
+    "journal_2025_02": "papers/advancing-bim-and-game-engine-integration-in-the-aec-industry/",
+    "journal_2024_01": "papers/client-centered-detached-modular-housing-natural-language-processing/",
+    "journal_2023_01": "papers/data-driven-integration-framework-for-four-dimensional-building/",
+    "conf_2025_01": "papers/integration-of-4d-bim-and-vr-for-interactive-modular-building/",
+    "conf_2019_05": "papers/bim-implementation-of-reinforced-concrete-sandwich-panels/",
+    "conf_2019_06": "papers/finite-element-analysis-of-brick-masonry/",
+    "conf_2019_07": "papers/geotechnical-sub-soil-profiling-using-geographic-information-system/"
+  },
+  "tools": {
+    "roboready": "tools/roboready/",
+    "bim2sim": "tools/bim2sim/",
+    "bim2ar": "tools/bim2ar/",
+    "parametra": "tools/parametra/",
+    "bim2bot-lab": "tools/bim2bot-lab/",
+    "bim2bem": "tools/bim2bem/",
+    "bim2reuse": "tools/bim2reuse/",
+    "reunixchange": "tools/reunixchange/",
+    "bim2knowledgegraph": "tools/bim2knowledgegraph/",
+    "bimunixchange": "tools/bimunixchange/",
+    "bim-vr-4d-simulation": "tools/bim-vr-4d-simulation/",
+    "bim-mr-modular-construction": "tools/bim-mr-modular-construction/",
+    "ifcexplorer": "tools/ifcexplorer/",
+    "ifc2unity": "tools/ifc2unity/",
+    "ifcusd": "tools/ifcusd/",
+    "khu-global-campus": "tools/khu-global-campus/"
+  }
+}

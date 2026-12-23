@@ -1,16 +1,6 @@
 {
   "awards": [
     {
-      "id": "award_006",
-      "category": "Honors & Recognition",
-      "title": "K-STAR Outstanding Science and Technology Talent Recognition",
-      "issuer": "Republic of Korea, selected for the K-STAR Visa Track (F-2-7S) through university recommendation in recognition of academic and research achievements",
-      "date": "2026",
-      "type": "National Recognition",
-      "description": "Selected for the K-STAR Visa Track (F-2-7S) through university recommendation in recognition of academic and research achievements.",
-      "icon": "fas fa-star"
-    },
-    {
       "id": "award_005",
       "category": "Honors & Recognition",
       "title": "Best Academic Award (최우수학술상)",
@@ -21,28 +11,18 @@
       "icon": "fas fa-award"
     },
     {
-      "id": "award_001",
-      "category": "Scholarships",
-      "title": "Presidential Scholarship",
-      "issuer": "Kyung Hee University, Korea",
-      "date": "2021–2024",
-      "type": "Scholarship",
-      "description": "Merit-based full scholarship covering tuition and research expenses for PhD studies",
-      "icon": "fas fa-trophy"
-    },
-    {
-      "id": "award_002",
-      "category": "Paper & Publication Awards",
-      "title": "Best Paper Award",
-      "issuer": "Korea CDE Society Winter Conference, (Paper Title: LDA-based topic modelling of client’s needs for residential building design)",
-      "date": "2023",
-      "type": "Recognition",
-      "description": "Outstanding research contribution in computational design and engineering",
-      "icon": "fas fa-medal"
+      "id": "award_006",
+      "category": "Honors & Recognition",
+      "title": "K-STAR Outstanding Science and Technology Talent Recognition",
+      "issuer": "Republic of Korea, selected for the K-STAR Visa Track (F-2-7S) through university recommendation in recognition of academic and research achievements",
+      "date": "2026",
+      "type": "National Recognition",
+      "description": "Selected for the K-STAR Visa Track (F-2-7S) through university recommendation in recognition of academic and research achievements.",
+      "icon": "fas fa-star"
     },
     {
       "id": "award_003",
-      "category": "Paper & Publication Awards",
+      "category": "Publication Awards",
       "title": "Editor's Choice",
       "issuer": "Journal of Computational Design and Engineering",
       "date": "2023",
@@ -51,17 +31,50 @@
       "icon": "fas fa-star"
     },
     {
+      "id": "award_002",
+      "category": "Publication Awards",
+      "title": "Best Paper Award",
+      "issuer": "Korea CDE Society Winter Conference, (Paper Title: LDA-based topic modelling of client’s needs for residential building design)",
+      "date": "2023",
+      "type": "Recognition",
+      "description": "Outstanding research contribution in computational design and engineering",
+      "icon": "fas fa-medal"
+    },
+    {
       "id": "award_004",
-      "category": "Paper & Publication Awards",
+      "category": "Publication Awards",
       "title": "Best Paper Award",
       "issuer": "Korea CDE Society Summer Conference, (Paper Title: Proposal of 3D printing production manual for DfMA-based building prototypes)",
       "date": "2022",
       "type": "Recognition",
       "description": "Outstanding research contribution in computational design and engineering",
       "icon": "fas fa-medal"
+    },
+    {
+      "id": "award_001",
+      "category": "Scholarships",
+      "title": "Presidential Scholarship",
+      "issuer": "Kyung Hee University, Korea",
+      "date": "2021–2026",
+      "type": "Scholarship",
+      "description": "Merit-based scholarship covering the full tuition fee for the entire duration of PhD studies",
+      "icon": "fas fa-trophy"
     }
   ],
   "certifications": [
+    {
+      "id": "cert_032",
+      "title": "Best Academic Award (2026)",
+      "issuer": "Kyung Hee University",
+      "date": "2026-08-19",
+      "category": "Award",
+      "description": "Selected as the recipient of the Best Academic Award (최우수학술상) in the Arts and Physical Education Division among Graduate School degree recipients for the second semester of the 2025 academic year.",
+      "image": "assets/images/certificates/khu-best-academic-award-2026.jpg",
+      "verification_url": "",
+      "group": "Award Certificates",
+      "thumb": "assets/images/certificates/thumbs/khu-best-academic-award-2026.webp",
+      "preview": "assets/images/certificates/previews/khu-best-academic-award-2026.webp"
+    },
     {
       "id": "cert_030",
       "title": "Springer Nature Reviewer Certificate",
@@ -78,7 +91,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "SPRINGER-NATURE-REVIEW-2026-10-06-UQU"
+      "credential_id": "SPRINGER-NATURE-REVIEW-2026-10-06-UQU",
+      "group": "Peer Review",
+      "journal": "Journal of Umm Al-Qura University for Engineering and Architecture",
+      "thumb": "assets/images/certificates/thumbs/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.webp",
+      "preview": "assets/images/certificates/previews/springer-nature-reviewer-certificate-2026-10-06-umm-al-qura.webp"
     },
     {
       "id": "cert_029",
@@ -96,7 +113,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "SPRINGER-NATURE-REVIEW-2026-10-06"
+      "credential_id": "SPRINGER-NATURE-REVIEW-2026-10-06",
+      "group": "Peer Review",
+      "journal": "Scientific Reports",
+      "thumb": "assets/images/certificates/thumbs/springer-nature-reviewer-certificate-2026-10-06.webp",
+      "preview": "assets/images/certificates/previews/springer-nature-reviewer-certificate-2026-10-06.webp"
     },
     {
       "id": "cert_031",
@@ -114,7 +135,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "ELSEVIER-REVIEW-2026-09-AEI"
+      "credential_id": "ELSEVIER-REVIEW-2026-09-AEI",
+      "group": "Peer Review",
+      "journal": "Advanced Engineering Informatics",
+      "thumb": "assets/images/certificates/thumbs/elsevier-certificate-of-reviewing-2026-09-aei.webp",
+      "preview": "assets/images/certificates/previews/elsevier-certificate-of-reviewing-2026-09-aei.webp"
     },
     {
       "id": "cert_028",
@@ -132,7 +157,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "SPRINGER-NATURE-REVIEW-2026-09-08"
+      "credential_id": "SPRINGER-NATURE-REVIEW-2026-09-08",
+      "group": "Peer Review",
+      "journal": "Artificial Intelligence Review",
+      "thumb": "assets/images/certificates/thumbs/springer-nature-reviewer-certificate-2026-09-08.webp",
+      "preview": "assets/images/certificates/previews/springer-nature-reviewer-certificate-2026-09-08.webp"
     },
     {
       "id": "cert_027",
@@ -150,7 +179,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "SPRINGER-NATURE-REVIEW-2026-05-08"
+      "credential_id": "SPRINGER-NATURE-REVIEW-2026-05-08",
+      "group": "Peer Review",
+      "journal": "npj Heritage Science",
+      "thumb": "assets/images/certificates/thumbs/springer-nature-reviewer-certificate-2026-05-08.webp",
+      "preview": "assets/images/certificates/previews/springer-nature-reviewer-certificate-2026-05-08.webp"
     },
     {
       "id": "cert_026",
@@ -168,7 +201,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "SPRINGER-NATURE-REVIEW-2026-04-16"
+      "credential_id": "SPRINGER-NATURE-REVIEW-2026-04-16",
+      "group": "Peer Review",
+      "journal": "npj Heritage Science",
+      "thumb": "assets/images/certificates/thumbs/springer-nature-reviewer-certificate-2026-04-16.webp",
+      "preview": "assets/images/certificates/previews/springer-nature-reviewer-certificate-2026-04-16.webp"
     },
     {
       "id": "cert_025",
@@ -186,7 +223,11 @@
         "Scholarly Service"
       ],
       "verification_url": "",
-      "credential_id": "ELSEVIER-REVIEW-2026"
+      "credential_id": "ELSEVIER-REVIEW-2026",
+      "group": "Peer Review",
+      "journal": "Expert Systems with Applications",
+      "thumb": "assets/images/certificates/thumbs/elsevier-certificate-of-reviewing-2026.webp",
+      "preview": "assets/images/certificates/previews/elsevier-certificate-of-reviewing-2026.webp"
     },
     {
       "id": "cert_024",
@@ -204,7 +245,10 @@
         "Global Construction Research"
       ],
       "verification_url": "",
-      "credential_id": "ICCEPM-2025-001"
+      "credential_id": "ICCEPM-2025-001",
+      "group": "Conferences & Publications",
+      "thumb": "assets/images/certificates/thumbs/iccepm-2025-participation-certificate.webp",
+      "preview": "assets/images/certificates/previews/iccepm-2025-participation-certificate.webp"
     },
     {
       "id": "cert_016",
@@ -222,7 +266,10 @@
         "Unity Engine"
       ],
       "verification_url": "https://www.credly.com/go/6oAHif40",
-      "credential_id": "UNITY-VR-2025-001"
+      "credential_id": "UNITY-VR-2025-001",
+      "group": "Unity & XR",
+      "thumb": "assets/images/certificates/thumbs/unity-vr-development-certificate.webp",
+      "preview": "assets/images/certificates/previews/unity-vr-development-certificate.webp"
     },
     {
       "id": "cert_021",
@@ -239,8 +286,10 @@
         "Debugging",
         "Object-Oriented Programming"
       ],
-      "verification_url": "https://www.credly.com/go/hw9k4M8co",
-      "credential_id": "UNITY-JP-2024-001"
+      "credential_id": "UNITY-JP-2024-001",
+      "group": "Unity & XR",
+      "thumb": "assets/images/certificates/thumbs/unity-junior-programmer-certificate.webp",
+      "preview": "assets/images/certificates/previews/unity-junior-programmer-certificate.webp"
     },
     {
       "id": "cert_020",
@@ -257,8 +306,10 @@
         "Audio Integration",
         "Unity Creative Tools"
       ],
-      "verification_url": "https://www.credly.com/go/oayJ8M5n",
-      "credential_id": "UNITY-CC-2024-001"
+      "credential_id": "UNITY-CC-2024-001",
+      "group": "Unity & XR",
+      "thumb": "assets/images/certificates/thumbs/unity-creative-core-certificate.webp",
+      "preview": "assets/images/certificates/previews/unity-creative-core-certificate.webp"
     },
     {
       "id": "cert_018",
@@ -276,7 +327,10 @@
         "Technical Communication"
       ],
       "verification_url": "",
-      "credential_id": "ICCEPM-2024-001"
+      "credential_id": "ICCEPM-2024-001",
+      "group": "Conferences & Publications",
+      "thumb": "assets/images/certificates/thumbs/iccepm-2024-participation-certificate.webp",
+      "preview": "assets/images/certificates/previews/iccepm-2024-participation-certificate.webp"
     },
     {
       "id": "cert_019",
@@ -294,7 +348,10 @@
         "Asset Management"
       ],
       "verification_url": "https://www.credly.com/go/e76t33q0",
-      "credential_id": "UNITY-ESS-2024-001"
+      "credential_id": "UNITY-ESS-2024-001",
+      "group": "Unity & XR",
+      "thumb": "assets/images/certificates/thumbs/unity-essentials-pathway-certificate.webp",
+      "preview": "assets/images/certificates/previews/unity-essentials-pathway-certificate.webp"
     },
     {
       "id": "cert_023",
@@ -312,7 +369,10 @@
         "Computational Design"
       ],
       "verification_url": "",
-      "credential_id": "CDE-BEST-2023-001"
+      "credential_id": "CDE-BEST-2023-001",
+      "group": "Award Certificates",
+      "thumb": "assets/images/certificates/thumbs/best-paper-award-2023.webp",
+      "preview": "assets/images/certificates/previews/best-paper-award-2023.webp"
     },
     {
       "id": "cert_022",
@@ -330,7 +390,10 @@
         "Computational Design"
       ],
       "verification_url": "",
-      "credential_id": "CDE-BEST-2022-001"
+      "credential_id": "CDE-BEST-2022-001",
+      "group": "Award Certificates",
+      "thumb": "assets/images/certificates/thumbs/best-paper-award-2022.webp",
+      "preview": "assets/images/certificates/previews/best-paper-award-2022.webp"
     },
     {
       "id": "cert_013",
@@ -348,7 +411,10 @@
         "Data Processing"
       ],
       "verification_url": "https://coursera.org/verify/Q84XR3EEYFVB",
-      "credential_id": "Q84XR3EEYFVB"
+      "credential_id": "Q84XR3EEYFVB",
+      "group": "Programming & BIM",
+      "thumb": "assets/images/certificates/thumbs/coursera-python-access-web-data-certificate.webp",
+      "preview": "assets/images/certificates/previews/coursera-python-access-web-data-certificate.webp"
     },
     {
       "id": "cert_012",
@@ -366,7 +432,10 @@
         "Software Development"
       ],
       "verification_url": "https://coursera.org/verify/54A9MT7RGAH4",
-      "credential_id": "54A9MT7RGAH4"
+      "credential_id": "54A9MT7RGAH4",
+      "group": "Programming & BIM",
+      "thumb": "assets/images/certificates/thumbs/coursera-python-data-structures-certificate.webp",
+      "preview": "assets/images/certificates/previews/coursera-python-data-structures-certificate.webp"
     },
     {
       "id": "cert_014",
@@ -384,7 +453,10 @@
         "Software Fundamentals"
       ],
       "verification_url": "https://coursera.org/verify/ZVBF4P6XELXC",
-      "credential_id": "ZVBF4P6XELXC"
+      "credential_id": "ZVBF4P6XELXC",
+      "group": "Programming & BIM",
+      "thumb": "assets/images/certificates/thumbs/coursera-programming-for-everybody-python-certificate.webp",
+      "preview": "assets/images/certificates/previews/coursera-programming-for-everybody-python-certificate.webp"
     },
     {
       "id": "cert_009",
@@ -402,7 +474,10 @@
         "Research Publication"
       ],
       "verification_url": "https://www.ijser.org",
-      "credential_id": "IJSER-2020-001"
+      "credential_id": "IJSER-2020-001",
+      "group": "Conferences & Publications",
+      "thumb": "assets/images/certificates/thumbs/ijser-polyethylene-sand-blocks-publication-certificate.webp",
+      "preview": "assets/images/certificates/previews/ijser-polyethylene-sand-blocks-publication-certificate.webp"
     },
     {
       "id": "cert_010",
@@ -420,7 +495,10 @@
         "Digital Project Coordination"
       ],
       "verification_url": "https://coursera.org/verify/LFNEGNCVEUK2",
-      "credential_id": "LFNEGNCVEUK2"
+      "credential_id": "LFNEGNCVEUK2",
+      "group": "Programming & BIM",
+      "thumb": "assets/images/certificates/thumbs/coursera-bim-application-for-engineers-certificate.webp",
+      "preview": "assets/images/certificates/previews/coursera-bim-application-for-engineers-certificate.webp"
     },
     {
       "id": "cert_017",
@@ -438,7 +516,10 @@
         "Civil Engineering"
       ],
       "verification_url": "",
-      "credential_id": "UET-SURVEY-2018"
+      "credential_id": "UET-SURVEY-2018",
+      "group": "Other Training",
+      "thumb": "assets/images/certificates/thumbs/uet-peshawar-survey-camp-certificate.webp",
+      "preview": "assets/images/certificates/previews/uet-peshawar-survey-camp-certificate.webp"
     },
     {
       "id": "cert_011",
@@ -456,7 +537,10 @@
         "MS Office Suite"
       ],
       "verification_url": "https://verify.certiport.com",
-      "credential_id": "wdEKT-HaXp"
+      "credential_id": "wdEKT-HaXp",
+      "group": "Other Training",
+      "thumb": "assets/images/certificates/thumbs/microsoft-office-specialist-word-2013-certificate.webp",
+      "preview": "assets/images/certificates/previews/microsoft-office-specialist-word-2013-certificate.webp"
     }
   ]
 }

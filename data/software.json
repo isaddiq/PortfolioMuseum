@@ -1,6 +1,801 @@
 {
   "tools": [
     {
+      "id": "roboready",
+      "navLabel": "RoboReady",
+      "navIcon": "fas fa-robot",
+      "title": "RoboReady",
+      "description": "An Autodesk Revit plugin that checks whether a BIM model meets robot accessibility and navigation requirements. Designers can test how service, delivery and inspection robots will move through a building inside Revit, before construction begins: generate occupancy maps, analyze multi-floor connectivity, plan and simulate robot paths, and find spaces robots cannot reach.",
+      "previewImage": "assets/images/software/roboready-tutorial-thumbnail.webp",
+      "badges": [
+        {
+          "label": "Revit Plugin",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Robot Navigation",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Compliance Checking",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Autodesk Revit 2024–2027",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Revit & IFC",
+          "variant": "corresponding"
+        },
+        {
+          "label": "A* · RRT-Connect · D* Lite",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Autodesk Marketplace",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Get it on Autodesk Marketplace",
+          "icon": "fas fa-cube",
+          "href": "https://marketplace.autodesk.com/apps/12886dc6-12e6-459e-9974-729b30e6034a?priceId=f6003b1a-e218-4e8c-bd59-90f4e7b8300f"
+        },
+        {
+          "label": "Watch the Tutorial",
+          "icon": "fab fa-youtube",
+          "href": "https://www.youtube.com/watch?v=h7Oee6jViuc"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "Design for Humans. Prepare for Robots.",
+          "paragraphs": [
+            "Service, delivery and inspection robots are becoming part of the built environment, which raises a design question: can a robot actually navigate the building we are drawing? <strong>RoboReady</strong> brings that question into the BIM workflow, so architects, engineers, BIM professionals and robotics researchers can evaluate robot accessibility and navigation directly in Autodesk Revit.",
+            "From a Revit or IFC model, RoboReady runs robot-specific accessibility and compliance checks, generates <strong>occupancy maps</strong>, maps every floor and how floors connect, and plans robot paths with <strong>A*</strong>, <strong>RRT-Connect</strong> and <strong>D* Lite</strong>. Paths can be validated in a 3D navigation simulation, and inaccessible spaces and navigation barriers are flagged early in design, when they are still cheap to fix.",
+            "The aim is to bridge Building Information Modeling and robotics, so robotic operating requirements are anticipated during early design. RoboReady is published on the Autodesk Marketplace and supports Autodesk Revit 2024–2027."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-clipboard-check",
+              "html": "Robot-specific accessibility and compliance checks"
+            },
+            {
+              "icon": "fas fa-th",
+              "html": "Automated occupancy map generation from BIM models"
+            },
+            {
+              "icon": "fas fa-layer-group",
+              "html": "Multi-floor spatial mapping and connectivity analysis"
+            },
+            {
+              "icon": "fas fa-route",
+              "html": "Robot path planning with multiple algorithms: <strong>A*</strong>, <strong>RRT-Connect</strong> and <strong>D* Lite</strong>"
+            },
+            {
+              "icon": "fas fa-cube",
+              "html": "3D robot navigation simulation and motion validation"
+            },
+            {
+              "icon": "fas fa-ban",
+              "html": "Identification of inaccessible spaces and potential navigation barriers"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "Robot-ready navigation data export"
+            },
+            {
+              "icon": "fas fa-building",
+              "html": "Revit and IFC model support"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-robot",
+              "title": "Plugin Capabilities",
+              "subtitle": "Robot accessibility checking inside Autodesk Revit",
+              "duration": "Compatible with Autodesk Revit 2024–2027",
+              "capabilities": [
+                {
+                  "icon": "fas fa-clipboard-check",
+                  "label": "Compliance checks"
+                },
+                {
+                  "icon": "fas fa-th",
+                  "label": "Occupancy maps"
+                },
+                {
+                  "icon": "fas fa-project-diagram",
+                  "label": "Floor connectivity"
+                },
+                {
+                  "icon": "fas fa-route",
+                  "label": "Path planning"
+                },
+                {
+                  "icon": "fas fa-play-circle",
+                  "label": "3D simulation"
+                },
+                {
+                  "icon": "fas fa-file-export",
+                  "label": "Navigation data export"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "media",
+          "title": "Full Revit Tutorial",
+          "media": "video",
+          "src": "https://www.youtube.com/embed/h7Oee6jViuc",
+          "iframeTitle": "RoboReady: full Revit tutorial",
+          "poster": "assets/images/software/posters/roboready.webp"
+        }
+      ]
+    },
+    {
+      "id": "bim2sim",
+      "navLabel": "BIM2SIM",
+      "navIcon": "fas fa-hard-hat",
+      "title": "BIM2SIM",
+      "logo": {
+        "light": "assets/logos/software/bim2sim-wordmark-light.svg",
+        "dark": "assets/logos/software/bim2sim-wordmark-dark.svg",
+        "alt": "BIM2SIM: From IFC model to 4D simulation"
+      },
+      "description": "From IFC model to 4D simulation, entirely in the browser. BIM2SIM turns an IFC model into a construction schedule you can edit, plays it in 3D with cost and site surroundings, and exports the video, Gantt chart, report or a copy of the IFC file with the schedule inside.",
+      "previewImage": "assets/images/software/bim2sim-simulation.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "4D / 5D BIM",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Construction Scheduling",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "IFC 2x3 · 4 · 4.3",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "React",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "MIT License",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Try it Now",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/BIM2SIM/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2SIM"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "From IFC Model to 4D Simulation",
+          "paragraphs": [
+            "Open an IFC file and press <strong>Auto-generate 4D</strong>. BIM2SIM groups the building elements into activities, links them, calculates durations and dates, and plays the result on the 3D model. Any of it can be edited by hand, then exported as a video, a Gantt chart, a report or a copy of the IFC file with the schedule inside.",
+            "No AI is involved: the same model and settings always produce the same schedule, and every value shows where it came from (the IFC file, IFC geometry, a count, a named rule, an example default or your own entry). Automatic links stay marked until you review them.",
+            "<strong>Private by design:</strong> it is a static website with no server or account. The IFC file is read on your device and never uploaded. BIM2SIM is derived from <strong>BIM2REUSE</strong>, keeping its IFC loader, viewer, floor plans and quantities.",
+            "It is a planning aid, not a plan: schedules and costs do not replace the judgement of a planner, structural engineer or cost consultant, and the built-in rates are only examples."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-cube",
+              "html": "<strong>IFC viewer:</strong> IFC2x3, IFC4 and IFC4.3 building models in 3D and as floor plans, with model tree, search, section box, measuring, issues and saved views"
+            },
+            {
+              "icon": "fas fa-magic",
+              "html": "<strong>Automatic schedule:</strong> activities grouped by storey, trade and IFC class, linked by four rules, with durations from quantities, production rates and crews"
+            },
+            {
+              "icon": "fas fa-stream",
+              "html": "<strong>Gantt chart:</strong> drag bars, edit durations and links, set the calendar, enter actual dates and see the critical path, with undo and redo"
+            },
+            {
+              "icon": "fas fa-coins",
+              "html": "<strong>Cost (5D):</strong> indicative estimates from quantity × unit rate, adjusted for country, price year and currency"
+            },
+            {
+              "icon": "fas fa-map-marked-alt",
+              "html": "<strong>Site and surroundings:</strong> fence, tower crane, scaffolding and storage, with the building placed at a real address among OpenStreetMap streets and buildings"
+            },
+            {
+              "icon": "fas fa-video",
+              "html": "<strong>Exports:</strong> MP4 or WebM video up to 4K, Gantt chart (PNG, SVG, PDF), IFC with schedule, JSON, CSV, Microsoft Project XML, Graphviz DOT and a printable report"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-ruler-combined",
+              "title": "Model & Quantities",
+              "subtitle": "IFC viewer and quantity take-off",
+              "duration": "Each value shows whether it comes from the file or the geometry",
+              "capabilities": [
+                {
+                  "icon": "fas fa-cube",
+                  "label": "3D view and floor plans"
+                },
+                {
+                  "icon": "fas fa-sitemap",
+                  "label": "Model tree and search"
+                },
+                {
+                  "icon": "fas fa-ruler",
+                  "label": "Volume, area, length and count"
+                },
+                {
+                  "icon": "fas fa-search-location",
+                  "label": "Origin of every value"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-project-diagram",
+              "title": "Schedule",
+              "subtitle": "Activities, sequencing and Gantt",
+              "duration": "Critical path method with crew levelling",
+              "capabilities": [
+                {
+                  "icon": "fas fa-tasks",
+                  "label": "Trades, rates and crews"
+                },
+                {
+                  "icon": "fas fa-link",
+                  "label": "Reviewable links"
+                },
+                {
+                  "icon": "fas fa-calendar-alt",
+                  "label": "Working calendar"
+                },
+                {
+                  "icon": "fas fa-file-import",
+                  "label": "CSV and MS Project import"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-play-circle",
+              "title": "Simulate & Export",
+              "subtitle": "4D playback with cost",
+              "duration": "Video is encoded on your device",
+              "capabilities": [
+                {
+                  "icon": "fas fa-chart-line",
+                  "label": "Progress S-curve and cost"
+                },
+                {
+                  "icon": "fas fa-hard-hat",
+                  "label": "Construction site and crane"
+                },
+                {
+                  "icon": "fas fa-film",
+                  "label": "MP4 or WebM video"
+                },
+                {
+                  "icon": "fas fa-file-export",
+                  "label": "IFC with schedule"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2SIM/\" target=\"_blank\" rel=\"noopener\">live app</a>, or serve your own copy. It must be served over HTTP, since <code>file://</code> URLs block WebAssembly:"
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2SIM.git\ncd BIM2SIM\nnpx serve ."
+        },
+        {
+          "type": "media",
+          "title": "4D Simulation Video",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2sim-simulation.gif",
+          "alt": "A four-storey building going up on a city square with a tower crane and scaffolding, above its Gantt chart and progress curve",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "4D Simulation",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2sim-simulation.webp",
+          "alt": "4D simulation with running activities, S-curve and cost per month",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Gantt Chart",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2sim-gantt.webp",
+          "alt": "Gantt chart below the 3D model, both coloured by trade",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Sequencing",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2sim-sequencing.webp",
+          "alt": "Sequencing rules, critical path and the list of links to review",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Real Surroundings",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2sim-address.webp",
+          "alt": "Map with the outline of the building placed on a square",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
+      "id": "bim2ar",
+      "navLabel": "BIM2AR",
+      "navIcon": "fas fa-street-view",
+      "title": "BIM2AR",
+      "description": "IFC models in 3D and augmented reality, with IFC-linked site inspection, entirely in the browser. Open a building model on a phone, tablet or computer, inspect it in 3D, place it on a table or at full scale in AR, and record what you find on site, with every record tied to the IFC element's GlobalId.",
+      "previewImage": "assets/images/software/bim2ar-ar-verify-inspection.jpg",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Augmented Reality",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Site Inspection",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "WebXR",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "React",
+          "variant": "corresponding"
+        },
+        {
+          "label": "IFC2x3 / IFC4",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "Nothing Uploaded",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Try it Now",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/BIM2AR/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2AR"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "From IFC Model to Site Verification",
+          "paragraphs": [
+            "BIM2AR opens an IFC building model (IFC2x3 or IFC4) on a phone, tablet or computer. You inspect it in 3D, place it on a table or at full scale in augmented reality, and record what you find on site. Every inspection record, note and photo is tied to the IFC element's GlobalId, so records survive a re-exported model and can be traced back to the element they describe.",
+            "Four modes share one model, one set of element identifiers, the same BIM layers and the same inspection data: <strong>3D Viewer</strong> for exploring the model, <strong>AR Viewer</strong> for seeing it in the room, <strong>AR Pro</strong> for sections, measurements, annotations and captures, and <strong>AR Verify</strong> for checking the building against the model with reference-point site calibration and per-element verification status. Switching mode never reloads the file.",
+            "Nothing is uploaded. IFC files, notes, inspection records and photos stay on the device unless you export them, and there is no server, account or database. IFC parsing runs in a Web Worker with web-ifc (WASM), AR uses WebXR on ARCore-capable Android devices, and iPhone and iPad users get an AR Quick Look (USDZ) fallback."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-cube",
+              "html": "<strong>3D viewer:</strong> spatial tree, IFC classes and schema browser, element search by name, class, GlobalId or <code>Property:value</code>, properties, storey filter and saved views"
+            },
+            {
+              "icon": "fas fa-layer-group",
+              "html": "<strong>BIM layers:</strong> Architecture, Structure, Mechanical, Electrical, Plumbing, Spaces, Envelope and Furniture, classified from IfcSystem membership, property sets and IFC class, with the reason shown for each element"
+            },
+            {
+              "icon": "fas fa-street-view",
+              "html": "<strong>WebXR AR:</strong> tabletop (1:200 to 1:20), full-scale 1:1 or component placement, with hit-test surface placement, spatial anchors and world locking"
+            },
+            {
+              "icon": "fas fa-cut",
+              "html": "<strong>AR Pro:</strong> horizontal and vertical section planes and a section box, rendering modes, model and AR measurements, categorised annotations and image markup"
+            },
+            {
+              "icon": "fas fa-crosshairs",
+              "html": "<strong>Site calibration:</strong> reference-point alignment with RMS and maximum residuals, leave-one-out error and a plan-scale check"
+            },
+            {
+              "icon": "fas fa-clipboard-check",
+              "html": "<strong>AR Verify:</strong> per-element status (verified, discrepancy, missing, obstructed, follow up), discrepancy types, observed positions and evidence photos"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "<strong>Reports and packages:</strong> inspection reports as PDF, HTML, JSON or CSV, and portable <code>.bim2ar.zip</code> project packages"
+            },
+            {
+              "icon": "fas fa-mobile-alt",
+              "html": "<strong>Mobile first:</strong> layouts for phone, tablet and desktop in portrait or landscape, left or right-handed controls, and autosave on the device"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-cube",
+              "title": "3D Viewer",
+              "subtitle": "Explore the IFC model",
+              "duration": "IFC2x3 and IFC4, parsed on the device in a Web Worker",
+              "capabilities": [
+                {
+                  "icon": "fas fa-sitemap",
+                  "label": "Spatial tree and IFC classes"
+                },
+                {
+                  "icon": "fas fa-search",
+                  "label": "Search by GlobalId or property"
+                },
+                {
+                  "icon": "fas fa-layer-group",
+                  "label": "BIM layers and storeys"
+                },
+                {
+                  "icon": "fas fa-eye",
+                  "label": "Transparency and saved views"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-street-view",
+              "title": "AR Viewer & AR Pro",
+              "subtitle": "The model in the room",
+              "duration": "WebXR on Android, AR Quick Look (USDZ) on iPhone and iPad",
+              "capabilities": [
+                {
+                  "icon": "fas fa-chess-board",
+                  "label": "Tabletop, full scale or component"
+                },
+                {
+                  "icon": "fas fa-anchor",
+                  "label": "Anchors and world locking"
+                },
+                {
+                  "icon": "fas fa-cut",
+                  "label": "Section planes and section box"
+                },
+                {
+                  "icon": "fas fa-ruler",
+                  "label": "Measurements and annotations"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-clipboard-check",
+              "title": "AR Verify",
+              "subtitle": "Check the building against the model",
+              "duration": "IFC-linked inspection records with on-device reports",
+              "capabilities": [
+                {
+                  "icon": "fas fa-crosshairs",
+                  "label": "Reference-point calibration"
+                },
+                {
+                  "icon": "fas fa-tasks",
+                  "label": "Per-element verification status"
+                },
+                {
+                  "icon": "fas fa-camera",
+                  "label": "Evidence photos"
+                },
+                {
+                  "icon": "fas fa-file-pdf",
+                  "label": "PDF, HTML, JSON and CSV reports"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2AR/\" target=\"_blank\" rel=\"noopener\">live app</a>, or run it locally with Node.js 18+. WASM and workers need HTTP, so serve the folder rather than opening <code>index.html</code> from disk. WebXR needs a secure context: <code>localhost</code> works, and to try AR from a phone use the deployed site or serve over HTTPS."
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2AR.git\ncd BIM2AR\nnpm run build\nnpm run serve"
+        },
+        {
+          "type": "media",
+          "title": "AR Verify Mode",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2ar-ar-verify-inspection.jpg",
+          "alt": "BIM2AR in AR Verify mode: the research centre sample model in the 3D viewer with the inspection panel open, showing element status counts and recorded-element filters",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Landing Page",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2ar-landing.png",
+          "alt": "BIM2AR landing page with options to open an IFC file, try a sample model or import a project, sample model cards and the four modes: 3D Viewer, AR Viewer, AR Pro and AR Verify",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
+      "id": "parametra",
+      "navLabel": "Parametra",
+      "navIcon": "fas fa-drafting-compass",
+      "title": "Parametra",
+      "description": "House designs shaped around how you live. Describe a plot, a household and a style, and Parametra lays out dozens of complete house designs, scores each one against your priorities, and lets you explore the best four as dimensioned floor plans and as a furnished 3D model, with IFC4 BIM export.",
+      "previewImage": "assets/images/software/parametra-design-studio.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Generative Design",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "IFC4 Export",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "JavaScript (ES modules)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "No Build Step",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Try it Now",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/parametra/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/parametra"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "From Brief to Buildable Concept",
+          "paragraphs": [
+            "Parametra turns a short brief into complete house designs. Describe your plot, your household and the style you like, and it lays out dozens of designs, scores each one against your priorities, and lets you explore the best four as dimensioned floor plans and as a furnished 3D model with landscaping. It is free to use in the browser, with no account and nothing to install.",
+            "Each brief explores 36–108 layout variants. The brief becomes a room program (suites, kitchen with pantry, laundry with store), rooms are assigned to floors, and every storey is laid out in a street band, a 1.2 m circulation spine and a garden band with a stair aligned on every level. Walls, doors, windows and furniture are then derived, and each design is scored on nine criteria weighted by your priority sliders: efficiency, proportions, daylight, solar orientation, functional flow, privacy, area match, site fit and build economy.",
+            "It is a fully static site written in plain HTML, CSS and ES modules, with no build step and no backend. Three.js is vendored, so the only external request is Google Fonts. Designs are concept-stage studies for briefing an architect, not construction documents, and costs are indicative."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-list-ol",
+              "html": "<strong>Guided brief:</strong> six steps (plot, size, rooms, kitchen and outdoors, style, priorities) with a live preview of the best layout"
+            },
+            {
+              "icon": "fas fa-th-large",
+              "html": "<strong>Design studio:</strong> four recommended designs as tabs, with Overview, Rooms, Scores and Materials details and an estimated build cost"
+            },
+            {
+              "icon": "fas fa-cube",
+              "html": "<strong>3D viewer:</strong> orbit the house, cut away each level with a section plane, or walk through it in first person"
+            },
+            {
+              "icon": "fas fa-sun",
+              "html": "Sun-position slider tied to the plot's orientation and hemisphere, camera presets and layer toggles"
+            },
+            {
+              "icon": "fas fa-ruler-combined",
+              "html": "Dimensioned SVG floor plans for every level, in plan view or side by side with the 3D model"
+            },
+            {
+              "icon": "fas fa-palette",
+              "html": "Seven architectural styles, each with its own glazing, materials, tree species and boundary walls or fences"
+            },
+            {
+              "icon": "fas fa-tree",
+              "html": "Procedural landscaping: shader lawn with 3D grass, branching trees with dappled shadows, shrubs and planted beds"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "<strong>Exports:</strong> IFC4 BIM model (passes IfcOpenShell validation), GLB scene, SVG plans, PNG render and JSON design data"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-clipboard-list",
+              "title": "Brief",
+              "subtitle": "Six guided steps",
+              "duration": "Plot, size, rooms, kitchen and outdoors, style, priorities",
+              "capabilities": [
+                {
+                  "icon": "fas fa-map",
+                  "label": "Plot size and orientation"
+                },
+                {
+                  "icon": "fas fa-bed",
+                  "label": "Bedrooms, bathrooms and suites"
+                },
+                {
+                  "icon": "fas fa-palette",
+                  "label": "Seven styles"
+                },
+                {
+                  "icon": "fas fa-sliders-h",
+                  "label": "Priority sliders"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-cogs",
+              "title": "Design Engine",
+              "subtitle": "Layout generator, scoring and recommender",
+              "duration": "36–108 variants per brief; the four best distinct designs are shown",
+              "capabilities": [
+                {
+                  "icon": "fas fa-layer-group",
+                  "label": "Banded storey layouts"
+                },
+                {
+                  "icon": "fas fa-door-open",
+                  "label": "Walls, doors and windows derived"
+                },
+                {
+                  "icon": "fas fa-couch",
+                  "label": "Furniture with collision checks"
+                },
+                {
+                  "icon": "fas fa-star-half-alt",
+                  "label": "Nine weighted criteria"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-drafting-compass",
+              "title": "Studio & Export",
+              "subtitle": "3D, floor plan and side by side",
+              "duration": "Explore, compare and export each recommended design",
+              "capabilities": [
+                {
+                  "icon": "fas fa-walking",
+                  "label": "Outside, cut-away and walk modes"
+                },
+                {
+                  "icon": "fas fa-building",
+                  "label": "IFC4 BIM model"
+                },
+                {
+                  "icon": "fas fa-cube",
+                  "label": "GLB 3D scene"
+                },
+                {
+                  "icon": "fas fa-file-image",
+                  "label": "SVG plans and PNG renders"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/parametra/\" target=\"_blank\" rel=\"noopener\">live app</a>, or run it locally. ES modules must be served over HTTP, so opening <code>index.html</code> straight from disk won't work. On Windows, double-click <code>start.bat</code>; on any OS, serve the folder and open <code>http://localhost:8080</code>:"
+          ],
+          "code": "git clone https://github.com/isaddiq/parametra.git\ncd parametra\npython -m http.server 8080"
+        },
+        {
+          "type": "media",
+          "title": "Design Studio",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/parametra-design-studio.webp",
+          "alt": "Parametra design studio showing four recommended house designs, a dimensioned ground-floor plan beside the furnished 3D model, and the design's score and estimated build cost",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Landing Page",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/parametra-landing.webp",
+          "alt": "Parametra landing page with a live 3D turntable of a Scandinavian-style sample house design",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
       "id": "bim2bot-lab",
       "navLabel": "BIM2Bot Lab",
       "navIcon": "fas fa-route",
@@ -10,7 +805,7 @@
         "dark": "assets/logos/software/bim2bot-wordmark-dark.svg",
         "alt": "BIM2Bot Lab logo"
       },
-      "description": "From IFC model to robot route, entirely in the browser. A free construction informatics lab that explores IFC models, turns them into maps a robot can plan on, and simulates robot fleets moving through the building.",
+      "description": "From IFC model to robot route, entirely in the browser. A free construction informatics lab that explores IFC models, turns them into maps a robot can plan on, compares routes, exports ROS 2 (Nav2) maps, and simulates robot fleets with simulated LiDAR, lifts, door schedules and people moving through the building.",
       "previewImage": "assets/images/software/bim2bot-lab-hero.webp",
       "badges": [
         {
@@ -27,6 +822,10 @@
         },
         {
           "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "ROS 2 · Nav2 Maps",
           "variant": "corresponding"
         },
         {
@@ -56,18 +855,6 @@
           "label": "View on GitHub",
           "icon": "fab fa-github",
           "href": "https://github.com/isaddiq/BIM2Bot-Lab"
-        },
-        {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
         }
       ],
       "sections": [
@@ -76,7 +863,8 @@
           "title": "IFC to Robot Route in the Browser",
           "paragraphs": [
             "BIM2Bot Lab is a free construction informatics lab that runs in the browser. Open an IFC model to explore its geometry and semantics, turn it into maps a robot can plan on, and simulate robot fleets moving through the building. Every navigation result can be traced back to the IFC elements and processing steps that produced it.",
-            "Nothing is uploaded: IFC2x3, IFC4 and IFC4.3 files are parsed on your device with <strong>web-ifc</strong> (WebAssembly). A <strong>room graph</strong> (S1–S5) links storeys, rooms, doors, stairs, ramps and lifts, while <strong>occupancy grids</strong> (G1–G6) rasterise floors and obstacles, carve doors, inflate for the robot's size, and run multi-level A* path search. Each map cell and graph edge records the IFC element that produced it."
+            "Nothing is uploaded: IFC2x3, IFC4 and IFC4.3 files are parsed on your device with <strong>web-ifc</strong> (WebAssembly). A <strong>room graph</strong> (S1–S5) links storeys, rooms, doors, stairs, ramps and lifts, while <strong>occupancy grids</strong> (G1–G6) rasterise floors and obstacles, carve doors, apply safety zones, inflate for the robot's size, and run multi-level A* path search. Each map cell and graph edge records the IFC element that produced it.",
+            "Routes can be compared by distance, time and energy, and exported as <strong>ROS 2 Nav2</strong> maps (PGM + YAML per level) with <code>FollowWaypoints</code> goals. In the simulation, every robot has its own 3D model and a <strong>simulated 2D LiDAR</strong>; doors can close and reopen on a schedule, and batch experiments sweep parameters across seeds."
           ]
         },
         {
@@ -97,19 +885,31 @@
             },
             {
               "icon": "fas fa-ban",
-              "html": "What-if analysis with user-placed obstacles, blocked doors, and lifts added to stair cores"
+              "html": "What-if analysis with user-placed obstacles, blocked doors, lifts added to stair cores, and no-go or slow safety zones"
             },
             {
               "icon": "fas fa-search-location",
               "html": "Cell-level traceability: see which IFC element and pipeline step made a cell free, blocked, or too narrow"
             },
             {
+              "icon": "fas fa-balance-scale",
+              "html": "Route comparison by distance, estimated time and energy (fewest level changes, no lifts, no stairs)"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "<strong>ROS 2 export:</strong> Nav2 <code>map_server</code> maps (PGM + YAML) per level, plus route waypoints and <code>FollowWaypoints</code> goals"
+            },
+            {
               "icon": "fas fa-users",
-              "html": "<strong>Simulate:</strong> deterministic, seeded fleets with lift scheduling, congestion handling, and human–robot interaction"
+              "html": "<strong>Simulate:</strong> deterministic, seeded fleets with lift scheduling, congestion handling, door schedules with re-planning, and human–robot interaction"
+            },
+            {
+              "icon": "fas fa-satellite-dish",
+              "html": "3D robot models per profile (wheeled, compact, quadruped, hospital cart), each with a simulated 2D LiDAR exported as LaserScan JSON"
             },
             {
               "icon": "fas fa-chart-bar",
-              "html": "Results with makespan, throughput, congestion heatmaps, lift waits, and JSON export"
+              "html": "Results with makespan, throughput, congestion heatmaps, lift waits, batch experiments across seeds, and JSON/CSV export"
             },
             {
               "icon": "fas fa-user-shield",
@@ -122,7 +922,7 @@
           "cards": [
             {
               "icon": "fas fa-compass",
-              "title": "Explore (Version 1)",
+              "title": "Explore",
               "subtitle": "IFC viewer and semantic inspection",
               "duration": "3D, 3D + 2D, and 2D floor-plan layouts",
               "capabilities": [
@@ -154,7 +954,7 @@
             },
             {
               "icon": "fas fa-route",
-              "title": "Navigate (Version 2)",
+              "title": "Navigate",
               "subtitle": "Room graph and occupancy-grid planning",
               "duration": "Plan on the room graph or the occupancy grid",
               "capabilities": [
@@ -171,14 +971,26 @@
                   "label": "Blocked doors and obstacles"
                 },
                 {
+                  "icon": "fas fa-exclamation-triangle",
+                  "label": "Safety zones (no-go, slow)"
+                },
+                {
+                  "icon": "fas fa-balance-scale",
+                  "label": "Route comparison: time and energy"
+                },
+                {
                   "icon": "fas fa-search-location",
                   "label": "Cell traceability"
+                },
+                {
+                  "icon": "fas fa-file-export",
+                  "label": "ROS 2 Nav2 map export"
                 }
               ]
             },
             {
               "icon": "fas fa-robot",
-              "title": "Simulate (Version 3)",
+              "title": "Simulate",
               "subtitle": "Multi-robot fleet simulation",
               "duration": "Deterministic and seeded, with a fixed time step",
               "capabilities": [
@@ -199,8 +1011,20 @@
                   "label": "Human–robot interaction"
                 },
                 {
+                  "icon": "fas fa-satellite-dish",
+                  "label": "Simulated 2D LiDAR"
+                },
+                {
+                  "icon": "fas fa-door-open",
+                  "label": "Door schedules with re-planning"
+                },
+                {
+                  "icon": "fas fa-flask",
+                  "label": "Batch experiments across seeds"
+                },
+                {
                   "icon": "fas fa-file-export",
-                  "label": "Metrics and JSON export"
+                  "label": "Metrics, JSON and CSV export"
                 }
               ]
             }
@@ -221,6 +1045,542 @@
           "autoWrap": true,
           "src": "assets/images/software/bim2bot-lab-hero.webp",
           "alt": "BIM2Bot Lab simulating a robot mission on an office model, with the 3D view, the 2D floor plan and the IFC inspector side by side",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
+      "id": "bim2bem",
+      "navLabel": "BIM2BEM",
+      "navIcon": "fas fa-thermometer-half",
+      "title": "BIM2BEM",
+      "description": "From IFC model to building energy model, entirely in the browser. BIM2BEM converts an IFC model into an EnergyPlus model, runs EnergyPlus (WebAssembly) in the page with weather for the building's real location, and evaluates energy demand and indoor environmental quality. Every input says where it came from.",
+      "previewImage": "assets/images/software/bim2bem-analytical-surfaces.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Building Energy Modeling",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "EnergyPlus 26.2 (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "IFC 2x3 · 4 · 4.3",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "React 18",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "MIT License",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open the App",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/BIM2BEM/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2BEM"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "IFC to EnergyPlus in the Browser",
+          "paragraphs": [
+            "BIM2BEM converts an IFC building model into an EnergyPlus model, runs <strong>EnergyPlus 26.2 compiled to WebAssembly</strong> in the page with weather data for the building's real location, and evaluates energy demand and indoor environmental quality. It is a static site: no server, no account, no upload. IFC files are parsed and simulated on your machine.",
+            "Every number shown says where it came from: the IFC file, IFC geometry (calculated), your entries, an open dataset, a documented reference library, or a reconstruction by the conversion algorithm. Where an analysis cannot be calculated from the available inputs, the app says so instead of showing a value.",
+            "BIM2BEM grew out of <strong>BIM2Bot Lab</strong>: the IFC loading, 3D viewer, model tree, property inspection and 2D floor plans are kept, while the robot navigation and simulation features are replaced by an energy-modelling workflow."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-map-marker-alt",
+              "html": "<strong>Location:</strong> reads <code>IfcSite</code> coordinates and true north for you to confirm, or search an address, pick on the map or type coordinates"
+            },
+            {
+              "icon": "fas fa-cloud-sun",
+              "html": "<strong>Weather fetched automatically:</strong> a nearby TMY3 file, otherwise the latest complete year from Open-Meteo (ERA5) or NASA POWER; or upload your own validated EPW"
+            },
+            {
+              "icon": "fas fa-cubes",
+              "html": "<strong>IFC → BEM conversion:</strong> IfcSpace to thermal zones and surfaces from second-level space boundaries where complete, otherwise reconstructed from space bodies"
+            },
+            {
+              "icon": "fas fa-layer-group",
+              "html": "Constructions from IFC material layers and thermal properties, declared U-values, or documented reference constructions; never inferred from a material's name"
+            },
+            {
+              "icon": "fas fa-play-circle",
+              "html": "<strong>Energy simulation:</strong> IDF validated against the engine schema, EnergyPlus run in a Web Worker, with scenarios for insulation, glazing, ventilation and setpoints"
+            },
+            {
+              "icon": "fas fa-user-check",
+              "html": "<strong>IEQ analysis:</strong> PMV/PPD (ISO 7730), adaptive comfort (EN 16798-1, ASHRAE 55), CO₂, outdoor-air rates and daylight per zone"
+            },
+            {
+              "icon": "fas fa-wind",
+              "html": "Environment: wind rose, sun path, monthly radiation and incident solar radiation on exterior surfaces"
+            },
+            {
+              "icon": "fas fa-search-location",
+              "html": "<strong>Traceability:</strong> every IFC element lists the zones, surfaces and openings it produced, exported as JSON and CSV with GlobalIds"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "Exports: IDF, epJSON, IFC→BEM mapping, zone and hourly results, assumptions, a reproducibility manifest and a printable report"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-cubes",
+              "title": "Model & Location",
+              "subtitle": "IFC model, site and weather",
+              "duration": "Open an IFC file, confirm the location, get weather automatically",
+              "capabilities": [
+                {
+                  "icon": "fas fa-cube",
+                  "label": "3D view and 2D floor plans"
+                },
+                {
+                  "icon": "fas fa-globe-asia",
+                  "label": "IfcSite georeferencing"
+                },
+                {
+                  "icon": "fas fa-cloud-sun",
+                  "label": "TMY3, ERA5 or NASA POWER weather"
+                },
+                {
+                  "icon": "fas fa-check-circle",
+                  "label": "EPW validation"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-bolt",
+              "title": "Conversion & Simulation",
+              "subtitle": "IFC → thermal model → EnergyPlus",
+              "duration": "EnergyPlus 26.2 runs in the browser as WebAssembly",
+              "capabilities": [
+                {
+                  "icon": "fas fa-th",
+                  "label": "Thermal zones and analytical surfaces"
+                },
+                {
+                  "icon": "fas fa-exchange-alt",
+                  "label": "Interzone, ground and outdoor boundaries"
+                },
+                {
+                  "icon": "fas fa-sliders-h",
+                  "label": "Retrofit and setpoint scenarios"
+                },
+                {
+                  "icon": "fas fa-chart-line",
+                  "label": "Annual, monthly, hourly and peak demand"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-user-check",
+              "title": "IEQ & Reports",
+              "subtitle": "Comfort, air quality, daylight and environment",
+              "duration": "Results coloured on the 3D model, with an hour slider",
+              "capabilities": [
+                {
+                  "icon": "fas fa-thermometer-half",
+                  "label": "PMV/PPD and adaptive comfort"
+                },
+                {
+                  "icon": "fas fa-smog",
+                  "label": "CO₂ and outdoor-air rates"
+                },
+                {
+                  "icon": "fas fa-sun",
+                  "label": "Daylight and solar exposure"
+                },
+                {
+                  "icon": "fas fa-file-alt",
+                  "label": "Printable report and data exports"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2BEM/\" target=\"_blank\" rel=\"noopener\">live app</a>, or build and serve it locally. The EnergyPlus binary (~37 MB) is downloaded only when the first simulation runs:"
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2BEM.git\ncd BIM2BEM\nnpm install\nnpm run build          # compile assets/js/**/*.jsx\nnpm run serve          # open http://localhost:3000"
+        },
+        {
+          "type": "media",
+          "title": "IFC to BEM Conversion",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2bem-analytical-surfaces.webp",
+          "alt": "BIM2BEM: the analytical surfaces of the BEM demo office coloured by boundary condition, with the conversion panel",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Energy Simulation Results",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2bem-heating-demand.webp",
+          "alt": "BIM2BEM: zone heating demand on the 3D model, with results and monthly charts",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "IEQ Analysis",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2bem-ieq-analysis.webp",
+          "alt": "BIM2BEM IEQ analysis: thermal comfort, CO₂ and daylight tables, the 3D model coloured by PMV at the selected hour, and the PMV chart for a zone",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
+      "id": "bim2reuse",
+      "navLabel": "BIM2REUSE",
+      "navIcon": "fas fa-recycle",
+      "title": "BIM2REUSE",
+      "logo": {
+        "light": "assets/logos/software/bim2reuse-wordmark-light.svg",
+        "dark": "assets/logos/software/bim2reuse-wordmark-dark.svg",
+        "alt": "BIM2REUSE: From BIM to Circular Construction"
+      },
+      "description": "From BIM to circular construction, entirely in the browser. BIM2REUSE turns a building, with or without a BIM model, into traceable material reuse decisions: what it is made of, which components could be reused, how they come out, where they could go in a new building, and what that saves in carbon and cost.",
+      "previewImage": "assets/images/software/bim2reuse-overview.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Circular Construction",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Material Passports",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "IFC 2x3 · 4 · 4.3",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "HiGHS Optimiser",
+          "variant": "corresponding"
+        },
+        {
+          "label": "React 18",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "MIT License",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open the App",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/BIM2REUSE/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2REUSE"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "Circular Construction in the Browser",
+          "paragraphs": [
+            "BIM2REUSE is a free, open-source web application for circular construction. Open the IFC model of an existing building, or survey a building that has no model, and it builds the information that reuse decisions need, from the material inventory and material passports to a deconstruction plan, a material bank, an optimal reuse allocation and a carbon and cost comparison.",
+            "Every record stays linked to the component it describes: the IFC GlobalId of a model element, or the persistent component ID of a surveyed one. Every value records where it came from (IFC, geometry, drawings, an imported file, a manual entry, an estimate or a verified inspection), and missing values stay missing instead of being guessed.",
+            "<strong>Private by design:</strong> there is no server. IFC files are read on your device with web-ifc (WebAssembly), and projects, documents and photographs are saved in your browser. Nothing you open or enter is uploaded."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Workflow",
+          "items": [
+            {
+              "icon": "fas fa-cube",
+              "html": "<strong>Explore:</strong> open an IFC2x3, IFC4 or IFC4.3 model in the <strong>IFC Viewer</strong>, or record a building without BIM in <strong>Building Survey</strong>"
+            },
+            {
+              "icon": "fas fa-layer-group",
+              "html": "<strong>Inventory:</strong> materials, volumes and masses of every element, with the source of each value"
+            },
+            {
+              "icon": "fas fa-id-card",
+              "html": "<strong>Document:</strong> a material passport for each component, pre-filled from the model"
+            },
+            {
+              "icon": "fas fa-clipboard-check",
+              "html": "<strong>Assess:</strong> mandatory checks plus a weighted screening index for each component's reuse pathway"
+            },
+            {
+              "icon": "fas fa-project-diagram",
+              "html": "<strong>Plan:</strong> deconstruction stages from a dependency graph of removal tasks"
+            },
+            {
+              "icon": "fas fa-warehouse",
+              "html": "<strong>Bank:</strong> a catalogue of recoverable components from one or more buildings"
+            },
+            {
+              "icon": "fas fa-puzzle-piece",
+              "html": "<strong>Match:</strong> an optimal allocation of banked components to a new building, with cutting plans (HiGHS mixed-integer solver)"
+            },
+            {
+              "icon": "fas fa-leaf",
+              "html": "<strong>Compare:</strong> carbon and cost of building new versus building with reused components"
+            },
+            {
+              "icon": "fas fa-file-alt",
+              "html": "<strong>Report:</strong> one technical report, printable to PDF, and a portable project package"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-building",
+              "title": "Model or Survey",
+              "subtitle": "Buildings with and without BIM",
+              "duration": "Start from an IFC file or from site visits, drawings and photographs",
+              "capabilities": [
+                {
+                  "icon": "fas fa-cube",
+                  "label": "3D view and floor plans"
+                },
+                {
+                  "icon": "fas fa-drafting-compass",
+                  "label": "Trace calibrated floor plans"
+                },
+                {
+                  "icon": "fas fa-file-csv",
+                  "label": "Import CSV or JSON inventories"
+                },
+                {
+                  "icon": "fas fa-link",
+                  "label": "Link surveyed components to IFC later"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-recycle",
+              "title": "Reuse Decisions",
+              "subtitle": "Passports, assessment and deconstruction",
+              "duration": "Suggestions count only after a person confirms them",
+              "capabilities": [
+                {
+                  "icon": "fas fa-id-card",
+                  "label": "Material passports with evidence"
+                },
+                {
+                  "icon": "fas fa-clipboard-check",
+                  "label": "Reuse screening and approval"
+                },
+                {
+                  "icon": "fas fa-sitemap",
+                  "label": "Removal stages and critical path"
+                },
+                {
+                  "icon": "fas fa-file-export",
+                  "label": "CSV, JSON and Graphviz exports"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-balance-scale",
+              "title": "Bank, Match & Compare",
+              "subtitle": "From recovered stock to a new building",
+              "duration": "Missing data is never treated as compatible",
+              "capabilities": [
+                {
+                  "icon": "fas fa-warehouse",
+                  "label": "Multi-building material bank"
+                },
+                {
+                  "icon": "fas fa-cut",
+                  "label": "Cutting plans with saw kerf"
+                },
+                {
+                  "icon": "fas fa-leaf",
+                  "label": "A1–A4 carbon and cost scenarios"
+                },
+                {
+                  "icon": "fas fa-print",
+                  "label": "Technical report to PDF"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2REUSE/\" target=\"_blank\" rel=\"noopener\">live app</a>, or serve your own copy. BIM2REUSE is a static site; serve it over HTTP, since <code>file://</code> URLs block WebAssembly and workers:"
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2REUSE.git\ncd BIM2REUSE\nnpx serve ."
+        },
+        {
+          "type": "media",
+          "title": "Overview",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-overview.webp",
+          "alt": "BIM2REUSE Overview: model counts and a status card for every circular construction module",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Building Survey (Without BIM)",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-survey.webp",
+          "alt": "Building Survey: building information, the simplified 3D model coloured by survey information, the component editor and the list of surveyed components",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "IFC Viewer",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-viewer.webp",
+          "alt": "IFC Viewer with the model coloured by element category, the model tree, the category legend and the inspector",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Material Inventory",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-materials.webp",
+          "alt": "Material inventory table with the provenance of each quantity and the model coloured by material category",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Material Passports",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-passport.webp",
+          "alt": "Passport editor beside the isolated component in 3D",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Reuse Assessment",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-assessment.webp",
+          "alt": "Reuse assessment with criterion weights, outcomes and the reasoning for one component",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Deconstruction Planner",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-deconstruction.webp",
+          "alt": "Deconstruction planner with suggested dependencies, removal stages in 3D, the stage timeline and one task with its predecessors",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Reuse Matching",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-matching.webp",
+          "alt": "Reuse matching with last-run figures, parameters, cutting diagrams and the explanation for one stock piece",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Material Bank",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-bank.webp",
+          "alt": "Material bank catalogue with availability states and an editable record",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Carbon & Cost",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-carbon.webp",
+          "alt": "Carbon and cost comparison of building new and building with reused components",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Reports",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-reports.webp",
+          "alt": "Reports page with the section choice and the combined report preview",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Demo Survey",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2reuse-demo-survey.webp",
+          "alt": "The demo survey of a former post office: 52 surveyed components on two floors with the calibrated floor plan under them",
           "imageClass": "media-image-contain"
         }
       ]
@@ -277,18 +1637,6 @@
           "label": "View on GitHub",
           "icon": "fab fa-github",
           "href": "https://github.com/isaddiq/ReUnixchange"
-        },
-        {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
         }
       ],
       "sections": [
@@ -364,97 +1712,122 @@
           "title": "ReUniXchange Demonstration",
           "media": "video",
           "src": "https://www.youtube.com/embed/CQp8Uhdefsk?start=39",
-          "iframeTitle": "ReUnixchange Plugin Demo"
+          "iframeTitle": "ReUnixchange Plugin Demo",
+          "poster": "assets/images/software/posters/reunixchange.webp"
         }
       ]
     },
     {
-      "id": "ai-chatbot",
-      "navLabel": "BIM Network Graph Maker",
-      "navIcon": "fas fa-robot",
-      "title": "BIM Network Graph Maker",
-      "description": "Professional data visualization solutions for Building Information Modeling workflows. Transform your architectural and engineering data into interactive network diagrams.",
-      "previewImage": "assets/images/software/bim-graph-visualization-preview.jpg",
+      "id": "bim2knowledgegraph",
+      "navLabel": "BIM2KnowledgeGraph",
+      "navIcon": "fas fa-project-diagram",
+      "title": "BIM2KnowledgeGraph",
+      "logo": {
+        "light": "assets/logos/software/bim2kg-wordmark-light.svg",
+        "dark": "assets/logos/software/bim2kg-wordmark-dark.svg",
+        "alt": "BIM2KnowledgeGraph logo"
+      },
+      "description": "From IFC model to a traceable knowledge graph, entirely in your browser. BIM2KnowledgeGraph (BIM2KG) reads an IFC model and builds a semantic knowledge graph you can trace back to the file, query with SPARQL or plain-language questions, validate with SHACL, explore next to the 3D model, and export as RDF or as a property graph.",
+      "previewImage": "assets/images/software/bim-knowledge-graph-studio-preview.webp",
       "badges": [
         {
-          "label": "BIM",
+          "label": "Web App",
           "variant": "impact-factor"
         },
         {
-          "label": "IFC",
+          "label": "Knowledge Graph",
           "variant": "impact-factor"
         },
         {
-          "label": "Network Graph",
+          "label": "IFC 2x3 · 4 · 4x3",
           "variant": "corresponding"
         },
         {
-          "label": "ArchiCAD",
+          "label": "SPARQL (Oxigraph)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "SHACL",
+          "variant": "corresponding"
+        },
+        {
+          "label": "RDF · BOT · ifcOWL",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc + Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
           "variant": "editor-choice"
         },
         {
-          "label": "Revit",
-          "variant": "editor-choice"
-        },
-        {
-          "label": "CSV",
-          "variant": "editor-choice"
-        },
-        {
-          "label": "Semantic relationships",
+          "label": "MIT License",
           "variant": "editor-choice"
         }
       ],
       "actions": [
         {
-          "label": "Try it Now",
+          "label": "Open the App",
           "icon": "fas fa-external-link-alt",
-          "href": "https://isaddiq.github.io/BIMUniXchange/"
+          "href": "https://isaddiq.github.io/BIM2KnowledgeGraph/"
         },
         {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2KnowledgeGraph"
         }
       ],
       "sections": [
         {
           "type": "info",
-          "title": "Automatic Network Graph Generation",
+          "title": "IFC to Traceable Knowledge Graphs",
           "paragraphs": [
-            "This specialized application is designed for AEC professionals who need to visualize complex relationships within their BIM models. Each tool processes CSV/IFC data exports (by ReUniXchange for Autodesk Revit and ArchUniXchange for ArchiCAD, and IFC export as typical IFC from either BIM authoring tool) to create interactive network diagrams that reveal connections, dependencies, and hierarchies in your building information models."
+            "BIM2KnowledgeGraph reads an IFC model (IFC2x3, IFC4 or IFC4x3, as <code>.ifc</code> or <code>.ifczip</code>) and builds a knowledge graph you can trace back to the file. Every node keeps its GlobalId and STEP id, and every relationship names the IFC relationship it came from.",
+            "Everything the tool derives (hosting, MEP flow, space adjacency, access, geometric contact, robot accessibility) records its rule, parameters and verification state, separately from what the file states. IFC files are processed in the browser and never uploaded.",
+            "Using Revit or ArchiCAD? Export an IFC file from the authoring tool and open it in the app."
           ]
         },
         {
           "type": "features",
-          "title": "Core Features",
+          "title": "Key Features",
           "items": [
             {
+              "icon": "fas fa-fingerprint",
+              "html": "<strong>Parsing & identity:</strong> streaming ISO 10303-21 parser, SHA-256 fingerprint of the source and GlobalId-based IRIs scoped to the file"
+            },
+            {
+              "icon": "fas fa-sitemap",
+              "html": "<strong>Semantic model:</strong> every <code>IfcRel*</code> as a typed edge, with property and quantity sets, units, materials, classifications, ports, systems, zones and tasks"
+            },
+            {
+              "icon": "fas fa-magic",
+              "html": "<strong>Enrichment rules</strong> with provenance: hosting, MEP flow, space adjacency, door / stair / lift access, geometric contact and robot-navigation accessibility"
+            },
+            {
+              "icon": "fas fa-layer-group",
+              "html": "<strong>Graph profiles</strong> from full fidelity to simplified, spatial, MEP, material, construction-process, digital-twin and robot-navigation views"
+            },
+            {
               "icon": "fas fa-book",
-              "html": "Create Network Diagram for IFC, and CSV"
+              "html": "<strong>Ontologies:</strong> BOT, ifcOWL class alignment, LBD PROPS, QUDT and PROV-O, plus optional BEO, Brick, SOSA/SSN, GeoSPARQL and SAREF4BLDG"
             },
             {
-              "icon": "fas fa-tools",
-              "html": "Create Hierachy based on different metadata"
+              "icon": "fas fa-search",
+              "html": "<strong>Query:</strong> SPARQL editor with templates, and rule-based plain-language questions (no external AI service)"
             },
             {
-              "icon": "fas fa-hammer",
-              "html": "Automatic Calculation of elements and its types"
+              "icon": "fas fa-check-double",
+              "html": "<strong>Validation:</strong> up to 26 IFC information-quality checks, SHACL shapes and RDF round-trip of every format"
             },
             {
-              "icon": "fas fa-leaf",
-              "html": "IFC semantic Verification"
+              "icon": "fas fa-cube",
+              "html": "<strong>Synchronised 3D viewer:</strong> selecting a node highlights its products, and picking a product selects its node"
             },
             {
-              "icon": "fas fa-laptop-code",
-              "html": "ArchiCAD and Autodesk Revit IFC and CSV support"
+              "icon": "fas fa-file-export",
+              "html": "<strong>Export:</strong> Turtle, JSON-LD, TriG, N-Quads, RDF/XML, GraphML, GEXF, CSV, Neo4j Cypher, ML datasets and SVG / PNG figures"
             }
           ]
         },
@@ -462,19 +1835,69 @@
           "type": "featureGrid",
           "cards": [
             {
-              "icon": "fas fa-robot",
-              "title": "Data Visualization",
-              "subtitle": "BIM Network Graph Generation",
-              "duration": "Interactive Relationship Mapping"
+              "icon": "fas fa-project-diagram",
+              "title": "Explore & Analyse",
+              "subtitle": "Lenses on the same graph",
+              "duration": "Knowledge graph, spatial, MEP, materials, space adjacency, robot navigation and more",
+              "capabilities": [
+                {
+                  "icon": "fas fa-filter",
+                  "label": "Lenses, filters and inspector"
+                },
+                {
+                  "icon": "fas fa-network-wired",
+                  "label": "Network analytics"
+                },
+                {
+                  "icon": "fas fa-door-open",
+                  "label": "Space syntax and adjacency"
+                },
+                {
+                  "icon": "fas fa-exchange-alt",
+                  "label": "Version comparison"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-database",
+              "title": "Query & Validate",
+              "subtitle": "Linked data in the browser",
+              "duration": "Oxigraph SPARQL engine and SHACL Core evaluator",
+              "capabilities": [
+                {
+                  "icon": "fas fa-code",
+                  "label": "SPARQL templates"
+                },
+                {
+                  "icon": "fas fa-comments",
+                  "label": "Plain-language questions"
+                },
+                {
+                  "icon": "fas fa-shield-alt",
+                  "label": "SHACL shapes"
+                },
+                {
+                  "icon": "fas fa-heartbeat",
+                  "label": "Model health report"
+                }
+              ]
             }
           ]
         },
         {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2KnowledgeGraph/\" target=\"_blank\" rel=\"noopener\">live app</a>, or serve your own copy. There is no build step; the samples need HTTP:"
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2KnowledgeGraph.git\ncd BIM2KnowledgeGraph\npython -m http.server   # open http://localhost:8000/"
+        },
+        {
           "type": "media",
-          "title": "Network Graph Visualization",
+          "title": "Knowledge Graph Studio",
           "media": "image",
-          "src": "assets/images/software/bim-graph-visualization-preview.jpg",
-          "alt": "BIM Network Graph Visualization",
+          "src": "assets/images/software/bim-knowledge-graph-studio-preview.webp",
+          "alt": "BIM2KnowledgeGraph studio: interactive knowledge graph of an IFC model with lenses, discipline legend, network metrics and model overview",
           "imageClass": "media-image-full"
         }
       ]
@@ -485,7 +1908,7 @@
       "navIcon": "fas fa-vr-cardboard",
       "title": "BIMUniXchange",
       "description": "Seamless AEC-to-XR pipeline for immersive construction visualization, connecting Revit, ArchiCAD, and Unity for WebXR-ready BIM experiences.",
-      "previewImage": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+      "previewImage": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
       "badges": [
         {
           "label": "BIM Interoperability",
@@ -528,16 +1951,9 @@
           "href": "https://github.com/isaddiq/BIMUniXchange"
         },
         {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
+          "label": "Listed on OpenConstruction",
+          "icon": "fas fa-database",
+          "href": "https://www.openconstruction.org/models/details.html?id=BIMUniXchange"
         }
       ],
       "sections": [
@@ -613,7 +2029,7 @@
           "title": "BIMUniXchange Preview",
           "media": "image",
           "autoWrap": true,
-          "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.png",
+          "src": "assets/images/software/bimunixchange-aec-to-xr-pipeline.webp",
           "alt": "BIMUniXchange AEC-to-XR Pipeline",
           "imageClass": "media-image-contain"
         }
@@ -730,7 +2146,8 @@
           "title": "BIM-VR 4D Simulation Demo",
           "media": "video",
           "src": "https://www.youtube.com/embed/KIq9kNzj4Qk",
-          "iframeTitle": "BIM-VR 4D Simulation Demo"
+          "iframeTitle": "BIM-VR 4D Simulation Demo",
+          "poster": "assets/images/software/posters/bim-vr-4d-simulation.webp"
         }
       ]
     },
@@ -771,7 +2188,13 @@
           "variant": "editor-choice"
         }
       ],
-      "actions": [],
+      "actions": [
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIMMR"
+        }
+      ],
       "sections": [
         {
           "type": "info",
@@ -849,7 +2272,8 @@
           "title": "BIM-MR Modular Construction Demo",
           "media": "video",
           "src": "https://www.youtube.com/embed/-vKk2hvBr80",
-          "iframeTitle": "BIM-MR Modular Construction Demo"
+          "iframeTitle": "BIM-MR Modular Construction Demo",
+          "poster": "assets/images/software/posters/bim-mr-modular-construction.webp"
         }
       ]
     },
@@ -859,7 +2283,7 @@
       "navIcon": "fas fa-cube",
       "title": "IFC Static Web Viewer",
       "description": "A browser-based, zero-install, WebXR-ready IFC building model viewer built on A-Frame and web-ifc-three. Supports IFC2X3, IFC4, and IFC4X3.",
-      "previewImage": "assets/images/software/ifc-explorer-web-viewer-screenshot.jpg",
+      "previewImage": "assets/images/software/ifc-explorer-web-viewer-screenshot.webp",
       "badges": [
         {
           "label": "IFC2X3",
@@ -900,18 +2324,6 @@
           "label": "View on GitHub",
           "icon": "fab fa-github",
           "href": "https://github.com/isaddiq/IFC_Web_Viewer"
-        },
-        {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
         }
       ],
       "sections": [
@@ -995,7 +2407,7 @@
           "title": "IFC Web Viewer Preview",
           "media": "image",
           "autoWrap": true,
-          "src": "assets/images/software/ifc-explorer-web-viewer-screenshot.jpg",
+          "src": "assets/images/software/ifc-explorer-web-viewer-screenshot.webp",
           "alt": "IFCExplorer Web Viewer Screenshot",
           "imageClass": "media-image-contain"
         }
@@ -1007,7 +2419,7 @@
       "navIcon": "fas fa-file-import",
       "title": "Ifc2Unity",
       "description": "A Unity Editor tool that converts IFC files directly into Unity scenes using IfcOpenShell (Python), preserving geometry, materials, metadata, and the full BIM spatial hierarchy.",
-      "previewImage": "assets/images/software/ifc2unity-editor-preview.jpg",
+      "previewImage": "assets/images/software/ifc2unity-editor-preview.webp",
       "badges": [
         {
           "label": "IFC",
@@ -1039,18 +2451,6 @@
           "label": "View on GitHub",
           "icon": "fab fa-github",
           "href": "https://github.com/isaddiq/Ifc2Unity"
-        },
-        {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
-        },
-        {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
         }
       ],
       "sections": [
@@ -1125,7 +2525,7 @@
           "title": "Ifc2Unity Editor Window",
           "media": "image",
           "autoWrap": true,
-          "src": "assets/images/software/ifc2unity-editor-preview.jpg",
+          "src": "assets/images/software/ifc2unity-editor-preview.webp",
           "alt": "Ifc2Unity Unity Editor Window",
           "imageClass": "media-image-contain"
         }
@@ -1136,15 +2536,15 @@
       "navLabel": "IfcUSD",
       "navIcon": "fas fa-shapes",
       "title": "IfcUSD",
-      "description": "A Python converter that turns IFC building models into OpenUSD files, preserving IFC identity, hierarchy, materials, properties, quantities, and relationship metadata for BIM-to-USD interchange.",
-      "previewImage": "assets/images/software/ifcusd-converter-preview.png",
+      "description": "A Python package, command-line tool and browser app that converts IFC building models to OpenUSD without losing the BIM (geometry, spatial structure, attributes, properties, quantities, types, materials, classifications and relationships), and writes robot and simulation data recorded in USD back to IFC.",
+      "previewImage": "assets/images/software/ifcusd-round-trip-workflow.webp",
       "badges": [
         {
-          "label": "IFC",
+          "label": "IFC2X3 · IFC4 · IFC4X3 · IFC5",
           "variant": "impact-factor"
         },
         {
-          "label": "OpenUSD",
+          "label": "OpenUSD 24.8+",
           "variant": "impact-factor"
         },
         {
@@ -1152,11 +2552,15 @@
           "variant": "corresponding"
         },
         {
-          "label": "Python 3.10+",
+          "label": "Python 3.10 – 3.14",
           "variant": "corresponding"
         },
         {
-          "label": "CLI",
+          "label": "Omniverse · Isaac Sim · Unity 6",
+          "variant": "corresponding"
+        },
+        {
+          "label": "CLI + Studio UI",
           "variant": "editor-choice"
         },
         {
@@ -1171,58 +2575,57 @@
           "href": "https://github.com/isaddiq/ifcusd"
         },
         {
-          "label": "Sponsor",
-          "icon": "fas fa-heart",
-          "href": "https://github.com/sponsors/isaddiq",
-          "variant": "sponsor-link"
+          "label": "Documentation",
+          "icon": "fas fa-book",
+          "href": "https://isaddiq.github.io/ifcusd/"
         },
         {
-          "label": "Buy Me a Coffee",
-          "icon": "fas fa-mug-hot",
-          "href": "https://buymeacoffee.com/saddiqr97z",
-          "variant": "coffee-link"
+          "label": "Indexed on XERJ Hub",
+          "icon": "fas fa-cubes",
+          "href": "https://hub.xerj.org/contributors/isaddiq"
         }
       ],
       "sections": [
         {
           "type": "info",
-          "title": "IFC to OpenUSD Converter",
+          "title": "IFC ↔ OpenUSD, Without Losing the BIM",
           "paragraphs": [
-            "IfcUSD bridges BIM and USD-based DCC pipelines by converting IFC building models into Pixar's OpenUSD format. It uses IfcOpenShell to read and tessellate IFC geometry, then writes <code>.usd</code>, <code>.usda</code>, or <code>.usdc</code> files through the OpenUSD Python bindings. The converter writes tessellated meshes as <code>UsdGeom.Mesh</code> prims while preserving the full IFC spatial hierarchy as USD <code>Xform</code> prims under <code>/IFC</code>.",
-            "The workflow is geometry-first but metadata-rich: IFC identity (STEP id, GlobalId, class, name, tag, predefined type), property sets, quantity takeoffs, USD Preview Surface materials with diffuse/specular/opacity, face subsets, external texture references, unit assignments, and relationship metadata (spatial containers, aggregate parents, types, groups, layers, openings, and references) are all carried into the USD stage so downstream tools retain the full BIM context."
+            "IfcUSD is a Python package and command-line tool for researchers and practitioners who need building models in NVIDIA Omniverse, Isaac Sim, Unity or any OpenUSD pipeline, <em>with</em> their building information. It reads every IFC version through IfcOpenShell, writes OpenUSD through Pixar's <code>usd-core</code>, and proves that nothing was lost: a coverage report accounts for every <code>IfcRoot</code> instance (<code>missing: 0</code>).",
+            "Geometry, spatial structure, every attribute, property and quantity, types, materials, classifications, groups and relationships are written as typed, documented USD data using a versioned, codeless USD schema (<code>IfcEntityAPI</code>, <code>IfcPropertySetAPI</code>, <code>IfcQuantitySetAPI</code>, …). Output goes to <code>.usd</code>, <code>.usda</code>, <code>.usdc</code> or <code>.usdz</code>, together with <code>report.json</code> and <code>metadata.json</code>.",
+            "It also works in the other direction. <code>ifcusd to-ifc</code> writes USD back to IFC, either into the original file (only what changed) or as a model rebuilt from USD. Robots, sensors and obstacles become IFC elements, and physics, trajectories, sensor time series and semantic labels become property sets, time series and classifications, declared as property set templates inside the file."
           ]
         },
         {
           "type": "features",
-          "title": "What Gets Written",
+          "title": "Highlights",
           "items": [
             {
-              "icon": "fas fa-shapes",
-              "html": "Tessellated IFC products as <code>UsdGeom.Mesh</code> prims"
+              "icon": "fas fa-check-double",
+              "html": "<strong>Complete:</strong> all attributes, every property kind, quantities with units, types, material sets, classifications, documents, groups, systems, zones and all <code>IfcRel*</code> relationships"
             },
             {
-              "icon": "fas fa-sitemap",
-              "html": "IFC spatial hierarchy as USD <code>Xform</code> prims under <code>/IFC</code>"
+              "icon": "fas fa-exchange-alt",
+              "html": "<strong>Typed and reversible:</strong> values keep their IFC types, defined types and units; original names kept in <code>displayName</code>"
             },
             {
-              "icon": "fas fa-paint-brush",
-              "html": "USD Preview Surface materials, colors, opacity, and face subsets"
-            },
-            {
-              "icon": "fas fa-image",
-              "html": "External texture references from IFC surface-style data"
-            },
-            {
-              "icon": "fas fa-database",
-              "html": "IFC property sets and quantity takeoffs as USD attributes"
-            },
-            {
-              "icon": "fas fa-project-diagram",
-              "html": "Spatial containers, aggregates, types, groups, layers, openings"
+              "icon": "fas fa-layer-group",
+              "html": "<strong>Any IFC version:</strong> IFC2X3, IFC4 and IFC4X3 natively, IFC5 (<code>.ifcx</code>) with layer composition, and <code>.ifczip</code>"
             },
             {
               "icon": "fas fa-ruler-combined",
-              "html": "USD stage unit metadata from the IFC unit assignment"
+              "html": "<strong>Accurate geometry:</strong> local meshes under double-precision transforms, instancing, per-face materials, axes and alignments as curves; verified against IfcOpenShell to 5 × 10⁻⁵ m"
+            },
+            {
+              "icon": "fas fa-fingerprint",
+              "html": "<strong>Reproducible:</strong> byte-identical output for any thread count, with provenance (source SHA-256, versions, options) in every file"
+            },
+            {
+              "icon": "fas fa-bullseye",
+              "html": "<strong>Target profiles:</strong> NVIDIA Omniverse (OmniPBR, Replicator semantic labels), Unity 6 (Y-up, metadata sidecar plus editor script) and generic OpenUSD"
+            },
+            {
+              "icon": "fas fa-robot",
+              "html": "<strong>Both directions:</strong> <code>ifcusd to-ifc</code> returns robot and simulation results to IFC using only standard IFC mechanisms"
             }
           ]
         },
@@ -1230,26 +2633,74 @@
           "type": "featureGrid",
           "cards": [
             {
-              "icon": "fas fa-shapes",
-              "title": "Command Line Usage",
-              "subtitle": "ifcusd convert INPUT.ifc OUTPUT.usd [options]",
-              "duration": "Supports .usd, .usda (ASCII), and .usdc (binary crate)",
+              "icon": "fas fa-terminal",
+              "title": "Command Line & Python API",
+              "subtitle": "ifcusd convert model.ifc model.usdc --profile omniverse",
+              "duration": "Convert, validate and report from the terminal or from Python",
               "capabilities": [
                 {
-                  "icon": "fas fa-filter",
-                  "label": "Include / Exclude by IFC class"
+                  "icon": "fas fa-bullseye",
+                  "label": "Omniverse, Unity and generic profiles"
+                },
+                {
+                  "icon": "fas fa-clipboard-check",
+                  "label": "--validate and JSON coverage reports"
                 },
                 {
                   "icon": "fas fa-microchip",
-                  "label": "Multi-threaded tessellation"
+                  "label": "Multi-threaded, deterministic output"
                 },
                 {
-                  "icon": "fas fa-compass",
-                  "label": "Y-up or Z-up stages"
+                  "icon": "fas fa-code",
+                  "label": "convert() and validate_usd() in Python"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-desktop",
+              "title": "IfcUSD Studio",
+              "subtitle": "ifcusd ui",
+              "duration": "Browser UI that runs locally; your files stay on your computer",
+              "capabilities": [
+                {
+                  "icon": "fas fa-file-import",
+                  "label": "Drop in IFC, get an OpenUSD stage"
                 },
                 {
-                  "icon": "fas fa-cogs",
-                  "label": "Auto dependency install"
+                  "icon": "fas fa-undo-alt",
+                  "label": "Swap direction: USD back to IFC"
+                },
+                {
+                  "icon": "fas fa-search",
+                  "label": "Inspect tab for IFC and USD files"
+                },
+                {
+                  "icon": "fas fa-sitemap",
+                  "label": "Schema tab: how IFC maps to USD"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-robot",
+              "title": "Back to IFC, with Robot Data",
+              "subtitle": "ifcusd to-ifc model.usdc model.trained.ifc --source model.ifc",
+              "duration": "Record robot runs in a USD layer, then write them into the IFC model",
+              "capabilities": [
+                {
+                  "icon": "fas fa-atom",
+                  "label": "UsdPhysics: mass, rigid bodies, colliders"
+                },
+                {
+                  "icon": "fas fa-chart-line",
+                  "label": "Trajectories and sensor time series"
+                },
+                {
+                  "icon": "fas fa-tags",
+                  "label": "Semantic labels as classifications"
+                },
+                {
+                  "icon": "fas fa-clipboard-list",
+                  "label": "Property set templates in the file"
                 }
               ]
             }
@@ -1257,19 +2708,192 @@
         },
         {
           "type": "code",
-          "title": "Quick Install",
+          "title": "Install & Quick Start",
           "paragraphs": [
-            "Install directly from GitHub with pip:"
+            "Python 3.10 – 3.14 on Windows, macOS or Linux. The dependencies (<code>ifcopenshell</code>, <code>usd-core</code>, <code>numpy</code>) install automatically as binary wheels. See the <a href=\"https://isaddiq.github.io/ifcusd/\" target=\"_blank\" rel=\"noopener\">documentation</a> for the tutorial, IFC ↔ USD mapping and API reference."
           ],
-          "code": "python -m pip install \"git+https://github.com/isaddiq/ifcusd.git\"\nifcusd convert ./model.ifc ./model.usd --threads 4 --verbose"
+          "code": "python -m pip install \"git+https://github.com/isaddiq/ifcusd.git\"\n\nifcusd convert model.ifc model.usdc                          # any OpenUSD tool\nifcusd convert model.ifc model.usdc --profile omniverse      # NVIDIA Omniverse\nifcusd convert model.ifc model.usdz --profile unity --metadata-json model.ifcusd.json\nifcusd convert model.ifc model.usdc --validate --report report.json\nifcusd to-ifc model.usdc model.trained.ifc --source model.ifc --layer robot_run.usda --validate\nifcusd ui                                                    # IfcUSD Studio in the browser"
         },
         {
           "type": "media",
-          "title": "IfcUSD Preview",
+          "title": "IFC ↔ OpenUSD Round-Trip Workflow",
           "media": "image",
           "autoWrap": true,
-          "src": "assets/images/software/ifcusd-converter-preview.png",
-          "alt": "IfcUSD IFC to OpenUSD converter preview",
+          "src": "assets/images/software/ifcusd-round-trip-workflow.webp",
+          "alt": "IfcUSD round trip: IFC converted to OpenUSD without losing BIM information, enriched with robot and simulation data, and written back to IFC",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
+      "id": "khu-global-campus",
+      "navLabel": "KHU Campus Twin",
+      "navIcon": "fas fa-university",
+      "title": "Kyung Hee University Global Campus: 3D Digital Twin",
+      "description": "An interactive, geographically referenced 3D reconstruction of Kyung Hee University Global Campus in Yongin, built on CesiumJS. Real terrain at 1:1 scale, 41 campus buildings on their OpenStreetMap footprints, first-person walking and GLB export, with every estimated or stylised value labelled.",
+      "previewImage": "assets/images/software/khu-global-campus-digital-twin.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Campus Digital Twin",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "CesiumJS",
+          "variant": "corresponding"
+        },
+        {
+          "label": "OpenStreetMap",
+          "variant": "corresponding"
+        },
+        {
+          "label": "FABDEM Terrain",
+          "variant": "corresponding"
+        },
+        {
+          "label": "WGS84 · EPSG:5186",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "Education & Research",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Open the App",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/KyungHeeUniversity_GlobalCampus/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/KyungHeeUniversity_GlobalCampus"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "Geospatial 3D Digital Twin of the Campus",
+          "paragraphs": [
+            "An interactive, geographically referenced 3D reconstruction of <strong>Kyung Hee University Global Campus</strong> (경희대학교 국제캠퍼스, 1732 Deogyeong-daero, Giheung-gu, Yongin-si). It is a static website built on <strong>CesiumJS</strong>: no server, build step or API key is needed.",
+            "Its priorities are geographic correctness first, completeness second and visual realism third. Every geometric value in the scene comes from a real dataset (FABDEM bare-earth terrain, Copernicus DEM, OpenStreetMap and the official KHU campus map), and every value that is estimated or stylised is labelled as such in the interface and in a machine-readable accuracy report.",
+            "It is made for <strong>education and research</strong>, as an open, reproducible starting point for a campus digital twin: teaching geospatial methods, adding indoor plans and sensor feeds, or studying sunlight, routes, stormwater and evacuation on the real slopes. Use is non-commercial, and it is an independent reconstruction, not an official Kyung Hee University product."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-mountain",
+              "html": "<strong>Real terrain at 1:1 scale:</strong> FABDEM V1-2 bare-earth DTM, EGM2008 geoid applied, in realistic, elevation, slope, contour and wireframe modes"
+            },
+            {
+              "icon": "fas fa-building",
+              "html": "<strong>41 campus buildings</strong> on their real OSM footprints (1,104 with the ~600 m context ring); 24/24 official campus-map entries matched"
+            },
+            {
+              "icon": "fas fa-landmark",
+              "html": "Special models for the main gate (정문), the 평화노천극장 amphitheatre with 41 terraces cut from the DTM, and the 천문대 observatory"
+            },
+            {
+              "icon": "fas fa-road",
+              "html": "Roads, footways, steps, parking, landcover and POIs draped on the terrain, with vegetation from OSM woods and a canopy-height model"
+            },
+            {
+              "icon": "fas fa-walking",
+              "html": "<strong>Navigation:</strong> orbit, fly-through, top-down and first-person walk at 1.7 m eye height, with building collisions and a touch movement pad"
+            },
+            {
+              "icon": "fas fa-info-circle",
+              "html": "Building information: Korean/English names, campus-map number, OSM id, WGS84 and EPSG:5186 coordinates, height with its documented/derived/estimated status"
+            },
+            {
+              "icon": "fas fa-sun",
+              "html": "Sun position and time of day with shadows, and a <strong>Data &amp; accuracy</strong> dialog"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "<strong>Export GLB:</strong> the whole campus as one glTF file with every building, surface and tree as its own named node"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-map-marked-alt",
+              "title": "Campus at a Glance",
+              "subtitle": "OSM relation 11246784",
+              "duration": "72.0 ha · 4.68 km perimeter · 55.5–112.9 m relief",
+              "capabilities": [
+                {
+                  "icon": "fas fa-mountain",
+                  "label": "FABDEM 1″ terrain, no exaggeration"
+                },
+                {
+                  "icon": "fas fa-building",
+                  "label": "41 campus buildings"
+                },
+                {
+                  "icon": "fas fa-globe-asia",
+                  "label": "WGS84 and EPSG:5186 readouts"
+                },
+                {
+                  "icon": "fas fa-clipboard-check",
+                  "label": "Per-feature accuracy report"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-cogs",
+              "title": "Reproducible Pipeline",
+              "subtitle": "Python scripts + pre-baked geometry",
+              "duration": "Download, build and validate all data from source",
+              "capabilities": [
+                {
+                  "icon": "fas fa-download",
+                  "label": "OSM and DEM acquisition"
+                },
+                {
+                  "icon": "fas fa-layer-group",
+                  "label": "Terrain grid, slope and hillshade"
+                },
+                {
+                  "icon": "fas fa-cube",
+                  "label": "Baked building models"
+                },
+                {
+                  "icon": "fas fa-check-double",
+                  "label": "Validation and provenance"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/KyungHeeUniversity_GlobalCampus/\" target=\"_blank\" rel=\"noopener\">live app</a>, or serve the <code>web/</code> folder locally. To rebuild the data from source, run the Python pipeline:"
+          ],
+          "code": "git clone https://github.com/isaddiq/KyungHeeUniversity_GlobalCampus.git\ncd KyungHeeUniversity_GlobalCampus\npython -m http.server 8000 --directory web   # open http://localhost:8000/\n\npip install -r requirements.txt\npython scripts/run_all.py                    # rebuild web/data from source"
+        },
+        {
+          "type": "media",
+          "title": "Campus Digital Twin",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/khu-global-campus-digital-twin.webp",
+          "alt": "Kyung Hee University Global Campus 3D digital twin: the campus diorama on real terrain with buildings, roads and trees, beside the campus information panel",
           "imageClass": "media-image-contain"
         }
       ]
