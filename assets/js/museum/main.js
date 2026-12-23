@@ -25,10 +25,14 @@ const HASH_ALIASES = { software: 'tools', awards: 'certifications' };
 // Number keys jump between rooms, in the order of the top bar.
 const ROOM_KEYS = ['home', 'education', 'experience', 'publications', 'projects', 'skills', 'tools', 'certifications', 'activities', 'contact'];
 // Where a visit begins: in the garden, facing the front steps.
-const ARRIVAL = { x: -86, z: 3.2, yaw: -1.5, pitch: 0.12 };
+const ARRIVAL = { x: -86, z: 3.2, yaw: -1.5, pitch: 0.2 };
 const ARRIVAL_PATH = [ARRIVAL, { x: -79.5, z: 4.1 }, { x: -73, z: 3.7 }, { x: -66, z: 0.8 }, { x: -62, z: 0 }];
-// How far the resolution may fall to keep the walk smooth.
-const RES_STEPS = [1, 0.86, 0.74, 0.62];
+// How far the resolution may fall while walking, to keep the walk smooth.
+const RES_STEPS = [1, 0.9, 0.8];
+// Where the machine has strength to spare, the view is drawn finer than the
+// screen and reduced: thin lines, lettering and small models come out clean.
+const FINE = 1.5;
+const FINE_MAX = 2;
 
 /**
  * High: bloom, soft shadows, mirrored floors, sharper textures, a full house.
@@ -36,8 +40,8 @@ const RES_STEPS = [1, 0.86, 0.74, 0.62];
  * pass, lighter textures, a lower resolution and fewer visitors.
  */
 const QUALITY = {
-    high: { pixelRatio: 1.5, bloom: true, shadows: true, reflections: true, paintScale: 1.75, imagePxPerM: 760, visitors: 10, shadowMap: 2048 },
-    low: { pixelRatio: 1.35, bloom: false, shadows: false, reflections: false, paintScale: 1.15, imagePxPerM: 440, visitors: 4, shadowMap: 1024 }
+    high: { pixelRatio: 1.5, bloom: true, shadows: true, reflections: true, paintScale: 1.75, imagePxPerM: 1000, visitors: 10, shadowMap: 2048 },
+    low: { pixelRatio: 1.35, bloom: false, shadows: false, reflections: false, paintScale: 1.15, imagePxPerM: window.matchMedia?.('(pointer: coarse)').matches ? 440 : 640, visitors: 4, shadowMap: 1024 }
 };
 const CALM = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches || false;
 
@@ -568,12 +572,17 @@ async function main() {
 
     // Quality switch: bloom and shadows on or off, at runtime.
     function setQuality(mode, persist) {
+        const changed = state.ready && mode !== state.quality;
         state.quality = mode;
         const cfg = QUALITY[mode];
         PAINT.scale = cfg.paintScale;
         museum.pxPerM = cfg.imagePxPerM;
         pace.level = 0;
-        pace.ceiling = 0;
+        pace.eased = pace.fine = false;
+        pace.fineAfter = 0;
+        pace.fineRest = 20;
+        // The works already on the walls take on the new quality too.
+        if (changed) museum.repaintAll();
         renderer.setPixelRatio(pixelRatio());
         reflection.enabled = cfg.reflections;
         for (const floor of world.floors) {
@@ -607,36 +616,74 @@ async function main() {
         resize();
     }
 
-    // The resolution follows the machine: when frames run late it drops a
-    // step, and it is tried again later, but never past a step that failed.
-    const pace = { level: 0, ceiling: 0, sum: 0, n: 0, late: 0, good: 0, hold: 0, fixed: false };
+    // Standing still, the view is always at full resolution: that is when one
+    // looks at the works. On the move, a machine that runs late may drop a
+    // little; it gets a fresh chance later, sooner if that goes well.
+    const pace = { level: 0, sum: 0, n: 0, late: 0, good: 0, patience: 5, rested: 0, moved: 0, eased: false, fixed: false, fine: false, fineAfter: 0, fineRest: 20 };
     function pixelRatio() {
-        return Math.min(window.devicePixelRatio || 1, QUALITY[state.quality].pixelRatio) * RES_STEPS[pace.level];
+        const screen = window.devicePixelRatio || 1;
+        if (pace.fine) return Math.max(screen, Math.min(screen * FINE, FINE_MAX));
+        return Math.min(screen, QUALITY[state.quality].pixelRatio) * (pace.eased ? RES_STEPS[pace.level] : 1);
     }
-    function setPace(level) {
-        pace.level = level;
-        pace.hold = 1.5;
-        pace.good = 0;
+    /** Touch screens are fine enough already, and Fast means fast. */
+    const mayBeFine = () => state.quality === 'high' && !window.matchMedia?.('(pointer: coarse)').matches && (window.devicePixelRatio || 1) < FINE_MAX;
+    function setFine(on) {
+        if (pace.fine === on) return;
+        pace.fine = on;
+        pace.sum = pace.n = pace.late = 0;
         renderer.setPixelRatio(pixelRatio());
         resize();
     }
-    function watchPace(dt, drawn) {
-        pace.hold = Math.max(0, pace.hold - dt);
-        if (!drawn || pace.fixed || pace.hold > 0 || dt > 0.25) { pace.sum = pace.n = pace.late = 0; return; }
+    function ease(on) {
+        if (pace.eased === on) return;
+        pace.eased = on;
+        renderer.setPixelRatio(pixelRatio());
+        resize();
+    }
+    /** Every frame: full resolution shortly after stopping, the learned step once really under way. */
+    function followPace(dt, moving) {
+        pace.moved = moving ? pace.moved + dt : 0;
+        pace.rested = moving ? 0 : pace.rested + dt;
+        if (pace.fixed) return ease(false);
+        if (pace.fineAfter > 0) pace.fineAfter -= dt;
+        // Tried while standing still, when a slow frame disturbs nobody, and kept if it holds.
+        else if (!pace.fine && pace.rested > (pace.level ? 4 : 0.7) && !museum.active && !museum.queue.length && mayBeFine()) setFine(true);
+        if (pace.rested > 0.18) ease(false);
+        else if (pace.moved > 0.25 && pace.level > 0) ease(true);
+    }
+    /** Every frame drawn on the move: is the machine keeping up? */
+    function watchPace(dt, counts) {
+        // Frames held up by works still being hung say nothing about the machine.
+        if (!counts || pace.fixed || dt > 0.25 || museum.active || museum.queue.length) { pace.sum = pace.n = pace.late = 0; return; }
         pace.sum += dt;
         pace.n += 1;
-        if (dt > 1 / 42) pace.late += 1;
-        if (pace.sum < 1) return;
-        // Judged by how many frames were late: one long hitch is no reason to blur the view.
-        const mean = pace.late > pace.n * 0.6 ? 1 : pace.sum / pace.n;
+        if (dt > 1 / 40) pace.late += 1;
+        if (pace.sum < 1.2) return;
+        const behind = pace.late > pace.n * (pace.fine ? 0.25 : 0.6);
         pace.sum = pace.n = pace.late = 0;
-        if (mean === 1 && pace.level < RES_STEPS.length - 1) {
-            pace.ceiling = pace.level + 1;
-            setPace(pace.level + 1);
-        } else if (mean < 1 / 56) {
-            pace.good += 1;
-            if (pace.good > 12 && pace.level > pace.ceiling) setPace(pace.level - 1);
-        } else pace.good = 0;
+        if (pace.fine) {
+            if (behind) {
+                setFine(false);
+                pace.fineAfter = pace.fineRest;
+                pace.fineRest = Math.min(600, pace.fineRest * 3);
+            }
+            return;
+        }
+        if (behind) {
+            // Tried again too soon: wait longer before the next attempt.
+            if (pace.good < 0) pace.patience = Math.min(60, pace.patience * 2);
+            pace.good = 0;
+            if (pace.level < RES_STEPS.length - 1) {
+                pace.level += 1;
+                pace.eased = false;
+                ease(true);
+            }
+        } else if (pace.level > 0 && ++pace.good > pace.patience) {
+            pace.level -= 1;
+            pace.good = -4;
+            pace.eased = false;
+            ease(true);
+        }
     }
 
     // Sizing.
@@ -655,7 +702,7 @@ async function main() {
         highlight.setSize(w, h);
         museum.setViewport(h * renderer.getPixelRatio(), camera.fov);
         world.forecourt.jets.material.uniforms.uScale.value = museum.pointScale;
-        world.forecourt.sky.setViewport(h * renderer.getPixelRatio());
+        world.forecourt.sky.setViewport(h * renderer.getPixelRatio(), w / h);
         requestRender();
     }
     window.addEventListener('resize', resize);
@@ -746,7 +793,9 @@ async function main() {
         // The camera moves on evened-out time, so one late frame is not a jump.
         smooth += (Math.min(dt, 0.05) - smooth) * 0.4;
         const t = now / 1000;
-        if (controls.update(smooth) || stepShowcase(smooth)) {
+        const walking = controls.update(smooth);
+        followPace(real, walking);
+        if (walking || stepShowcase(smooth)) {
             onPlayerMoved(false);
             state.needsRender = true;
         }
@@ -758,14 +807,13 @@ async function main() {
         if (visitors?.update(t, dt, controls.x, controls.z, frustum)) stirring = true;
         if (residents.update(t, dt, controls.x, controls.z, frustum)) stirring = true;
         if (stirring) state.needsRender = true;
-        // The night sky is worked out ahead of time, a little per frame, once
-        // the visit has settled (or at once, if night falls first).
-        if (mood.value > 0 || mood.target === 1 || now - state.enteredAt > 12000) {
-            if (sky.bake(renderer, 1, skySize()) || !state.skyShown) {
-                state.skyShown = sky.ready;
-                if (mood.value > 0) state.needsRender = true;
-            }
-        }
+        // Each sky is worked out ahead of time, a little per frame: at once the
+        // one that is needed, the other when the visit has settled.
+        const wanted = mood.value > 0 || mood.target === 1 ? 'night' : 'day';
+        if (!sky.ready(wanted)) {
+            sky.bake(renderer, wanted, 1, skySize());
+            state.needsRender = true;
+        } else if (now - state.enteredAt > 12000) sky.bake(renderer, wanted === 'day' ? 'night' : 'day', 1, skySize());
         if (highlight.update(t, dt)) state.needsRender = true;
         if (mood.target !== null) {
             mood.value += Math.sign(mood.target - mood.value) * Math.min(Math.abs(mood.target - mood.value), dt / 1.5);
@@ -779,7 +827,7 @@ async function main() {
         audio.update(dt, { x: controls.x, z: controls.z, yaw: controls.yaw, room: state.room, research: museum.research });
         if (!state.needsRender) wasDrawing = false;
         else if (!cardIsBehind()) {
-            watchPace((now - lastDrawn) / 1000, wasDrawing);
+            watchPace((now - lastDrawn) / 1000, wasDrawing && (walking || pace.fine));
             lastDrawn = now;
             wasDrawing = true;
             state.needsRender = false;
@@ -789,7 +837,7 @@ async function main() {
             // From the garden, with the doors shut, there is no floor to mirror.
             if (reflection.enabled && (state.room !== 'forecourt' || world.forecourt.doors.open > 0)) {
                 // Every other frame will do: a mirror image is held to the floor, not to the screen.
-                if (state.frames % 2 || !state.mirrored) reflection.render();
+                if (state.frames % (pace.eased ? 3 : 2) === 0 || !state.mirrored) reflection.render();
                 state.mirrored = true;
             } else state.mirrored = false;
             if (pipeline) pipeline.render();
@@ -878,10 +926,11 @@ async function main() {
     }
     const far = (id) => Math.hypot((ROOM_BY_ID[id].rect[0] + ROOM_BY_ID[id].rect[2]) / 2 - controls.x, (ROOM_BY_ID[id].rect[1] + ROOM_BY_ID[id].rect[3]) / 2 - controls.z);
     state.settle = drawNextRoom;
-    if (mood.value > 0) {
-        setProgress(0.6, 'Lighting the stars…');
+    {
+        const which = mood.value > 0 ? 'night' : 'day';
+        setProgress(0.6, which === 'night' ? 'Lighting the stars…' : 'Gathering the clouds…');
         const until = performance.now() + 6000;
-        while (sky.bake(renderer, 4, skySize()) && performance.now() < until) await wait(12);
+        while (sky.bake(renderer, which, 4, skySize()) && performance.now() < until) await wait(12);
     }
     state.ready = true;
 
@@ -911,7 +960,7 @@ async function main() {
     enter();
     if (arrival) {
         const { x, z, yaw } = startRoom.spawn;
-        controls.followPath([...ARRIVAL_PATH, { x, z }], { yaw, pitch: 0.04, speed: 5.8, lookAlong: true }).then(() => onPlayerMoved(true));
+        controls.followPath([...ARRIVAL_PATH, { x, z }], { yaw, pitch: 0.04, speed: 5.8, lookAlong: true, wait: 1.6, gaze: { pitch: ARRIVAL.pitch, until: 7.5 } }).then(() => onPlayerMoved(true));
     }
     // Visitors load after the first frames are on screen, and join one by one.
     const people = new Visitors({ scene, museum, world, nav, count: QUALITY[state.quality].visitors });

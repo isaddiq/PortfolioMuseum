@@ -283,6 +283,11 @@ export class Museum {
         this.pump();
     }
 
+    /** Paint every work on show again, nearest first (the quality changed). */
+    repaintAll() {
+        for (const slot of this.slots) if (slot.state === 'ready' || slot.state === 'loading') this.repaint(slot);
+    }
+
     pump() {
         if (!this.queue.length) return;
         const { x, z } = this.player;
@@ -486,7 +491,7 @@ export class Museum {
         const pal = this.wallPalette(pose.x, pose.z, accent);
         const mesh = this.addDecal(group, w, h, y, () => paint(pal), { persistent, glow: pal.dark ? 0.38 : 0 });
         const top = y + h / 2;
-        const washMat = wash ? this.addWash(group, w, h, top) : null;
+        const washMat = wash ? this.addWash(group, w, h, top, pal.dark) : null;
         if (lamp ?? wash) {
             group.updateMatrixWorld(true);
             this.lamps.push({
@@ -574,7 +579,7 @@ export class Museum {
             spanW = Math.max(spanW, lw);
         }
 
-        const washMat = wash ? this.addWash(group, spanW, top - bottom, top) : null;
+        const washMat = wash ? this.addWash(group, spanW, top - bottom, top, this.wallPalette(pose.x, pose.z).dark) : null;
         if (lamp) {
             group.updateMatrixWorld(true);
             const hood = group.localToWorld(new THREE.Vector3(0, top + 0.2, 0.27));
@@ -594,11 +599,13 @@ export class Museum {
     }
 
     /** A soft pool of light on the wall, brightest just under the lamp. */
-    addWash(group, w, h, top) {
+    addWash(group, w, h, top, dark = true) {
         const mat = new THREE.MeshBasicMaterial({
             map: this.washTexture, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
             opacity: 0.42, toneMapped: false
         });
+        // By day a pale wall is bright already: too much more and the lettering on it fades.
+        mat.userData.day = dark ? 0.42 : 0.16;
         this.world.themed.washes.push(mat);
         const ww = w * 1.55 + 0.7;
         const wh = h * 1.35 + 0.9;
@@ -1694,7 +1701,7 @@ export class Museum {
         const ring = new THREE.Mesh(new THREE.RingGeometry(3.05, 3.15, 128), ringMat);
         ring.rotation.x = -Math.PI / 2;
         ring.position.set(c.x, 0.165, c.z);
-        const emitterMat = this.holoMaterial(HOLO.clone().multiplyScalar(1.6), 0.9);
+        const emitterMat = this.holoMaterial(HOLO.clone().multiplyScalar(0.75), 0.9);
         const emitter = new THREE.Mesh(new THREE.RingGeometry(0.35, 0.8, 64), emitterMat);
         emitter.rotation.x = -Math.PI / 2;
         emitter.position.set(c.x, 0.166, c.z);
@@ -1773,7 +1780,7 @@ export class Museum {
 
         const meshes = [];
         const coauthors = [];
-        const sphereGeo = new THREE.SphereGeometry(1, 32, 20);
+        const sphereGeo = new THREE.SphereGeometry(1, 56, 36);
         const selfMat = new THREE.MeshStandardMaterial({ color: '#e8c27a', roughness: 0.22, metalness: 0.85, emissive: '#5a400c', emissiveIntensity: 0.6 });
         const self = new THREE.Mesh(sphereGeo, selfMat);
         self.scale.setScalar(0.34);
@@ -1787,7 +1794,7 @@ export class Museum {
         const positions = new Map();
         const golden = Math.PI * (3 - Math.sqrt(5));
         const n = authors.length;
-        const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 8);
+        const rodGeo = new THREE.CylinderGeometry(1, 1, 1, 14);
         const rodMat = new THREE.MeshStandardMaterial({ color: '#d8cfbf', roughness: 0.35, metalness: 0.7 });
         const up = new THREE.Vector3(0, 1, 0);
         const dirs = [];
@@ -1799,7 +1806,7 @@ export class Museum {
             positions.set(author.name, pos);
             for (const alias of author.aliases || []) positions.set(alias, pos);
             const color = COUNTRY_COLORS[author.country] || '#a3a3a3';
-            const mat = new THREE.MeshStandardMaterial({ color, roughness: 0.3, metalness: 0.2, emissive: color, emissiveIntensity: 0.35 });
+            const mat = new THREE.MeshPhysicalMaterial({ color, roughness: 0.28, metalness: 0.15, clearcoat: 1, clearcoatRoughness: 0.06, emissive: color, emissiveIntensity: 0.18, envMapIntensity: 1.5 });
             const node = new THREE.Mesh(sphereGeo, mat);
             node.scale.setScalar(0.07 + 0.028 * Math.min(author.papers, 12));
             node.position.copy(pos);
@@ -1819,7 +1826,8 @@ export class Museum {
             const smat = new THREE.SpriteMaterial({ color: '#ffffff', transparent: true, depthWrite: false, toneMapped: false });
             const sprite = new THREE.Sprite(smat);
             const big = author.papers >= 3;
-            sprite.scale.set(big ? 1.05 : 0.8, big ? 0.26 : 0.2, 1);
+            sprite.scale.set(big ? 1.05 : 0.9, big ? 0.2625 : 0.225, 1);
+            sprite.renderOrder = 4;      // names over the lines, never under them
             sprite.position.copy(pos).add(new THREE.Vector3(0, node.scale.x + 0.16, 0));
             net.add(sprite);
             const affiliation = author.university || author.Industry || '';
@@ -1846,13 +1854,13 @@ export class Museum {
         for (const { a, b } of pairs.values()) pts.push(a, b);
         if (pts.length) {
             const lines = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(pts),
-                new THREE.LineBasicMaterial({ color: new THREE.Color(1.1, 0.75, 1.3), transparent: true, opacity: 0.35, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+                new THREE.LineBasicMaterial({ color: new THREE.Color(1.1, 0.75, 1.3), transparent: true, opacity: 0.22, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
             lines.userData.noPick = true;
             net.add(lines);
         }
 
         // Sparks travelling out along every rod: one instanced draw call.
-        const sparks = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), this.holoMaterial(new THREE.Color(2.4, 2.0, 1.2), 1, { side: THREE.FrontSide }), n);
+        const sparks = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 16, 12), this.holoMaterial(new THREE.Color(1.9, 1.5, 0.8), 1, { side: THREE.FrontSide }), n);
         sparks.userData.noPick = true;
         sparks.frustumCulled = false;
         net.add(sparks);
@@ -1860,6 +1868,7 @@ export class Museum {
         const selfTag = new THREE.SpriteMaterial({ color: '#ffffff', transparent: true, depthWrite: false, toneMapped: false });
         const selfSprite = new THREE.Sprite(selfTag);
         selfSprite.scale.set(1.4, 0.35, 1);
+        selfSprite.renderOrder = 5;
         selfSprite.position.set(0, 0.62, 0);
         net.add(selfSprite);
         this.addSlot(selfTag, () => art.paintCollabLabel(profile.name, `${collaborations.center?.university || ''}`, '#e8c27a'), centre, { placeholder: '#ffffff' });
@@ -1924,22 +1933,41 @@ export class Museum {
 
         // Dark glass sphere with a bright rim. It writes depth, so the far
         // side's dots, pins and arcs stay hidden behind it.
-        const shell = new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 72, 48), new THREE.ShaderMaterial({
-            uniforms: { uOpacity: { value: 0 }, uFill: { value: new THREE.Color('#03161e') }, uRim: { value: HOLO.clone().multiplyScalar(0.9) } },
+        const shell = new THREE.Mesh(new THREE.SphereGeometry(R * 0.985, 128, 80), new THREE.ShaderMaterial({
+            uniforms: { uOpacity: { value: 0 }, uFill: { value: new THREE.Color('#03161e') }, uRim: { value: HOLO.clone().multiplyScalar(0.55) }, uGlow: { value: HOLO.clone() }, uMap: { value: null }, uMapped: { value: 0 }, uTime: { value: 0 } },
             vertexShader: `
-                varying vec3 vN; varying vec3 vV;
+                varying vec3 vN; varying vec3 vV; varying vec3 vP;
                 void main() {
+                    vP = position;
                     vec4 mv = modelViewMatrix * vec4(position, 1.0);
                     vN = normalize(normalMatrix * normal);
                     vV = normalize(-mv.xyz);
                     gl_Position = projectionMatrix * mv;
                 }`,
             fragmentShader: `
-                uniform float uOpacity; uniform vec3 uFill; uniform vec3 uRim;
-                varying vec3 vN; varying vec3 vV;
+                uniform float uOpacity; uniform vec3 uFill; uniform vec3 uRim; uniform vec3 uGlow;
+                uniform sampler2D uMap; uniform float uMapped; uniform float uTime;
+                varying vec3 vN; varying vec3 vV; varying vec3 vP;
                 void main() {
                     float f = 1.0 - max(dot(normalize(vN), normalize(vV)), 0.0);
                     vec3 col = uFill + uRim * pow(f, 3.0);
+                    if (uMapped > 0.0) {
+                        // Land, coastlines and borders from the map; the coast is a line of even width on the screen.
+                        vec3 p = normalize(vP);
+                        float u = atan(p.x, p.z) / 6.2831853 + 0.5;
+                        float v = asin(clamp(p.y, -1.0, 1.0)) / 3.14159265 + 0.5;
+                        float w = fract(u + 0.5);
+                        vec2 gx = vec2(abs(dFdx(u)) < abs(dFdx(w)) ? dFdx(u) : dFdx(w), dFdx(v));
+                        vec2 gy = vec2(abs(dFdy(u)) < abs(dFdy(w)) ? dFdy(u) : dFdy(w), dFdy(v));
+                        float m = textureGrad(uMap, vec2(u, v), gx, gy).r;
+                        float aa = max(fwidth(m), 0.02);
+                        float land = smoothstep(0.36 - aa, 0.36 + aa, m);
+                        float coast = land * (1.0 - smoothstep(0.62, 0.62 + aa, m)) + 0.45 * (1.0 - land) * smoothstep(0.03, 0.3, m);
+                        float border = land * (1.0 - smoothstep(0.86, 0.97, m)) * (1.0 - coast);
+                        float sweep = exp(-pow((v - fract(uTime * 0.12)) * 12.0, 2.0));
+                        float face = smoothstep(1.0, 0.55, f);
+                        col += uGlow * uMapped * (land * (0.17 + 0.13 * sweep + 0.10 * (1.0 - face)) + coast * 0.85 * face + border * 0.28 * face);
+                    }
                     gl_FragColor = vec4(col, (0.72 + 0.28 * f) * uOpacity);
                     #include <colorspace_fragment>
                 }`,
@@ -1947,6 +1975,13 @@ export class Museum {
         }));
         shell.renderOrder = -2;
         spin.add(shell);
+        new THREE.TextureLoader().loadAsync('assets/museum/textures/earth-land.webp').then((map) => {
+            map.anisotropy = this.maxAniso;
+            map.wrapS = THREE.RepeatWrapping;
+            shell.material.uniforms.uMap.value = map;
+            shell.material.uniforms.uMapped.value = 1;
+            this.requestRender();
+        }).catch(() => { dotMat.uniforms.uColor.value.copy(HOLO); });
 
         // Land dots; high latitudes are thinned so the poles don't pile up.
         const pos = [];
@@ -1978,7 +2013,7 @@ export class Museum {
         const dotMat = new THREE.ShaderMaterial({
             uniforms: {
                 uTime: { value: 0 }, uReveal: { value: 0 }, uScale: { value: this.pointScale },
-                uColor: { value: HOLO.clone().multiplyScalar(1.3) }, uSize: { value: ((Math.PI * 2 * R) / 240) * 1.05 }, uRadius: { value: R }
+                uColor: { value: HOLO.clone().multiplyScalar(0.34) }, uSize: { value: ((Math.PI * 2 * R) / 240) * 0.62 }, uRadius: { value: R }
             },
             vertexShader: `
                 uniform float uTime; uniform float uReveal; uniform float uScale; uniform float uSize; uniform float uRadius;
@@ -2182,6 +2217,7 @@ export class Museum {
                 root.scale.setScalar(0.7 + 0.3 * visible);
                 dotMat.uniforms.uReveal.value = visible;
                 dotMat.uniforms.uTime.value = this.calm ? 2.0 : t;
+                shell.material.uniforms.uTime.value = dotMat.uniforms.uTime.value;
                 shell.material.uniforms.uOpacity.value = visible;
                 const k = clamp((visible - 0.35) / 0.65, 0, 1);
                 const flicker = this.calm ? 1 : 0.94 + 0.06 * Math.sin(t * 17.0) * Math.sin(t * 5.3);

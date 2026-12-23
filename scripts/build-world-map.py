@@ -1,12 +1,16 @@
 """
-Builds the dotted world map shown by the hologram projector in the
-Activities gallery (Gallery VIII).
+Builds the world map shown by the hologram projector in the Activities
+gallery (Gallery VIII): a glowing dot grid, and a fine map of coastlines and
+borders for the surface of the globe. Needs Pillow (pip install Pillow).
 
     python scripts/build-world-map.py
 
 Reads   Natural Earth land outlines (world-atlas land-110m TopoJSON, public
-        domain), downloaded from jsdelivr
+        domain), downloaded from jsdelivr, and the finer 1:50m land, lakes
+        and borders from the Natural Earth repository
 Writes  data/world-dots.json   {step, cols, rows, runs}
+        assets/museum/textures/earth-land.webp   land white, borders grey;
+        slightly soft edges, from which the museum draws a crisp coastline
 
 `runs[r]` lists [start, length] pairs of land cells in row r (row 0 is the
 north edge at 90 N, column 0 is 180 W); each cell is `step` degrees square.
@@ -22,6 +26,9 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "data" / "world-dots.json"
 SOURCE = "https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/land-110m.json"
 STEP = 1.5
+FINE = "https://raw.githubusercontent.com/nvkelso/natural-earth-vector/master/geojson/ne_50m_{}.geojson"
+MAP_OUT = ROOT / "assets" / "museum" / "textures" / "earth-land.webp"
+MAP_W = 3072
 
 
 def decode_arcs(topo):
@@ -107,5 +114,37 @@ def build():
     print(f"{cells} land cells -> {OUT.relative_to(ROOT).as_posix()}")
 
 
+def build_map():
+    from PIL import Image, ImageDraw, ImageFilter
+
+    def features(name):
+        with urllib.request.urlopen(FINE.format(name)) as response:
+            return [f["geometry"] for f in json.load(response)["features"] if f["geometry"]]
+
+    w, h = MAP_W * 2, MAP_W          # drawn at twice the size, then reduced
+    image = Image.new("L", (w, h), 0)
+    draw = ImageDraw.Draw(image)
+
+    def px(ring):
+        return [((p[0] + 180) / 360 * w, (90 - p[1]) / 180 * h) for p in ring]
+
+    def fill(name, land, water):
+        for g in features(name):
+            for poly in g["coordinates"] if g["type"] == "MultiPolygon" else [g["coordinates"]]:
+                draw.polygon(px(poly[0]), fill=land)
+                for hole in poly[1:]:
+                    draw.polygon(px(hole), fill=water)
+
+    fill("land", 255, 0)
+    fill("lakes", 0, 255)
+    for g in features("admin_0_boundary_lines_land"):
+        for line in g["coordinates"] if g["type"] == "MultiLineString" else [g["coordinates"]]:
+            draw.line(px(line), fill=165, width=5)
+    image = image.resize((MAP_W, MAP_W // 2), Image.LANCZOS).filter(ImageFilter.GaussianBlur(1.1))
+    image.save(MAP_OUT, quality=82, method=6)
+    print(f"{MAP_OUT.stat().st_size // 1024} KB -> {MAP_OUT.relative_to(ROOT).as_posix()}")
+
+
 if __name__ == "__main__":
     build()
+    build_map()

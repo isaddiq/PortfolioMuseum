@@ -377,10 +377,20 @@ export function surfaceMaterial(name, opts = {}) {
     mat.onBeforeCompile = (shader) => {
         Object.assign(shader.uniforms, uniforms);
         shader.vertexShader = shader.vertexShader
-            .replace('#include <common>', '#include <common>\nvarying vec3 vTriPos;\nvarying vec3 vTriN;')
+            .replace('#include <common>', '#include <common>\nattribute vec3 aHalf;\nvarying vec3 vTriPos;\nvarying vec3 vTriN;\nvarying vec3 vBoxP;\nvarying vec3 vBoxH;\nvarying vec3 vBoxX;\nvarying vec3 vBoxY;\nvarying vec3 vBoxZ;')
             .replace('#include <begin_vertex>', `#include <begin_vertex>
                 vec4 triP = vec4(transformed, 1.0);
                 vec3 triN = objectNormal;
+                mat3 boxM = mat3(1.0);
+                #ifdef USE_INSTANCING
+                    boxM = mat3(instanceMatrix);
+                #endif
+                vec3 boxS = vec3(length(boxM[0]), length(boxM[1]), length(boxM[2]));
+                vBoxP = transformed * boxS;
+                vBoxH = aHalf * boxS;
+                vBoxX = normalMatrix * boxM[0] / boxS.x;
+                vBoxY = normalMatrix * boxM[1] / boxS.y;
+                vBoxZ = normalMatrix * boxM[2] / boxS.z;
                 #ifdef USE_INSTANCING
                     triP = instanceMatrix * triP;
                     triN = mat3(instanceMatrix) * triN;
@@ -396,6 +406,11 @@ export function surfaceMaterial(name, opts = {}) {
                 uniform float uTriRough;
                 varying vec3 vTriPos;
                 varying vec3 vTriN;
+                varying vec3 vBoxP;
+                varying vec3 vBoxH;
+                varying vec3 vBoxX;
+                varying vec3 vBoxY;
+                varying vec3 vBoxZ;
                 vec3 triBump(vec3 surfPos, vec3 surfNorm, float h) {
                     vec3 sx = dFdx(surfPos);
                     vec3 sy = dFdy(surfPos);
@@ -419,6 +434,14 @@ export function surfaceMaterial(name, opts = {}) {
             .replace('#include <roughnessmap_fragment>', `#include <roughnessmap_fragment>
                 roughnessFactor = clamp(roughnessFactor * (1.0 + uTriRough * (0.5 - triH) * 2.0), 0.04, 1.0);`)
             .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>
+                // A box's edges are eased over: the shading turns there, and catches the light.
+                float boxMin = min(vBoxH.x, min(vBoxH.y, vBoxH.z));
+                if (boxMin > 0.0008) {
+                    float ease = min(0.0032, boxMin * 0.45);
+                    vec3 near = max(vec3(0.0), 1.0 - (vBoxH - abs(vBoxP)) / ease);
+                    near *= near * step(near, vec3(0.97)) * sign(vBoxP) * 0.8;
+                    normal = normalize(normal + near.x * normalize(vBoxX) + near.y * normalize(vBoxY) + near.z * normalize(vBoxZ));
+                }
                 normal = triBump(-vViewPosition, normal, triH * uTriBump * triFade);`);
     };
     mat.customProgramCacheKey = () => `tri-${physical ? 'p' : 's'}`;

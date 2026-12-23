@@ -11,7 +11,7 @@ import * as art from './art.js';
 import { clamp } from './util.js';
 import {
     lin, sstep, easeOut, minJerk, mix, setInst, boxes, flush, part, WHITE,
-    liveCanvas, cardSign, roundRect, accentGlow, boxEdges, bezier, figures, trees, softBox, groundShadow
+    liveCanvas, cardSign, roundRect, accentGlow, boxEdges, bezier, figures, people, walkers, particles, settle, trees, softBox, groundShadow
 } from './demo-kit.js';
 import { surfaceMaterial as surf, surfaceVariant } from './surfaces.js';
 
@@ -93,13 +93,57 @@ export function buildBIM({ root, mats, accent, inst }) {
         .forEach(([x, y, z, w, h, d, axis, side], n) => add({ cls: 'IfcWall', type: 'PARAPET', set: 'slab', name: `Roof parapet P-${side}`, level: 3, pos: [x, y, z], size: [w, h, d], mode: 'wipe', axis, t0: 15.0 + n * 0.12, dur: 0.5, external: true }));
     add({ cls: 'IfcUnitaryEquipment', type: 'AIRHANDLER', set: 'equip', name: 'Rooftop air-handling unit', level: 3, pos: [0.14, 0.055 + 3 * FH + 0.025, -0.2], size: [0.16, 0.05, 0.12], mode: 'drop', t0: 15.6, dur: 0.8 });
 
-    const sets = { conc: mats.concrete, slab: mats.precast, wall: mats.brickwall, glass: mats.curtain, equip: mats.grille, door: mats.timber };
+    // Clear glass: one looks into the building, not at it.
+    const glazing = new THREE.MeshPhysicalMaterial({ color: '#cfe4ec', roughness: 0.04, transparent: true, opacity: 0.16, clearcoat: 1, clearcoatRoughness: 0.02, envMapIntensity: 2.4, depthWrite: false });
+    const sets = { conc: mats.concrete, slab: mats.precast, wall: mats.brickwall, glass: glazing, equip: mats.grille, door: mats.timber };
     // Context, as a model maker would build it: a paved forecourt, lawn, trees and people.
     part(new THREE.BoxGeometry(1.0, 0.004, 0.7), mats.tiles, root, 0, 0.002, cz);
     part(new THREE.BoxGeometry(1.2, 0.003, 0.84), mats.grass, root, 0, 0.0015, -0.13);
     trees(root, [[-0.55, 0.2, 1], [-0.56, -0.44, 1.15], [0.55, -0.46, 0.9], [0.56, 0.16, 1.05], [-0.48, -0.02, 0.8]], mats);
-    figures(root, [[0.2, 0.2, 2.8], [0.25, 0.17, -2.4], [-0.3, 0.22, 0.4], [0.45, 0.02, 1.6, 0.95], [-0.42, 0.12, -0.8]], mats.figure);
+    people(root, [[0.2, 0.2, 2.8], [0.25, 0.17, -2.4]], mats.people);
+    const passers = walkers(root, [
+        { path: [[-0.45, 0.16], [0.02, 0.2], [0.44, 0.15], [0.46, -0.1], [0.44, -0.42], [0, -0.44], [-0.44, -0.42], [-0.46, -0.1]], speed: 0.05 },
+        { path: [[-0.46, 0.1], [-0.45, -0.3], [-0.2, -0.435], [0.3, -0.435], [0.455, -0.2], [0.455, 0.1], [0.1, 0.165], [-0.3, 0.17]], speed: 0.043, start: 0.45 },
+        { path: [[-0.3, 0.205], [-0.05, 0.165], [0.1, 0.13]], back: true, speed: 0.036, start: 0.2 }
+    ], { seed: 1, y: 0.004 });
+    const dust = particles(root, { max: 220, size: 0.08 });
+    // One card per class, for the tour of the semantic model.
+    const tour = ['IfcSlab', 'IfcColumn', 'IfcWall', 'IfcCurtainWall'].map((cls) => {
+        const n = els.filter((e) => e.cls === cls).length;
+        const card = new THREE.Sprite(new THREE.SpriteMaterial({ map: cardSign(cls, `${n} elements · ${BIM_CLASS[cls].pset}`, BIM_CLASS[cls].color), transparent: true, opacity: 0, depthWrite: false, depthTest: false, toneMapped: false }));
+        card.scale.set(0.4, 0.4 / 4.06, 1);
+        card.position.set(0, 0.075, 0.3);
+        card.renderOrder = 6;
+        card.userData.noPick = true;
+        root.add(card);
+        return { cls, card };
+    });
     const bimShadow = groundShadow(root, 0, cz, 0.8, 0.52, 0.4, 0.0045);
+    // Once its walls are up, each floor is furnished, lit and moved into.
+    const lampMat = new THREE.MeshBasicMaterial({ color: new THREE.Color(1.25, 1.08, 0.8), toneMapped: false });
+    const floors = [0, 1, 2].map((L) => {
+        const g = new THREE.Group();
+        g.position.y = 0.055 + L * FH;
+        root.add(g);
+        const spots = [[-0.22, -0.02], [0, -0.04], [0.22, -0.02], [0.02, -0.22], [0.22, -0.22]].slice(L === 0 ? 3 : 0);
+        const tops = boxes(spots.length, mats.timber, g);
+        const legs = boxes(spots.length * 2, mats.dark, g);
+        const seats = boxes(spots.length, mats.warm, g, softBox(1, 1, 1, 0.2));
+        const screens = boxes(spots.length, mats.dark, g);
+        spots.forEach(([x, z], i) => {
+            setInst(tops, i, x, 0.045, z, 0.1, 0.004, 0.05);
+            for (const s of [0, 1]) setInst(legs, i * 2 + s, x + (s ? 0.044 : -0.044), 0.022, z, 0.004, 0.044, 0.044);
+            setInst(seats, i, x - 0.012, 0.018, z + 0.044, 0.026, 0.036, 0.026, 0.3 * (i % 3 - 1));
+            setInst(screens, i, x + 0.012, 0.062, z - 0.012, 0.036, 0.022, 0.003);
+        });
+        const lamps = boxes(3, lampMat, g);
+        lamps.userData.noShadow = true;
+        [-0.22, 0, 0.22].forEach((x, i) => setInst(lamps, i, x, FH - 0.024, -0.06, 0.13, 0.003, 0.012));
+        flush(tops, legs, seats, screens, lamps);
+        people(g, L === 0 ? [[0.17, 0.0, -0.4, 0.95], [-0.05, -0.05, 1.9, 0.95], [-0.24, -0.04, 0.6, 0.92]] : [[-0.1 + L * 0.03, 0.03, 0.3 + L, 0.95], [0.12, -0.12, 2.4 * L, 0.95]], mats.people, { seed: L * 2 + 1 });
+        g.visible = false;
+        return g;
+    });
     const meshes = {};
     for (const [name, mat] of Object.entries(sets)) {
         const list = els.filter((e) => e.set === name);
@@ -119,9 +163,20 @@ export function buildBIM({ root, mats, accent, inst }) {
     return {
         render(t) {
             const cls = sstep(16.6, 17.6, t) * (1 - sstep(22.6, 23.6, t));
+            // The storeys draw apart to show what is inside, and close again.
+            const apart = minJerk(lin(17.2, 18.5, t)) * (1 - minJerk(lin(22.0, 23.2, t))) * 0.05;
+            const lift = (level) => Math.max(0, level) * apart;
+            // The tour: one class after another steps forward, the others back.
+            const step = (t - 18.3) / 0.95;
+            const focus = tour.map((_, i) => sstep(i - 0.05, i + 0.2, step) * (1 - sstep(i + 0.85, i + 1.05, step)));
+            const touring = Math.max(...focus);
+            tour.forEach((c, i) => { c.card.material.opacity = focus[i]; c.card.visible = focus[i] > 0.01; });
+            passers.update(t, 1 - 0.999 * sstep(25.2, 26, t));
+            dust.clear();
             bimShadow.material.opacity = 0.42 * easeOut(lin(2, 7, t)) * (1 - sstep(24.5, 26.2, t));
             els.forEach((e, i) => {
-                const p = easeOut(lin(e.t0, e.t0 + e.dur, t));
+                const p = e.mode === 'drop' ? settle(lin(e.t0, e.t0 + e.dur, t)) : e.mode === 'grow' ? minJerk(lin(e.t0, e.t0 + e.dur, t)) : easeOut(lin(e.t0, e.t0 + e.dur, t));
+                if (e.mode === 'drop') dust.burst(e.pos[0], e.pos[1] - e.size[1] / 2, e.pos[2], t - e.t0 - e.dur * 0.62, { count: e.set === 'slab' ? 46 : 16, w: e.size[0], d: e.size[2], life: 1.1, speed: 0.07, rise: 0.035, id: i, strength: 0.4 });
                 const order = 1 - i / els.length;   // the last placed leaves first
                 const out = sstep(OUT + order * 1.8, OUT + order * 1.8 + 0.5, t);
                 const q = p * (1 - out);
@@ -132,19 +187,28 @@ export function buildBIM({ root, mats, accent, inst }) {
                     setInst(e.mesh, e.idx, x, y, z, 0, 0, 0);
                     return;
                 }
+                e.up = lift(e.level);
+                y += e.up;
                 if (e.mode === 'rise') y = e.pos[1] - (1 - q) * sy;
-                else if (e.mode === 'grow') { sy *= q; y = e.base + sy / 2; }
-                else if (e.mode === 'drop') y += (1 - q) * 0.16;
+                else if (e.mode === 'grow') { sy *= q; y = e.base + e.up + sy / 2; }
+                else if (e.mode === 'drop') y += (1 - q) * 0.22;
                 else if (e.axis === 'x') sx *= q;
                 else sz *= q;
                 setInst(e.mesh, e.idx, x, y, z, sx, sy, sz);
                 if (i === inst.selected) _c.copy(hot);
-                else _c.copy(WHITE).lerp(classColors[e.cls], cls);
+                else {
+                    _c.copy(WHITE).lerp(classColors[e.cls], cls);
+                    if (touring > 0.01) {
+                        const i2 = tour.findIndex((c) => c.cls === e.cls);
+                        const own = i2 < 0 ? 0 : focus[i2];
+                        _c.multiplyScalar(mix(1, mix(0.5, 1.45, own), touring));
+                    }
+                }
                 e.mesh.setColorAt(e.idx, _c);
             });
             curtains.forEach((e, c) => {
                 const [w, h] = e.size;
-                const y = e.pos[1];
+                const y = e.pos[1] + (e.up || 0);
                 const z = e.pos[2] + 0.006;
                 for (let m = 0; m < MULL; m++) {
                     const f = m / (MULL - 1);
@@ -154,6 +218,16 @@ export function buildBIM({ root, mats, accent, inst }) {
                 const tw = w * (e.q || 0);
                 setInst(mullions, c * (MULL + 1) + MULL, -w / 2 + tw / 2, y - h * 0.18, z, tw, tw > 0.002 ? 0.006 : 0, tw > 0.002 ? 0.008 : 0);
             });
+            // In the semantic view the glass takes its class colour, so it shows more.
+            // While the tour is on another class, the glass all but clears.
+            glazing.opacity = mix(0.16 + 0.24 * cls, mix(0.06, 0.6, focus[3]), touring);
+            floors.forEach((g, L) => {
+                const k = easeOut(lin(13.0 + L * 0.9, 13.7 + L * 0.9, t)) * (1 - sstep(OUT - 0.4, OUT, t));
+                g.visible = k > 0.01;
+                g.scale.set(1, Math.max(k, 0.01), 1);
+                g.position.y = 0.055 + L * FH + lift(L);
+            });
+            dust.commit();
             flush(...Object.values(meshes), mullions);
         },
         pick(hit) {
@@ -307,7 +381,14 @@ export function buildInformatics({ root, mats, accent }) {
     groundShadow(root, -0.38, 0.1, 0.11, 0.05, 0.5, 0.0205);
     groundShadow(root, B.x, B.z, B.w, B.d, 0.35, 0.0205);
     trees(root, [[-0.585, 0.24, 0.8], [0.585, 0.24, 0.9], [-0.59, -0.5, 1], [0.59, -0.5, 0.85], [0.0, 0.25, 0.7]], mats);
-    figures(root, [[-0.04, -0.06, 1.2, 0.95], [0.13, -0.03, -2.1], [0.36, -0.03, 2.6], [-0.3, 0.06, 0.2]], mats.figure);
+    people(root, [[0.36, -0.03, 2.6]], mats.people, { site: true });
+    const crew = walkers(root, [
+        { path: [[-0.3, 0.06], [-0.05, 0.03], [0.14, -0.02], [0.05, -0.08], [-0.15, -0.05]], speed: 0.045 },
+        { path: [[0.02, -0.12], [0.06, -0.3], [0.03, -0.42], [0.1, -0.3], [0.12, -0.08]], speed: 0.04, start: 0.4 },
+        { path: [[-0.43, -0.1], [-0.43, -0.38], [-0.2, -0.42], [-0.42, -0.2]], speed: 0.038, start: 0.7 }
+    ], { site: true, y: 0.02 });
+    const dust = particles(root, { max: 200, size: 0.075, color: '#b89f7c' });
+    const sparks = particles(root, { max: 120, size: 0.02, color: '#ffb84d', sparks: true });
     const truckU = (t) => {
         if (t < 1.6) return gateU;
         if (t < 14.5) return gateU + minJerk(lin(1.6, 14.5, t));
@@ -457,6 +538,27 @@ export function buildInformatics({ root, mats, accent }) {
                 FRAME.forEach(([fx, fz], k) => setInst(frame, i * FRAME.length + k, B.x + fx, y0 + (B.lh * g * 0.86) / 2, B.z + fz, 0.014 * on, B.lh * g * 0.86, 0.014 * on));
                 setInst(slabEdges, i, B.x, y0 + B.lh * g - 0.004 * g, B.z, B.w * on, 0.008 * g, B.d * on);
             });
+            crew.update(t);
+            // Each lift lands in a little dust; then the steel is welded in.
+            dust.clear();
+            sparks.clear();
+            placed.forEach((p, i) => {
+                dust.burst(B.x, 0.03 + i * B.lh, B.z, t - p, { count: 26, w: B.w, d: B.d, speed: 0.06, rise: 0.03, id: i, strength: 0.4 });
+                for (let k = 0; k < 7; k++) {
+                    const [fx, fz] = FRAME[(k * 3 + i) % FRAME.length];
+                    sparks.burst(B.x + fx, 0.03 + (i + 1) * B.lh, B.z + fz, t - p - 0.8 - k * 0.16, { life: 0.5, count: 14, w: 0.002, d: 0.002, speed: 0.09, rise: 0.045, fall: 0.35, id: i * 9 + k, strength: 1 });
+                }
+            });
+            // The lorry trails dust while it is under way.
+            for (let k = 0; k < 9; k++) {
+                const at = Math.floor(t * 8 - k) / 8;
+                if (at < 0) continue;
+                const a = laneAt(truckU(at));
+                const pace = Math.abs(truckU(at + 0.05) - truckU(at - 0.05)) * laneLen * 10;
+                if (pace > 0.03) dust.burst(a.p.x, 0.024, a.p.z, t - at, { life: 1.1, count: 5, w: 0.03, d: 0.03, speed: 0.03, rise: 0.03, id: at * 8, strength: Math.min(0.3, pace) });
+            }
+            dust.commit();
+            sparks.commit();
             const deck = 0.026 + placed.reduce((sum, p, i) => sum + B.lh * easeOut(lin(p, p + 0.7, t)) * (1 - sstep(24.6 + (5 - i) * 0.12, 25.2 + (5 - i) * 0.12, t)), 0);
             const up = deck > 0.03 ? 1 : 0;
             setInst(rails, 0, B.x, deck + 0.012, B.z - B.d / 2, B.w * up, 0.0025, 0.0025);
@@ -693,7 +795,25 @@ export function buildRobot({ root, mats, accent, inst }) {
     part(new THREE.CylinderGeometry(0.008, 0.008, 0.008, 16), new THREE.MeshStandardMaterial({ color: '#c62828', roughness: 0.4 }), cab, 0.03, 0.09, 0.044).rotation.x = Math.PI / 2;
     const cablePath = new THREE.CatmullRomCurve3([new THREE.Vector3(-0.47, 0.004, -0.39), new THREE.Vector3(-0.3, 0.004, -0.3), new THREE.Vector3(-0.12, 0.004, -0.2), new THREE.Vector3(-0.05, 0.004, -0.17)]);
     part(new THREE.TubeGeometry(cablePath, 32, 0.004, 6), mats.rubber, root);
-    figures(root, [[-0.3, -0.44, 0.9]], mats.figure);
+    people(root, [[-0.36, -0.42, 0.9]], mats.people, { site: true });
+    const visitor = walkers(root, [{ path: [[0.2, -0.48], [0.46, -0.44], [0.53, -0.2], [0.55, 0.0], [0.5, -0.2], [0.42, -0.42]], speed: 0.04 }], { site: true, seed: 1 });
+    const dust = particles(root, { max: 60, size: 0.055, color: '#c79a80' });
+    // Where the next brick belongs, shown before it gets there.
+    const ghostMat = new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.2), transparent: true, opacity: 0.3, depthWrite: false, toneMapped: false });
+    const ghost = part(new THREE.BoxGeometry(...BRICK), ghostMat, root);
+    const ghostEdge = new THREE.LineSegments(new THREE.EdgesGeometry(ghost.geometry), new THREE.LineBasicMaterial({ color: accent.clone().multiplyScalar(1.6), transparent: true, toneMapped: false }));
+    ghost.add(ghostEdge);
+    ghost.userData.noShadow = ghostEdge.userData.noShadow = true;
+    // The tool's camera light, measuring the brick before the jaws close.
+    const scanMat = new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.5), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const scanLine = part(new THREE.PlaneGeometry(0.07, 0.004), scanMat, root);
+    scanLine.rotation.x = -Math.PI / 2;
+    const scanSheetGeo = new THREE.BufferGeometry();
+    scanSheetGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(9), 3));
+    const scanSheet = new THREE.Mesh(scanSheetGeo, scanMat);
+    scanSheet.frustumCulled = false;
+    root.add(scanSheet);
+    scanLine.userData.noShadow = scanSheet.userData.noShadow = true;
     groundShadow(root, BASE.x, BASE.z, 0.2, 0.2, 0.5);
     groundShadow(root, -0.5, -0.42, 0.12, 0.08, 0.5);
     part(new THREE.CylinderGeometry(0.09, 0.1, 0.05, 32), mats.dark, root, BASE.x, 0.025, BASE.z);
@@ -829,6 +949,30 @@ export function buildRobot({ root, mats, accent, inst }) {
             const planning = !tail && u < 0.9;
             lampAmber.material.color.setRGB(1.6, 1.0, 0.2).multiplyScalar(planning ? 0.6 + 0.4 * Math.sin(t * 14) : 0.1);
             lampGreen.material.color.setRGB(0.3, 1.5, 0.55).multiplyScalar(!planning && hum > 0.03 ? 1 : 0.1);
+            visitor.update(t);
+            dust.clear();
+            for (let i = 0; i < 6; i++) {
+                const w = wallSlot(i);
+                dust.burst(w.x, w.y - BRICK[1] / 2, w.z, t - i * P - 5.38, { count: 18, w: BRICK[0], d: BRICK[2], speed: 0.05, rise: 0.02, life: 0.8, id: i, strength: 0.45 });
+            }
+            dust.commit();
+            const aim = wallSlot(n);
+            ghost.position.copy(aim);
+            ghost.visible = !tail && u < 5.4;
+            const near = u < 4.9 ? 1 : 1 - lin(4.9, 5.4, u);
+            ghostMat.opacity = lin(0.2, 0.8, u) * near * (0.16 + 0.07 * Math.sin(t * 4));
+            ghostEdge.material.opacity = lin(0.2, 0.8, u) * near * 0.9;
+            const scan = tail ? 0 : lin(1.7, 1.9, u) * (1 - lin(2.5, 2.65, u));
+            scanMat.opacity = 0.42 * scan;
+            scanLine.visible = scanSheet.visible = scan > 0.01;
+            if (scanLine.visible) {
+                const pk = palletSlot(n);
+                const sz = pk.z + BRICK[2] * 0.48 * Math.cos((u - 1.7) * 7.2);
+                const sy = pk.y + BRICK[1] / 2 + 0.0008;
+                scanLine.position.set(pk.x, sy, sz);
+                scanSheetGeo.attributes.position.array.set([tip.x, tip.y + 0.045, tip.z, pk.x - 0.035, sy, sz, pk.x + 0.035, sy, sz]);
+                scanSheetGeo.attributes.position.needsUpdate = true;
+            }
             const g = tail ? 0 : grip(u);
             fingers.forEach((f, k) => { f.position.z = (k ? 1 : -1) * mix(0.032, BRICK[0] / 2 + 0.006, g); });
             // Bricks: on the pallet, in the gripper, or in the wall.
@@ -880,7 +1024,16 @@ export function buildDfMA({ root, mats, accent, inst }) {
     // Gantry.
     const yellow = mats.yellow;
     for (const z of [-0.2, -0.04]) part(new THREE.BoxGeometry(0.34, 0.006, 0.01), mats.steel, root, BED.x, 0.023, z);   // bed rails
-    figures(root, [[-0.2, 0.08, -1.2], [-0.52, 0.06, 1.1], [0.05, 0.12, 2.9, 0.96]], mats.figure);
+    people(root, [[-0.2, 0.08, -1.2], [-0.5, 0.11, 2.2]], mats.people, { site: true });
+    const crew = walkers(root, [
+        { path: [[-0.42, 0.17], [-0.1, 0.15], [0.05, 0.12], [0.3, 0.1], [0.44, 0.13], [0.2, 0.17], [-0.1, 0.19]], speed: 0.05 },
+        { path: [[-0.12, -0.2], [-0.1, 0.02], [-0.02, -0.05], [-0.04, -0.3]], speed: 0.04, start: 0.3 }
+    ], { site: true });
+    const dust = particles(root, { max: 90, size: 0.075 });
+    const sparks = particles(root, { max: 160, size: 0.022, color: '#ffb84d', sparks: true });
+    // Lamps behind the windows: they come on when the building is finished.
+    const lit = boxes(12, new THREE.MeshBasicMaterial({ color: new THREE.Color(1.3, 1.0, 0.6), toneMapped: false }), root);
+    lit.userData.noShadow = true;
     trees(root, [[0.5, 0.2, 0.9], [-0.58, -0.45, 1], [0.15, 0.22, 0.75]], mats);
     const GY = 0.64;
     for (const x of [-0.56, 0.58]) for (const z of [-0.3, 0.06]) part(new THREE.BoxGeometry(0.02, GY, 0.02), yellow, root, x, GY / 2, z);
@@ -1009,6 +1162,22 @@ export function buildDfMA({ root, mats, accent, inst }) {
                     m.visible = out < 0.999 && m.visible;
                 }
             });
+            crew.update(t);
+            dust.clear();
+            sparks.clear();
+            slots.forEach((s, i) => {
+                dust.burst(s.x, s.y, s.z, t - i * P - 5.38, { count: 30, w: MW, d: MD, speed: 0.07, rise: 0.025, life: 1, id: i, strength: 0.45 });
+                // The panels are joined at the corners, one after another.
+                for (let k = 0; k < 8; k++) sparks.burst(BED.x + (k % 2 ? 1 : -1) * MW / 2, BED.y + 0.02 + 0.012 * k, BED.z + (k % 4 < 2 ? 1 : -1) * MD / 2, t - i * P - 1.05 - k * 0.11, { life: 0.45, count: 16, w: 0.002, d: 0.002, speed: 0.1, rise: 0.05, fall: 0.4, id: i * 11 + k, strength: 1 });
+            });
+            dust.commit();
+            sparks.commit();
+            for (let k = 0; k < 12; k++) {
+                const s = slots[Math.floor(k / 2)];
+                const on = t > 38.6 + ((k * 5) % 12) * 0.16 && t < 41.9 ? 1 : 0;
+                setInst(lit, k, s.x + (k % 2 ? 0.05 : -0.05), s.y + MH * 0.57, s.z + MD / 2, 0.034 * on, 0.053 * on, 0.0012 * on);
+            }
+            flush(lit);
             const x = tail ? mix(slots[5].x, BED.x, minJerk(lin(6 * P, 6 * P + 2.2, t))) : trolleyX(n, u);
             const hy = tail ? 0.56 : hookY(n, u);
             trolley.position.x = x;

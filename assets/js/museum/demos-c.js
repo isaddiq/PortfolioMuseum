@@ -14,7 +14,7 @@ import * as THREE from 'three';
 import { clamp } from './util.js';
 import {
     lin, sstep, minJerk, setInst, boxes, flush, part, WHITE,
-    cardSign, accentGlow, boxEdges, bezier, figures, trees, softBox, groundShadow
+    cardSign, accentGlow, boxEdges, bezier, people, trees, softBox, groundShadow
 } from './demo-kit.js';
 import { surfaceVariant } from './surfaces.js';
 
@@ -141,10 +141,10 @@ export function buildEcosystem({ root, mats, accent, inst, museum }) {
         part(new THREE.CylinderGeometry(0.0022, 0.003, 0.085, 8), mats.dark, root, x, 0.0445, z);
         part(new THREE.SphereGeometry(0.0065, 12, 8), lampMat, root, x, 0.091, z).userData.noShadow = true;
     }
-    figures(root, [
+    people(root, [
         [-0.04, 0.2, 0.2, 0.32], [0.03, 0.22, -0.4, 0.32], [0.16, 0.33, 2.6, 0.32], [-0.12, 0.36, 3.3, 0.32], [-0.2, 0.18, 1.2, 0.32],
         [0.25, 0.12, -1.3, 0.32], [0.05, 0.5, 3.0, 0.32], [0.09, 0.5, -2.8, 0.32], [-0.36, 0.05, 1.6, 0.32], [0.3, -0.3, 0.6, 0.32]
-    ], mats.figure);
+    ], mats.people);
 
     // --- The tower -----------------------------------------------------------
     const tower = new THREE.Group();

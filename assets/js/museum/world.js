@@ -15,6 +15,7 @@ import {
     ROOMS, ROOM_BY_ID, SKIN, HALL_H, VAULT_RISE, ROOM_H, COVE, LOBBY_H, OCULUS, DOOR, SCREEN, ENTRANCE, FACADE_X, STEPS, galleryPoint
 } from './layout.js';
 import { buildForecourt } from './forecourt.js';
+import { Foliage } from './garden.js';
 
 export * from './layout.js';
 
@@ -640,8 +641,11 @@ export function buildWorld(scene, renderer, surfaces = {}) {
         const pot = kit.of(terracotta);
         pot.add(C.revolve([[0.001, 0], [0.24, 0], [0.27, 0.05], [0.25, 0.08], [0.33, 0.48], [0.38, 0.5], [0.38, 0.58], [0.32, 0.58], [0.3, 0.52], [0.001, 0.52]], 24), new THREE.Matrix4().makeTranslation(x, 0, z));
         kit.of(barkMat).add(new THREE.CylinderGeometry(0.03, 0.04, 0.9, 8), new THREE.Matrix4().makeTranslation(x, 0.95, z));
-        const crown = leafBall(0.52, 3);
-        kit.of(leafMat).add(crown, new THREE.Matrix4().makeTranslation(x, 1.75, z));
+        const crown = leafBall(0.47, 3);
+        kit.of(leafMat).add(crown, new THREE.Matrix4().makeTranslation(x, 1.75, z), 0.7);
+        const leaves = new Foliage(9);
+        leaves.ball(new THREE.Vector3(x, 1.75, z), 0.5, 330, 0.24, [1.0, 1.05, 0.85], { spread: 0.6, lit: (p, out) => 0.7 + 0.35 * (out.y * 0.5 + 0.5) });
+        leaves.build(kit);
         const fruit = new THREE.SphereGeometry(0.045, 8, 6);
         for (let i = 0; i < 16; i++) {
             const a = i * 2.4;
@@ -714,7 +718,7 @@ export function buildWorld(scene, renderer, surfaces = {}) {
     }
 
     // --- Outdoors, and the front doors -------------------------------------
-    const forecourt = buildForecourt({ kit, surfaces, themed, colliders, animators, std, glowing, canvasTexture, leafBall, leafMat, giltMat, windowMat, grain });
+    const forecourt = buildForecourt({ kit, surfaces, themed, colliders, animators, std, glowing, canvasTexture, leafBall, giltMat, windowMat, grain });
 
     // By night the oculus opens on the same sky as the garden's.
     kit.in('home');
@@ -1033,7 +1037,7 @@ export function applyWorldTheme(world, scene, mood) {
     for (const mat of world.themed.floors) mat.color.copy(mat.userData.base).multiplyScalar(mixf(1, 0.55));
     for (const mat of world.themed.emissive) mat.color.copy(mat.userData.day).lerp(mat.userData.night, n);
     for (const mat of world.themed.washes) {
-        mat.userData.level = mixf(0.42, 0.95);
+        mat.userData.level = mixf(mat.userData.day ?? 0.42, 0.95);
         mat.opacity = mat.userData.level * (1 + 0.45 * (mat.userData.lift || 0));
     }
     for (const mat of world.themed.glows) mat.opacity = mixf(mat.userData.day, mat.userData.night);

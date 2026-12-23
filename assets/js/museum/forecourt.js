@@ -11,6 +11,7 @@ import * as THREE from 'three';
 import * as art from './art.js';
 import * as C from './classical.js';
 import { createSky } from './sky.js';
+import { plantGarden, paintFoliage } from './garden.js';
 import { ROOM_BY_ID, OCULUS, ENTRANCE, FACADE_X, STEPS, LOBBY_H } from './layout.js';
 
 const GROUND = -STEPS.rise;
@@ -18,7 +19,7 @@ const WIDE = 19;                 // half the width of the front
 const PORTICO = { x: -57.4, half: 9, h: 7.6, r: 0.46 };
 const WALL_H = 9.2;
 
-export function buildForecourt({ kit, surfaces, themed, colliders, animators, std, glowing, canvasTexture, leafBall, leafMat, giltMat, windowMat, grain }) {
+export function buildForecourt({ kit, surfaces, themed, colliders, animators, std, glowing, canvasTexture, leafBall, giltMat, windowMat, grain }) {
     kit.in('forecourt');
     const room = ROOM_BY_ID.forecourt;
     const [gx1, gz1, , gz2] = room.rect;
@@ -33,7 +34,7 @@ export function buildForecourt({ kit, surfaces, themed, colliders, animators, st
     const paving = std({ color: '#b9ab91', map: blocks, normalMap: block.normal || null, roughness: 0.9 });
     const lawn = std({ color: '#ffffff', map: tile(art.paintGround('#6d8b45', '#88a65a', '#557335', 2.2, 4), 2.2), roughness: 1 });
     const gravel = std({ color: '#ffffff', map: tile(art.paintGround('#b3a382', '#cbbd9c', '#8f7d5b', 2.6, 9), 1.6), roughness: 1 });
-    const hedge = std({ color: '#ffffff', map: tile(art.paintGround('#3f5f2f', '#5b7f41', '#2a431f', 5, 6), 1.1), roughness: 1 }, true);
+    const hedge = std({ color: '#ffffff', map: tile(paintFoliage(6), 1.0), roughness: 1 }, true);
     const copper = std({ color: '#7fa596', roughness: 0.62, metalness: 0.15 });
     const iron = std({ color: '#1f2422', roughness: 0.5, metalness: 0.6 }, true);
     const lampMat = glowing([1.0, 0.98, 0.92], [3.6, 2.8, 1.7]);
@@ -204,8 +205,10 @@ export function buildForecourt({ kit, surfaces, themed, colliders, animators, st
 
     // --- The garden --------------------------------------------------------------
     const shrub = kit.of(hedge);
+    const planting = { lawns: [], hedges: [], beds: [], cypresses: [], balls: [] };
     const box = (x1, z1, x2, z2, h, collide = true) => {
         shrub.box(x1, GROUND, z1, x2, GROUND + h, z2, 1);
+        planting.hedges.push([x1, z1, x2, z2, h]);
         if (collide) colliders.push({ x1, z1, x2, z2, wall: true });
     };
     // Tall hedges close the court; the balustrade and gate piers stand at the west end.
@@ -218,48 +221,29 @@ export function buildForecourt({ kit, surfaces, themed, colliders, animators, st
         carve.box(gx1 - 0.08, GROUND + 2.6, s * 3.1 - 0.5, gx1 + 0.92, GROUND + 2.76, s * 3.1 + 0.5, 0.9);
         carve.add(leafBall(0.36, 3, 0), T(gx1 + 0.42, GROUND + 3.1, s * 3.1));
         // Beds beside the portico.
-        box(STEPS.foot, s > 0 ? PORTICO.half + 1.2 : -WIDE + 1, FACADE_X - 0.3, s > 0 ? WIDE - 1 : -PORTICO.half - 1.2, 0.55);
+        const bed = [STEPS.foot, s > 0 ? PORTICO.half + 1.2 : -WIDE + 1, FACADE_X - 0.3, s > 0 ? WIDE - 1 : -PORTICO.half - 1.2];
+        box(...bed, 0.55);
+        planting.beds.push([...bed, GROUND + 0.55]);
         // Lawns edged with low box, a cypress or a clipped ball at each corner.
         for (const [x1, x2] of [[-89, -80.4], [-71.6, -64.4]]) {
             const [z1, z2] = s > 0 ? [4.6, 16.4] : [-16.4, -4.6];
-            kit.box(x2 - x1, 0.1, z2 - z1, lawn, (x1 + x2) / 2, GROUND + 0.03, (z1 + z2) / 2);
+            // Mown in stripes.
+            const swathe = (x2 - x1) / Math.round((x2 - x1) / 1.07);
+            for (let x = x1, k = 0; x < x2 - 0.01; x += swathe, k++) kit.box(swathe, 0.1, z2 - z1, lawn, x + swathe / 2, GROUND + 0.03, (z1 + z2) / 2, k % 2 ? 0.86 : 1.08);
+            planting.lawns.push([x1, z1, x2, z2]);
             const t = 0.42;
             for (const [a, b, c, d] of [[x1, z1, x2, z1 + t], [x1, z2 - t, x2, z2], [x1, z1 + t, x1 + t, z2 - t], [x2 - t, z1 + t, x2, z2 - t]]) box(a, b, c, d, 0.5, false);
             colliders.push({ x1, z1, x2, z2, wall: true });
             for (const x of [x1 + 1.3, x2 - 1.3]) {
-                cypress(x, s * 14.6, 5.4 + (x % 3) * 0.12);
-                const g = leafBall(0.6, 3, 0.09);
-                kit.of(leafMat).add(g, T(x, GROUND + 0.95, s * 6.2));
+                planting.cypresses.push([x, s * 14.6, 5.4 + (x % 3) * 0.12]);
+                planting.balls.push([x, s * 6.2, 0.6]);
             }
-            cypress((x1 + x2) / 2, s * 14.8, 6.2);
+            planting.cypresses.push([(x1 + x2) / 2, s * 14.8, 6.2]);
         }
         for (const x of [-79, -73]) lampPost(x, s * 8.2);
         lampPost(-63.4, s * 7.4);
     }
-    // Woods beyond the hedges.
-    for (let i = 0; i < 26; i++) {
-        const s = i % 2 ? 1 : -1;
-        const x = -98 + ((i * 7.3) % 44);
-        const r = 2.6 + ((i * 1.7) % 2.2);
-        kit.of(leafMat).add(leafBall(r, 3, 0.2), T(x, GROUND + 2.4 + r * 0.8, s * (24 + ((i * 3.1) % 9))), 0.8);
-    }
-
-    function cypress(x, z, h) {
-        const g = new THREE.SphereGeometry(1, 18, 22);
-        const pos = g.attributes.position;
-        const c = new Float32Array(pos.count * 3);
-        for (let i = 0; i < pos.count; i++) {
-            const t = (pos.getY(i) + 1) / 2;
-            const a = Math.atan2(pos.getZ(i), pos.getX(i));
-            const f = 1 + 0.13 * Math.sin(a * 9 + t * 34) * Math.sin(t * 21);
-            const r = 0.72 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.62)), 0.8) * (1 - t * 0.35) * f;
-            pos.setXYZ(i, Math.cos(a) * r, t * h, Math.sin(a) * r);
-            c.fill(0.62 + 0.42 * (f - 0.87) / 0.26, i * 3, i * 3 + 3);
-        }
-        g.setAttribute('color', new THREE.BufferAttribute(c, 3));
-        g.computeVertexNormals();
-        kit.of(leafMat).add(g, T(x, GROUND, z), 0.72);
-    }
+    const garden = plantGarden({ kit, std, tile, leafBall, stone, hedge, GROUND, ...planting });
 
     function lampPost(x, z) {
         const g = C.revolve([[0.19, 0], [0.19, 0.12], [0.12, 0.2], [0.14, 0.5], [0.07, 0.62], [0.05, 2.6], [0.09, 2.68], [0.05, 2.76], [0.12, 2.86], [0.16, 2.9]], 16);
@@ -382,11 +366,12 @@ export function buildForecourt({ kit, surfaces, themed, colliders, animators, st
         update: (t) => {
             sky.uniforms.uTime.value = t;
             water.uniforms.uTime.value = t;
+            garden.sway.value = t;
             jets.material.uniforms.uTime.value = t;
             return true;
         }
     });
-    return { doors, sky, jets };
+    return { doors, sky, jets, garden };
 
 }
 

@@ -20,14 +20,15 @@ import { roundRect } from './demo-kit.js';
 import { surfaceMaterial as surf } from './surfaces.js';
 import { DEMOS } from './research-defs.js';
 
-const PLINTH_H = 0.9;
-const PLINTH_W = 1.5;
-const PLINTH_D = 1.35;
-const LABEL_TILT = 0.42;           // radians up from horizontal, towards the visitor
-const MODEL_SCALE = 1.18;
-const BOARD = 0.014;               // base board under each model          // models on the plinths are a little larger than built
+const PLINTH_H = 0.8;
+const PLINTH_W = 1.84;
+const PLINTH_D = 1.28;
+const PLINTH_Z = -0.22;            // the plinth stands back a little: the label hangs off its front
+const LABEL_TILT = 0.62;           // radians up from horizontal, towards the visitor
+const MODEL_SCALE = 1.42;          // models on the plinths are larger than built
+const BOARD = 0.014;               // base board under each model
 const ACTIVE_RADIUS = 14;
-const VIEW_DISTANCE = 2.1;         // where one stands to watch a model
+const VIEW_DISTANCE = 2.05;        // where one stands to watch a model
 const SPOT_REACH = 9;              // the spot comes up within this distance of a model
 
 /** Shared materials for every model, made once. */
@@ -38,8 +39,8 @@ function makeMaterials(museum) {
     return {
         concrete: surf('concrete', { scale: 13, roughness: 0.9 }),
         precast: surf('precast', { scale: 16, roughness: 0.82 }),
-        white: surf('plaster', { scale: 18, roughness: 0.78 }),
-        model: surf('foam', { scale: 6, roughness: 0.7, bump: 0.6 }),
+        white: surf('plaster', { color: '#c9c5bc', scale: 18, roughness: 0.78 }),
+        model: surf('foam', { color: '#c4c1ba', scale: 6, roughness: 0.7, bump: 0.6 }),
         steel: surf('steel', { scale: 10, roughness: 0.36, metalness: 0.75 }),
         dark: surf('steel', { color: '#4a4e55', scale: 10, roughness: 0.48, metalness: 0.5 }),
         paint: surf('paintWhite', { scale: 8, roughness: 0.38, metalness: 0.1, bump: 0.5 }),
@@ -60,7 +61,9 @@ function makeMaterials(museum) {
         glass: new THREE.MeshPhysicalMaterial({ color: '#90aebb', roughness: 0.05, metalness: 0, transparent: true, opacity: 0.45, clearcoat: 1, clearcoatRoughness: 0.03, envMapIntensity: 2 }),
         plain: surf('precast', { scale: 16, roughness: 0.7 }),
         figure: new THREE.MeshStandardMaterial({ color: '#e9e6df', roughness: 0.7 }),
-        leaf: surf('grass', { scale: 70, roughness: 0.92, bump: 2.2 }),
+        people: new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.72 }),
+        board: surf('foam', { color: '#8f8779', scale: 5, roughness: 0.8, bump: 0.6 }),
+        leaf: surf('grass', { scale: 70, roughness: 0.92, bump: 2.2, vertexColors: true }),
         bark: surf('timber', { color: '#7a6450', scale: 60, roughness: 0.9 }),
         holo,
         holoLine: new THREE.LineBasicMaterial({ color: holo.clone().multiplyScalar(0.9), transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }),
@@ -100,9 +103,9 @@ class Installation {
         this.root = new THREE.Group();
         this.root.position.y = place.round ? place.topY : PLINTH_H + BOARD;
         if (!place.round) {
-            // The model's base board: MDF, with a bevelled dark edge, as model makers mount them.
-            const board = new THREE.Mesh(new THREE.BoxGeometry(PLINTH_W - 0.08, BOARD, PLINTH_D - 0.42), research.mats.mdf);
-            board.position.set(0, PLINTH_H + BOARD / 2, -0.17);
+            // The model's base board, as model makers mount them.
+            const board = new THREE.Mesh(new THREE.BoxGeometry(PLINTH_W - 0.08, BOARD, PLINTH_D - 0.06), research.mats.board);
+            board.position.set(0, PLINTH_H + BOARD / 2, PLINTH_Z);
             board.receiveShadow = true;
             group.add(board);
         }
@@ -119,7 +122,7 @@ class Installation {
         if (place.round) edgeGeo = new THREE.RingGeometry(place.drum + 0.012, place.drum + 0.03, 96);
         else {
             const w = (PLINTH_W - 0.08) / 2;
-            const d = (PLINTH_D - 0.42) / 2;
+            const d = (PLINTH_D - 0.06) / 2;
             const shape = new THREE.Shape().moveTo(-w, -d).lineTo(w, -d).lineTo(w, d).lineTo(-w, d).closePath();
             const b = 0.014;
             shape.holes.push(new THREE.Path().moveTo(-w + b, -d + b).lineTo(-w + b, d - b).lineTo(w - b, d - b).lineTo(w - b, -d + b).closePath());
@@ -127,7 +130,7 @@ class Installation {
         }
         this.edge = new THREE.Mesh(edgeGeo, edgeMat);
         this.edge.rotation.x = -Math.PI / 2;
-        this.edge.position.set(0, (place.round ? place.topY : PLINTH_H + BOARD) + 0.0016, place.round ? 0 : -0.17);
+        this.edge.position.set(0, (place.round ? place.topY : PLINTH_H + BOARD) + 0.0016, place.round ? 0 : PLINTH_Z);
         this.edge.visible = false;
         this.edge.userData.noPick = true;
         this.edge.userData.noShadow = true;
@@ -149,15 +152,15 @@ class Installation {
         this.root.add(proxy);
         group.updateMatrixWorld(true);
         this.centre = proxy.getWorldPosition(new THREE.Vector3());
-        this.sphere = new THREE.Sphere(this.centre.clone(), Math.hypot(...size) / 2 + 0.2);
+        this.sphere = new THREE.Sphere(this.centre.clone(), Math.hypot(...size) / 2 * this.scale + 0.1);
 
         const normal = new THREE.Vector3(Math.sin(place.rotY), 0, Math.cos(place.rotY));
         this.exhibit = this.museum.register({
             id: `demo-${def.key}`, room: place.room, kind: 'demo', title: def.title,
             subtitle: `Research demonstration · ${def.short}`, payload: this, icon: def.icon
         }, [...meshes, proxy, this.root], { x: this.centre.x, y: this.centre.y, z: this.centre.z }, normal, 1.6, place.viewDistance ?? VIEW_DISTANCE);
-        // Look down into the model from just over the label, as one leans over a plinth.
-        this.exhibit.view.pitch = clamp(Math.atan2(this.centre.y - 1.65, place.viewDistance ?? VIEW_DISTANCE) - 0.07, -0.5, 0.05);
+        // Look down into the model, as one leans over a plinth.
+        this.exhibit.view.pitch = clamp(Math.atan2(this.centre.y - 1.65, place.viewDistance ?? VIEW_DISTANCE) - (place.round ? 0.07 : 0.16), -0.5, 0.05);
         // Where the gallery spot stands for this model: above, in front and to one side.
         const c = Math.cos(place.rotY);
         const s = Math.sin(place.rotY);
@@ -183,19 +186,28 @@ class Installation {
     rectBase(group) {
         const m = this.research.mats;
         const body = new THREE.Mesh(new THREE.BoxGeometry(PLINTH_W, PLINTH_H - 0.04, PLINTH_D), m.plinth);
-        body.position.y = (PLINTH_H - 0.04) / 2;
+        body.position.set(0, (PLINTH_H - 0.04) / 2, PLINTH_Z);
         const top = new THREE.Mesh(new THREE.BoxGeometry(PLINTH_W + 0.04, 0.04, PLINTH_D + 0.04), m.stone);
-        top.position.y = PLINTH_H - 0.02;
+        top.position.set(0, PLINTH_H - 0.02, PLINTH_Z);
         const kick = new THREE.Mesh(new THREE.BoxGeometry(PLINTH_W - 0.06, 0.06, PLINTH_D - 0.06), m.stone);
-        kick.position.y = 0.03;
+        kick.position.set(0, 0.03, PLINTH_Z);
         group.add(body, top, kick);
-        const label = this.addLabel(group, PLINTH_W - 0.12, 0.36, PLINTH_H + 0.004, PLINTH_D / 2 - 0.02);
+        // The label hangs below the front edge, so that nothing stands before the model.
+        const front = PLINTH_Z + PLINTH_D / 2 + 0.03;
+        const lw = 1.38;
+        const lh = 0.36;
+        const label = this.addLabel(group, lw, lh, PLINTH_H - 0.036 - lh * Math.sin(LABEL_TILT), front + lh * Math.cos(LABEL_TILT));
         const p = group.position;
         const c = Math.cos(group.rotation.y);
         const s = Math.sin(group.rotation.y);
-        const hw = Math.abs(c) * PLINTH_W / 2 + Math.abs(s) * PLINTH_D / 2 + 0.06;
-        const hd = Math.abs(s) * PLINTH_W / 2 + Math.abs(c) * PLINTH_D / 2 + 0.06;
-        this.museum.world.colliders.push({ x1: p.x - hw, z1: p.z - hd, x2: p.x + hw, z2: p.z + hd });
+        const back = PLINTH_Z - PLINTH_D / 2;
+        const deep = (front + lh * Math.cos(LABEL_TILT) - back) / 2;
+        const mid = back + deep;
+        const hw = Math.abs(c) * PLINTH_W / 2 + Math.abs(s) * deep + 0.06;
+        const hd = Math.abs(s) * PLINTH_W / 2 + Math.abs(c) * deep + 0.06;
+        const mx = p.x + s * mid;
+        const mz = p.z + c * mid;
+        this.museum.world.colliders.push({ x1: mx - hw, z1: mz - hd, x2: mx + hw, z2: mz + hd });
         return [body, top, label];
     }
 
@@ -418,7 +430,7 @@ export class Research {
     buildSpot() {
         const light = new THREE.SpotLight('#fff0d8', 0, 0, 0.42, 0.8, 0);
         light.castShadow = true;
-        light.shadow.mapSize.set(1024, 1024);
+        light.shadow.mapSize.set(2048, 2048);
         light.shadow.camera.near = 0.8;
         light.shadow.camera.far = 7;
         light.shadow.bias = -0.0004;
@@ -453,7 +465,7 @@ export class Research {
         const night = document.documentElement.dataset.theme === 'dark';
         // The light lifts a little with each new stage of the model it is on.
         const lift = 1 + 0.35 * (s.on?.pulse || 0) ** 2;
-        s.light.intensity = s.level * s.level * (3 - 2 * s.level) * (night ? 1.7 : 0.85) * lift;
+        s.light.intensity = s.level * s.level * (3 - 2 * s.level) * (night ? 1.7 : 1.2) * lift;
         // No shadow map is drawn while the light is out.
         s.light.shadow.autoUpdate = s.level > 0.01;
         return before !== s.level;

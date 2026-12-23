@@ -10,7 +10,7 @@ import * as art from './art.js';
 import { clamp } from './util.js';
 import {
     lin, sstep, easeOut, minJerk, mix, turn, setInst, boxes, flush, part, WHITE,
-    liveCanvas, cardSign, roundRect, accentGlow, boxEdges, bezier, figures, trees, softBox, groundShadow
+    liveCanvas, cardSign, roundRect, accentGlow, boxEdges, bezier, figures, people as crowd, walkers, trees, softBox, groundShadow
 } from './demo-kit.js';
 
 const _c = new THREE.Color();
@@ -77,8 +77,17 @@ export function buildAI({ root, mats, accent }) {
     const people = new THREE.Group();
     people.position.y = 0.012;
     root.add(people);
-    figures(people, [[-0.4, -0.13, 2.4, 0.9], [0.07, -0.2, -1.2, 0.9]], mats.figure);
-    figures(root, [[0.2, 0.08, 2.6], [0.26, 0.1, -2.9]], mats.figure);
+    crowd(people, [[-0.4, -0.13, 2.4, 0.9], [0.07, -0.2, -1.2, 0.9], [-0.27, -0.12, 0.5, 0.9, 0.15], [0.05, -0.12, -0.7, 0.9, 0.15]], mats.people);
+    crowd(root, [[0.2, 0.08, 2.6], [0.26, 0.1, -2.9]], mats.people, { seed: 3 });
+    const passers = walkers(root, [
+        { path: [[-0.6, 0.12], [-0.2, 0.09], [0.1, 0.02], [0.24, -0.04], [0.1, 0.16], [-0.3, 0.2]], speed: 0.045 },
+        { path: [[-0.52, 0.02], [-0.15, 0.0], [0.05, 0.12], [-0.25, 0.14]], speed: 0.038, start: 0.5 }
+    ], { seed: 2 });
+    // The search passes through the building as a sheet of light.
+    const sweepMat = new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(1.3), transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const sweep = part(new THREE.PlaneGeometry(BD + 0.03, FH * 2 + 0.03), sweepMat, root, BX, FH, BZ);
+    sweep.rotation.y = Math.PI / 2;
+    sweep.userData.noShadow = sweep.userData.noPick = true;
     groundShadow(root, BX, BZ, BW, BD, 0.4);
     for (const [name, list] of Object.entries(parts)) {
         if (name === 'space') continue;
@@ -179,6 +188,12 @@ export function buildAI({ root, mats, accent }) {
             const fade = 1 - sstep(8.3, 9, u);
             const retrieve = lin(4.0, 5.2, u);
             const answer = sstep(5.2, 5.8, u) * fade;
+            passers.update(t);
+            sweep.position.x = mix(x1, x2, minJerk(retrieve));
+            sweepMat.opacity = 0.42 * Math.sin(Math.PI * retrieve);
+            sweep.visible = sweepMat.opacity > 0.01;
+            // The elements found breathe gently while the answer is read.
+            const glow = 1 + 0.22 * Math.sin((u - 5.8) * 3.4) * sstep(5.8, 6.4, u);
             for (const [name, list] of Object.entries(parts)) {
                 const mesh = sets[name];
                 list.forEach((e, i) => {
@@ -192,9 +207,9 @@ export function buildAI({ root, mats, accent }) {
                         return;
                     }
                     // Retrieval: candidates of the class flicker in turn; answer: matches glow, the rest step back.
-                    const scan = isClass && retrieve > 0 && retrieve < 1 ? 0.5 + 0.5 * Math.sin(u * 14 + i * 1.7) : 0;
-                    if (hit && answer > 0) tint(mesh, i, WHITE, hot, answer);
-                    else if (scan) tint(mesh, i, WHITE, hot, scan * 0.55);
+                    const scan = isClass && retrieve > 0 && retrieve < 1 ? Math.exp(-(((e.p[0] - sweep.position.x) / 0.07) ** 2)) : 0;
+                    if (hit && answer > 0) { _c.copy(WHITE).lerp(hot, answer).multiplyScalar(glow); mesh.setColorAt(i, _c); }
+                    else if (scan > 0.01) tint(mesh, i, WHITE, hot, scan * 0.8);
                     else tint(mesh, i, WHITE, dimC, answer * 0.85);
                 });
                 flush(mesh);
@@ -220,7 +235,7 @@ export function buildTwin({ root, mats, accent }) {
     const W = 0.34, H = 0.4, D = 0.24, FH = H / 3;
     const PX = -0.31, TX = 0.31, Z = -0.2;
     part(new THREE.BoxGeometry(0.44, 0.012, 0.34), mats.grass, root, PX, 0.006, Z);
-    part(new THREE.BoxGeometry(0.44, 0.012, 0.34), mats.stone, root, TX, 0.006, Z);
+    part(new THREE.BoxGeometry(0.44, 0.012, 0.34), mats.rubber, root, TX, 0.006, Z);
     part(new THREE.BoxGeometry(W, H, D), mats.precast, root, PX, 0.012 + H / 2, Z);
     for (const [w, d, x, z] of [[W, 0.008, 0, D / 2 - 0.004], [W, 0.008, 0, -D / 2 + 0.004], [0.008, D, W / 2 - 0.004, 0], [0.008, D, -W / 2 + 0.004, 0]]) {
         part(new THREE.BoxGeometry(w, 0.016, d), mats.precast, root, PX + x, 0.012 + H + 0.008, Z + z);   // parapet
@@ -228,7 +243,10 @@ export function buildTwin({ root, mats, accent }) {
     part(new THREE.BoxGeometry(W * 0.5, 0.006, 0.026), mats.precast, root, PX, 0.012 + 0.036, Z + D / 2 + 0.013);   // entrance canopy
     trees(root, [[-0.5, -0.06, 0.65], [-0.1, -0.06, 0.6]], mats);
     groundShadow(root, PX, Z, W, D, 0.45, 0.0125);
-    figures(root, [[-0.25, -0.04, 0.3, 0.9], [-0.37, -0.045, 2.8, 0.9]], mats.figure);
+    const passers = walkers(root, [
+        { path: [[-0.56, 0.06], [-0.31, 0.03], [-0.05, 0.08], [0.02, -0.1], [0.0, -0.38], [-0.05, 0.12], [-0.3, 0.14]], speed: 0.045 },
+        { path: [[-0.31, -0.04], [-0.3, 0.06], [-0.42, 0.12], [-0.55, 0.1], [-0.4, 0.05]], speed: 0.036, start: 0.3 }
+    ], { seed: 2 });
     for (let L = 1; L < 3; L++) part(new THREE.BoxGeometry(W + 0.006, 0.008, D + 0.006), mats.concrete, root, PX, 0.012 + L * FH, Z);
     const winMat = new THREE.MeshBasicMaterial({ color: '#ffffff', toneMapped: false });
     const wins = boxes(6, winMat, root, new THREE.PlaneGeometry(1, 1));
@@ -389,6 +407,7 @@ export function buildTwin({ root, mats, accent }) {
                     setInst(occupants, r * PER_ROOM + k, x, y, Z + D / 2 + 0.0027, sc, sc * (0.94 + 0.1 * ((k * 7 + r) % 3) / 2), sc * 0.08, 0.4 * Math.sin(t * 0.5 + k + r));
                 }
             }
+            passers.update(t);
             occupants.instanceMatrix.needsUpdate = true;
             fanAngle += dt * (4 + 14 * boost(t, 3));
             fan.rotation.y = fanAngle;
@@ -444,11 +463,23 @@ export function buildInterop({ root, mats, accent }) {
     const base = els.map((x) => new THREE.Color(INTEROP_COLORS[x.cls]));
     const src = boxes(N, mats.plain, root);
     const dst = boxes(N, new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 0.45, metalness: 0.05 }), root);
-    const wireMat = new THREE.MeshBasicMaterial({ color: accent.clone().lerp(WHITE, 0.55), wireframe: true, transparent: true, opacity: 0.5, toneMapped: false });
+    const wireMat = new THREE.MeshBasicMaterial({ color: accent.clone().lerp(WHITE, 0.3), wireframe: true, transparent: true, opacity: 0.32, toneMapped: false });
     const wire = boxes(N, wireMat, root, new THREE.BoxGeometry(1, 1, 1, 2, 2, 2));
     wire.userData.noShadow = true;
     for (let i = 0; i < N; i++) { src.setColorAt(i, base[i]); dst.setColorAt(i, base[i]); }
 
+    // What has crossed leaves its outline behind, so both sides can be compared.
+    const outline = new THREE.LineSegments(boxEdges(els.map((x) => [x.s[0], x.s[1], x.s[2], LC.x + x.p.x, x.p.y, LC.z + x.p.z])), new THREE.LineBasicMaterial({ color: accent.clone().multiplyScalar(1.1), transparent: true, opacity: 0, toneMapped: false }));
+    const shade = boxes(N, new THREE.MeshBasicMaterial({ color: accent.clone().multiplyScalar(0.8), transparent: true, opacity: 0.16, depthWrite: false, toneMapped: false }), root);
+    outline.userData.noShadow = shade.userData.noShadow = true;
+    root.add(outline);
+    const LINK = 28;
+    const linkGeo = new THREE.BufferGeometry();
+    linkGeo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(LINK * 3), 3));
+    const link = new THREE.Line(linkGeo, new THREE.LineBasicMaterial({ color: accent.clone().multiplyScalar(1.8), transparent: true, toneMapped: false }));
+    link.frustumCulled = false;
+    link.userData.noShadow = true;
+    root.add(link);
     // The mapping gate.
     const G = new THREE.Vector3(0, 0.3, -0.14);
     const gateMat = new THREE.MeshStandardMaterial({ color: '#30343a', roughness: 0.4, metalness: 0.6 });
@@ -497,6 +528,7 @@ export function buildInterop({ root, mats, accent }) {
     const hot = accent.clone().multiplyScalar(1.3);
     const A = new THREE.Vector3();
     const B = new THREE.Vector3();
+    const C2 = new THREE.Vector3();
 
     function paintCaption(t) {
         let current = -1;
@@ -561,7 +593,27 @@ export function buildInterop({ root, mats, accent }) {
                 tint(src, i, base[i], hot, wave);
                 tint(dst, i, base[i], hot, wave);
             });
-            flush(src, dst, wire);
+            // The outlines, and the check that runs from one side to the other.
+            const away = 1 - sstep(23.0, 23.7, t);
+            outline.material.opacity = 0.55 * sstep(3.6, 5, t) * away;
+            outline.visible = outline.material.opacity > 0.01;
+            const c = (t - 17.4) / 0.25;
+            const ci = Math.round(c);
+            els.forEach((x, i) => {
+                const on = Math.exp(-(((c - i) / 0.9) ** 2)) > 0.05 && t > 17 && t < 22 ? Math.exp(-(((c - i) / 0.9) ** 2)) : 0;
+                setInst(shade, i, LC.x + x.p.x, x.p.y, LC.z + x.p.z, on ? x.s[0] : 0, on ? x.s[1] : 0, on ? x.s[2] : 0);
+            });
+            link.visible = ci >= 0 && ci < N && t > 17.2;
+            if (link.visible) {
+                const x = els[ci];
+                A.copy(LC).add(x.p);
+                B.copy(RC).add(x.p);
+                C2.copy(A).lerp(B, 0.5).setY(Math.max(A.y, 0.05) + 0.16).setZ(A.z + 0.16);
+                const run = clamp((c - ci + 0.5) * 1.6, 0, 1);
+                for (let k = 0; k < LINK; k++) { bezier(A, C2, B, (k / (LINK - 1)) * run, _v); linkGeo.attributes.position.setXYZ(k, _v.x, _v.y, _v.z); }
+                linkGeo.attributes.position.needsUpdate = true;
+            }
+            flush(src, dst, wire, shade);
             veilMat.opacity = 0.05 + 0.3 * pass;
             const extras = sstep(12, 13.5, t) * (1 - sstep(21.5, 22.5, t));
             navMat.opacity = 0.28 * extras;
@@ -633,13 +685,13 @@ export function buildNav({ root, mats, accent, inst }) {
     }
     const ptex = new THREE.CanvasTexture(planCanvas);
     ptex.colorSpace = THREE.SRGBColorSpace;
-    ptex.anisotropy = 4;
-    const planMat = new THREE.MeshStandardMaterial({ map: ptex, roughness: 0.92, envMapIntensity: 0.4 });
+    ptex.anisotropy = 16;
+    const planMat = new THREE.MeshStandardMaterial({ color: '#9d9a94', map: ptex, roughness: 0.92, envMapIntensity: 0.4 });
     part(new THREE.BoxGeometry(COLS * CELL, 0.012, ROWS * CELL), [mats.stone, mats.stone, planMat, mats.stone, mats.stone, mats.stone], root, 0, 0.006, Z0 + (ROWS * CELL) / 2);
     const wallCells = [];
     for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) if (wall(c, r)) wallCells.push({ c, r });
     const walls = boxes(wallCells.length, mats.white, root);
-    const WALL_H = 0.06;
+    const WALL_H = 0.042;
 
     const goalMat = accentGlow(accentHex, 1.3, 0.9);
     const goal = part(new THREE.RingGeometry(0.026, 0.036, 32), goalMat, root, cx(GOAL.c), 0.0135, cz(GOAL.r));
@@ -703,7 +755,8 @@ export function buildNav({ root, mats, accent, inst }) {
     const red = new THREE.Color('#ef4444');
     const person = new THREE.Group();
     root.add(person);
-    figures(person, [[0, 0, 0, 0.82]], mats.warm);
+    const walker = walkers(person, [{}], { site: true });
+    let stride = 0;
 
     const nearWall = (c, r) => {
         for (let dr = -1; dr <= 1; dr++) for (let dc = -1; dc <= 1; dc++) if (wall(c + dc, r + dr)) return true;
@@ -930,7 +983,7 @@ export function buildNav({ root, mats, accent, inst }) {
             lidarHead.rotation.y = lidarTurn;
             beam.rotation.y = 1.05 * Math.sin(t * 5.5);
             const sc = Math.min(easeOut(lin(0, 0.6, t)), 1 - sink);
-            robot.scale.setScalar(Math.max(0.001, sc));
+            robot.scale.setScalar(Math.max(0.001, sc * 1.35));
             const alarm = S.mode === 'stop' || (S.detectAt !== null && t - S.detectAt < 1.2);
             fanMat.color.copy(alarm ? red : accent);
             fanMat.opacity = (alarm ? 0.32 + 0.1 * Math.sin(t * 18) : 0.12) * (S.mode === 'arrived' ? 0.3 : 1) * sc;
@@ -938,8 +991,9 @@ export function buildNav({ root, mats, accent, inst }) {
             const moved = Math.hypot(S.person.x - lastPerson.x, S.person.z - lastPerson.z);
             if (moved > 1e-5 && moved < 0.05) person.rotation.y = Math.atan2(S.person.x - lastPerson.x, S.person.z - lastPerson.z);
             lastPerson.copy(S.person);
-            person.position.copy(S.person).setY(0.012 + (moved > 1e-5 ? 0.0022 * Math.abs(Math.sin(t * 13)) : 0));
-            person.rotation.z = moved > 1e-5 ? 0.05 * Math.sin(t * 13) : 0;
+            person.position.copy(S.person).setY(0.012);
+            stride += moved < 0.05 ? (moved / 0.045) * Math.PI * 2 : 0;
+            walker.place(0, 0, 0, 0, stride, moved > 1e-5 ? 1 : 0, 0.82);
             person.visible = sink < 0.8;
             beamMat.opacity = (alarm ? 0.95 : 0.6) * (S.mode === 'arrived' ? 0.3 : 1) * sc;
             beamMat.color.copy(alarm ? red : accent).multiplyScalar(1.5);

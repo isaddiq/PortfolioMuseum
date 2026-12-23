@@ -185,9 +185,11 @@ export class Controls {
      * builds up, holds and eases off before the end; the view turns at a
      * comfortable, capped rate. With `lookAlong` the view follows the way
      * ahead and only turns to the final yaw over the last stretch.
+     * `wait` seconds pass before the first step; `gaze` { pitch, until } holds
+     * the view at another pitch until that many metres have been walked.
      * Resolves true on arrival, false when cancelled.
      */
-    followPath(points, { yaw, pitch, lookAlong = false, speed } = {}) {
+    followPath(points, { yaw, pitch, lookAlong = false, speed, gaze = null, wait = 0 } = {}) {
         this.cancelGlide();
         const pts = points.map((p) => ({ x: p.x, z: p.z }));
         if (pts.length < 2) pts.unshift({ x: this.x, z: this.z });
@@ -198,7 +200,7 @@ export class Controls {
             this.glide = {
                 path: true, pts, cum, L, s: 0, v: 0,
                 vmax: speed ?? clamp(L / 3.2, 2.4, 6.2),
-                yaw: yaw ?? null, pitch: pitch ?? null, lookAlong, resolve
+                yaw: yaw ?? null, pitch: pitch ?? null, lookAlong, gaze, wait, resolve
             };
         });
     }
@@ -217,6 +219,10 @@ export class Controls {
 
     stepPath(dt) {
         const g = this.glide;
+        if (g.wait > 0) {
+            g.wait -= dt;
+            return;
+        }
         const left = g.L - g.s;
         // Accelerate to cruising pace, brake so as to stop exactly at the end,
         // and slow for a corner, so the view has time to come round.
@@ -247,7 +253,8 @@ export class Controls {
         g.turn = spring(g.turn || 0, dyaw, 0.34, this.calm ? 1.1 : 1.9, dt);
         this.yaw += g.turn * dt;
         if (g.pitch !== null) {
-            g.tilt = spring(g.tilt || 0, g.pitch - this.pitch, 0.42, 1.2, dt);
+            const aim = g.gaze && g.s < g.gaze.until ? g.gaze.pitch : g.pitch;
+            g.tilt = spring(g.tilt || 0, aim - this.pitch, g.gaze ? 0.8 : 0.42, 1.2, dt);
             this.pitch += g.tilt * dt;
         }
         this.bob *= Math.exp(-dt * 8);

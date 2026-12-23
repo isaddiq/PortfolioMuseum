@@ -1224,23 +1224,28 @@ export function paintLettering({ text, sub, width = 2400, height = 500, color = 
 }
 
 export function paintCollabLabel(name, detail, color) {
-    const canvas = makeCanvas(512, 128);
+    const canvas = makeCanvas(512, 128, Math.max(PAINT.scale, 2));
     const ctx = canvas.getContext('2d');
     ctx.font = `600 40px ${SANS}`;
-    const tw = Math.min(500, Math.max(ctx.measureText(name).width, 120) + 48);
+    let tw = Math.max(ctx.measureText(name).width, 120);
+    // Wide enough for the second line as well: squeezed letters are hard to read.
+    ctx.font = `500 24px ${SANS}`;
+    if (detail) tw = Math.max(tw, ctx.measureText(detail).width);
+    tw = Math.min(508, tw + 64);
+    ctx.font = `600 40px ${SANS}`;
     roundRect(ctx, (512 - tw) / 2, 14, tw, 100, 22);
-    ctx.fillStyle = 'rgba(18,18,22,0.78)';
+    ctx.fillStyle = 'rgba(18,18,22,0.86)';
     ctx.fill();
     ctx.fillStyle = color || '#ffffff';
     ctx.fillRect((512 - tw) / 2 + 18, 30, 6, 68);
     ctx.fillStyle = '#ffffff';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(name, 256 + 6, 52, tw - 40);
+    ctx.fillText(name, 256 + 8, 52, tw - 56);
     if (detail) {
         ctx.font = `500 24px ${SANS}`;
-        ctx.fillStyle = 'rgba(255,255,255,0.72)';
-        ctx.fillText(detail, 256 + 6, 90, tw - 40);
+        ctx.fillStyle = 'rgba(255,255,255,0.82)';
+        ctx.fillText(detail, 256 + 8, 90, tw - 56);
     }
     return canvas;
 }
@@ -1460,7 +1465,7 @@ export function paintHoloCard({ title, stats, groups = [] }) {
     const probe = makeCanvas(8, 8, 1).getContext('2d');
     const laid = measureBlocks(probe, blocks, W - pad * 2, 1);
     const H = Math.ceil(laid.height + pad * 2);
-    const canvas = makeCanvas(W, H, Math.min(PAINT.scale, 1.5));
+    const canvas = makeCanvas(W, H);
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = 'rgba(3, 22, 30, 0.94)';
     ctx.fillRect(0, 0, W, H);

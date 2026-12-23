@@ -1,4 +1,4 @@
-![The museum at night: a columned portico and copper dome under the Moon, the Milky Way and nebulae](assets/images/readme/museum-night.jpg)
+![The museum at night: a columned portico and copper dome under the Moon, with two Earths colliding in the Milky Way](assets/images/readme/museum-night.jpg)
 ![The Grand Hall by day: a coffered barrel vault, arched doorways and marble floor](assets/images/readme/museum-hall.jpg)
 <div align="Left">
 
@@ -22,7 +22,7 @@ The building is a European neoclassical museum: a limestone front with a portico
 
 ### Research demonstrations
 
-Ten animated, interactive miniatures show how the research methods work. Each stands on a plinth with a reading label that names its stages and highlights the current one; click it to replay, pause or step through the stages from its panel. They are labelled as **conceptual simulations**: they illustrate methods and never show measured results.
+Ten animated, interactive miniatures show how the research methods work. Each stands on a plinth with a reading label that names its stages and highlights the current one; click it to replay, pause or step through the stages from its panel. People in and around the models walk, helmeted crews weld and signal, loads land in a puff of dust, and the BIM model opens storey by storey for a tour of its IFC classes. They are labelled as **conceptual simulations**: they illustrate methods and never show measured results.
 
 | Where | Demonstration | What happens |
 | --- | --- | --- |
@@ -57,6 +57,12 @@ The **catalogue** button lists every work as text (the accessible view), and the
 
 At night the garden has a sky in the colours of the classic site's dark theme, generated in code (`sky.js`) and not a photograph: the Milky Way with torn dust lanes, blue, violet and rose nebulae, four spiral galaxies and several thousand stars, the brightest of which twinkle. It is worked out once, a tile at a time, so it costs nothing to look at afterwards. The Moon is a lit globe with NASA's colour and relief maps of the near side, so its craters throw shadows along the edge of the light.
 
+Across the sky from the Moon two Earths from neighbouring universes have run into each other. Both are lit globes with NASA's map of the land, city lights on the night side and a turning layer of cloud; the second is a mirror image. From where they touch the crust breaks into plates over molten rock, shock waves run round both worlds and several hundred rocks are flung out between them. The Moon and both Earths are in view from the first moment of a visit, on a phone too.
+
+By day the same sky has heaped cumulus and thin cirrus, followed ray by ray through the air once and then carried slowly across, passing in front of the Moon and the Earths. High and Fast show the same sky.
+
+The garden (`garden.js`) is planted in code as well: trees with trunks, boughs and leaves that stir in the wind, clipped hedges and balls, cypresses, lawns mown in stripes, and beds of roses and lavender. Everything leafy is one mesh, so it costs a single draw.
+
 ### Rendering
 
 - **Materials**: scanned CC0 surfaces from [Poly Haven](https://polyhaven.com) (herringbone parquet, limestone tiles, plaster, wool) with colour, normal and roughness maps, mapped in real-world metres
@@ -65,7 +71,8 @@ At night the garden has a sky in the colours of the classic site's dark theme, g
 - **Post-processing** (high quality): multisampled HDR, bloom on lamps, light panels and holograms, a highlight roll-off that leaves artwork colours untouched, and a fine dither against banding
 - **Sharp exhibits**: wall texts are painted supersampled, and photos are sized to their frame, so close-ups stay crisp without filling GPU memory; textures load and unload by distance
 - **Day and night** ease into each other over a second and a half; at night the architectural and picture lights take over from the skylight
-- **Smoothness**: the camera eases into and out of every walk and turn; shadows are redrawn only when something moves, the floor reflection every other frame; no more than two frames ever wait on the graphics card; and the resolution drops a step on machines that cannot keep up, and is tried again later
+- **Smoothness**: the camera eases into and out of every walk and turn; shadows are redrawn only when something moves, the floor reflection every other frame; no more than two frames ever wait on the graphics card; and on a machine that cannot keep up the resolution drops a little while walking, but the view is always at full resolution when standing still
+- **High and Fast**: High draws the view up to one and a half times finer than the screen and reduces it (kept only while the machine holds its pace), and hangs pictures with up to twice the detail, besides the reflections, shadows and glow. The works already on the walls are painted again when the quality is switched
 - **View**: a natural ~60° vertical field of view on wide screens
 - **Models in the round**: one gallery spot follows the visitor to the nearest demonstration and casts crisp shadows on it; with a demonstration's panel open the view drifts slowly from side to side around the model (any movement of your own ends it), and the edge of its base lights up at each new stage
 - **Framed works** come a few centimetres off the wall while you point at them or stand before them
@@ -91,17 +98,17 @@ At night the garden has a sky in the colours of the classic site's dark theme, g
 |-- scripts/
 |   |-- update-scholar.mjs        # Reads the live Scholar profile, rewrites scholar.json
 |   |-- sync-portfolio.py         # Copies content and pictures from isaddiq.github.io
-|   |-- build-world-map.py        # Rasterises Natural Earth land into world-dots.json
+|   |-- build-world-map.py        # Natural Earth land, coasts and borders for the hologram globe
 |   `-- build-visitors.py         # The visitors (Rocketbox people) and their motion clips
 |-- assets/
 |   |-- css/museum.css      # HUD, panels, catalogue and loader
 |   |-- js/museum/          # layout (the floor plan), world (building, lights), classical (columns, mouldings,
-|   |                       # coffers), forecourt (front and garden), sky, exhibits, art (canvas painters),
+|   |                       # coffers), forecourt (front of the building), garden, sky, exhibits, art (canvas painters),
 |   |                       # controls, panels, post (bloom pipeline), reflect (mirrored floors),
 |   |                       # visitors, data, main, nav (walkable grid and A*),
 |   |                       # research + research-defs + demos-a/demos-b/demos-c + demo-kit (demonstrations),
 |   |                       # companions (cleaning robots), cull (room culling), audio (optional music)
-|   |-- museum/             # Generated gallery copies of the site's pictures, textures/ (stone, wood, the Moon), people/ (visitors)
+|   |-- museum/             # Generated gallery copies of the site's pictures, textures/ (stone, wood, the Moon, the Earths), people/ (visitors)
 |   |-- images/             # Only what the site does not have: journal covers, page icons, README pictures, spare portraits
 `-- Readme.md
 ```
@@ -200,6 +207,7 @@ Any current browser with WebGL 2: Chrome, Edge, Firefox and Safari (desktop and 
 
 - Surface textures: [Poly Haven](https://polyhaven.com) (CC0)
 - The Moon: [CGI Moon Kit](https://svs.gsfc.nasa.gov/4720), NASA's Scientific Visualization Studio (Lunar Reconnaissance Orbiter colour and elevation maps)
+- The two Earths: [Blue Marble](https://svs.gsfc.nasa.gov/2915) and [Earth at Night 2012](https://svs.gsfc.nasa.gov/30028), NASA (NASA/NOAA Suomi NPP); the clouds are generated
 - World map outlines: [Natural Earth](https://www.naturalearthdata.com) via [world-atlas](https://github.com/topojson/world-atlas) (public domain)
 - Journal covers belong to their publishers and are shown to identify where the papers appeared
 - Visitors: people and motion-captured animations from the [Microsoft Rocketbox](https://github.com/microsoft/Microsoft-Rocketbox) avatar library (MIT licence), converted with [FBX2glTF](https://github.com/facebookincubator/FBX2glTF)
