@@ -145,6 +145,272 @@
       ]
     },
     {
+      "id": "bim2factory",
+      "navLabel": "BIM2Factory",
+      "navIcon": "fas fa-industry",
+      "title": "BIM2Factory",
+      "logo": {
+        "light": "assets/logos/software/bim2factory-wordmark-light.svg",
+        "dark": "assets/logos/software/bim2factory-wordmark-dark.svg",
+        "alt": "BIM2Factory: From IFC model to robotic factory"
+      },
+      "description": "From IFC model to robotic offsite production simulation, entirely in the browser. BIM2Factory finds the modules in an IFC model, plans how each one is cut, welded, painted and fitted out, runs the work through a factory with robots, crews and transporters, and plays the run in 3D.",
+      "previewImage": "assets/images/software/bim2factory-welding.webp",
+      "badges": [
+        {
+          "label": "Web App",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Offsite Construction",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Robotic Welding",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "Discrete-Event Simulation",
+          "variant": "impact-factor"
+        },
+        {
+          "label": "IFC 2x3 · 4 · 4.3",
+          "variant": "corresponding"
+        },
+        {
+          "label": "web-ifc (WASM)",
+          "variant": "corresponding"
+        },
+        {
+          "label": "React",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Three.js",
+          "variant": "corresponding"
+        },
+        {
+          "label": "Runs in Browser",
+          "variant": "editor-choice"
+        },
+        {
+          "label": "MIT License",
+          "variant": "editor-choice"
+        }
+      ],
+      "actions": [
+        {
+          "label": "Try it Now",
+          "icon": "fas fa-external-link-alt",
+          "href": "https://isaddiq.github.io/BIM2Factory/"
+        },
+        {
+          "label": "View on GitHub",
+          "icon": "fab fa-github",
+          "href": "https://github.com/isaddiq/BIM2Factory"
+        }
+      ],
+      "sections": [
+        {
+          "type": "info",
+          "title": "From IFC Model to Robotic Factory",
+          "paragraphs": [
+            "Open an IFC file and press <strong>Simulate production</strong>. BIM2Factory finds the modules in the model, plans the production of each one, puts the work through a factory with robots, crews and transporters, and shows the run in 3D. You get the time between modules, the bottleneck, a schedule, a report, a video and a copy of the IFC file with the production inside.",
+            "No AI is involved: the same model, settings and seed always give the same result, and every quantity and rate shows its origin (the IFC file, IFC geometry, a rule, an example or your own entry).",
+            "<strong>Private by design:</strong> it is a static website with no server or account. The IFC file is read on your device and never uploaded, and detection, simulation and video encoding run there too.",
+            "It is a planning aid, not a prediction: cycle times, robot speeds, crews and failures are examples until you replace them with measured values. Without that calibration, use the results to compare options, not to promise the output of a real factory."
+          ]
+        },
+        {
+          "type": "features",
+          "title": "Key Features",
+          "items": [
+            {
+              "icon": "fas fa-cubes",
+              "html": "<strong>Module detection:</strong> from factory assemblies, IFC groups, properties, name patterns or geometry, with modules that exceed the transport and crane limits flagged"
+            },
+            {
+              "icon": "fas fa-tasks",
+              "html": "<strong>Production planning:</strong> each steel box, framed box, flat panel or cassette gets its own process, with the time and rate of every operation open to editing or CSV import"
+            },
+            {
+              "icon": "fas fa-fire",
+              "html": "<strong>Robotic welding:</strong> seams are measured where steel members touch, then checked for reach, wrist angle and collision; seams that no robot reaches become manual work"
+            },
+            {
+              "icon": "fas fa-industry",
+              "html": "<strong>Factory layout:</strong> four layouts to choose from, with stations you can move and change, transporters, shifts and takt"
+            },
+            {
+              "icon": "fas fa-chart-bar",
+              "html": "<strong>Simulation and analysis:</strong> ten runs by default with 95% confidence intervals, bottleneck detection and scenario comparison with the same random numbers"
+            },
+            {
+              "icon": "fas fa-file-export",
+              "html": "<strong>Exports:</strong> IFC with the production inside, MP4 or WebM video up to 1080p, HTML or PDF report, CSV and JSON schedule, and station chart (SVG, PNG)"
+            }
+          ]
+        },
+        {
+          "type": "featureGrid",
+          "cards": [
+            {
+              "icon": "fas fa-cubes",
+              "title": "Model & Modules",
+              "subtitle": "IFC viewer and module detection",
+              "duration": "Four synthetic sample models included",
+              "capabilities": [
+                {
+                  "icon": "fas fa-cube",
+                  "label": "3D view and floor plans"
+                },
+                {
+                  "icon": "fas fa-search",
+                  "label": "Search, sections and measuring"
+                },
+                {
+                  "icon": "fas fa-check-double",
+                  "label": "Modules you can check and correct"
+                },
+                {
+                  "icon": "fas fa-truck",
+                  "label": "Transport and crane limits"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-robot",
+              "title": "Plan & Factory",
+              "subtitle": "Processes, weld plans and stations",
+              "duration": "From cutting to dispatch",
+              "capabilities": [
+                {
+                  "icon": "fas fa-fire",
+                  "label": "Weld plan per module"
+                },
+                {
+                  "icon": "fas fa-clock",
+                  "label": "Editable times and rates"
+                },
+                {
+                  "icon": "fas fa-th-large",
+                  "label": "Four factory layouts"
+                },
+                {
+                  "icon": "fas fa-calendar-alt",
+                  "label": "Shifts, breaks and takt"
+                }
+              ]
+            },
+            {
+              "icon": "fas fa-play-circle",
+              "title": "Simulate & Export",
+              "subtitle": "3D playback of the factory",
+              "duration": "Follow a module or a robot through the run",
+              "capabilities": [
+                {
+                  "icon": "fas fa-chart-line",
+                  "label": "Results with confidence intervals"
+                },
+                {
+                  "icon": "fas fa-exclamation-triangle",
+                  "label": "Bottleneck by active period"
+                },
+                {
+                  "icon": "fas fa-film",
+                  "label": "MP4 or WebM video"
+                },
+                {
+                  "icon": "fas fa-file-export",
+                  "label": "IFC with production"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "code",
+          "title": "Run Locally",
+          "paragraphs": [
+            "Use the <a href=\"https://isaddiq.github.io/BIM2Factory/\" target=\"_blank\" rel=\"noopener\">live app</a>, or serve your own copy. It must be served over HTTP, since <code>file://</code> URLs block WebAssembly:"
+          ],
+          "code": "git clone https://github.com/isaddiq/BIM2Factory.git\ncd BIM2Factory\nnpx serve ."
+        },
+        {
+          "type": "media",
+          "title": "Factory Simulation Video",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-simulation.gif",
+          "alt": "A factory hall in which steel modules are welded, painted, fitted out and stored in the yard, above the station chart",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Robotic Welding",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-welding.webp",
+          "alt": "Two welding robots on a steel frame, with the seam and joint angles of each robot",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Production Process",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-process.webp",
+          "alt": "Process of one module from cutting to dispatch, with time and source of every operation",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Factory Layout",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-layout.webp",
+          "alt": "Floor plan of the factory with stations, robots and transport routes",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Results",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-results.webp",
+          "alt": "Key figures, use of the stations and lead times",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Modular Hotel Sample",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-hotel.webp",
+          "alt": "A modular hotel with two wings and a glazed hall in the 3D viewer, with its storeys listed beside it",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Hotel Structure",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-hotel-structure.webp",
+          "alt": "Only the structure of the hotel: steel frames, slabs, bracing, shafts and foundations",
+          "imageClass": "media-image-contain"
+        },
+        {
+          "type": "media",
+          "title": "Hotel Building Services",
+          "media": "image",
+          "autoWrap": true,
+          "src": "assets/images/software/bim2factory-hotel-mep.webp",
+          "alt": "Only the building services of the hotel: pipes, ducts and cable trays from the plant modules to every room",
+          "imageClass": "media-image-contain"
+        }
+      ]
+    },
+    {
       "id": "bim2sim",
       "navLabel": "BIM2SIM",
       "navIcon": "fas fa-hard-hat",

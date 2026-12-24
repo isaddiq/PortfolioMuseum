@@ -515,6 +515,12 @@
   "h": 900,
   "sha": "aa8cd5bb9cf7"
  },
+ "assets/images/software/bim2factory-welding.webp": {
+  "src": "assets/museum/images/software/bim2factory-welding.webp",
+  "w": 1600,
+  "h": 1000,
+  "sha": "72524f5c55ed"
+ },
  "assets/images/software/bim2reuse-overview.webp": {
   "src": "assets/museum/images/software/bim2reuse-overview.webp",
   "w": 1600,

@@ -15,6 +15,7 @@
   },
   "tools": {
     "roboready": "tools/roboready/",
+    "bim2factory": "tools/bim2factory/",
     "bim2sim": "tools/bim2sim/",
     "bim2ar": "tools/bim2ar/",
     "parametra": "tools/parametra/",
